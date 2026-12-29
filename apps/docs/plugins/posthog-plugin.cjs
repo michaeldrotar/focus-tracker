@@ -2,6 +2,7 @@ function posthogPlugin(context, options) {
   const posthogKey = 'phc_BAB2VZljdFI4ihSLVaIkLumI1d0xoR9tKGIQskpS4SR'
   const posthogOptions = {
     api_host: 'https://us.i.posthog.com',
+    cookieless_mode: 'always', // stores nothing in the browser, so there's no need to ask about cookies
     capture_pageview: false, // captured in <Root />
   }
 
