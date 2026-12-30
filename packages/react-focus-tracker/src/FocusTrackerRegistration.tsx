@@ -37,6 +37,7 @@ export function FocusTrackerRegistration(
     registerFocusTrackerConfiguration(element, {
       boxShadow: props.boxShadow,
       color: props.color,
+      motion: props.motion,
       offset: props.offset,
       target: props.target,
       thickness: props.thickness,
@@ -48,6 +49,7 @@ export function FocusTrackerRegistration(
     ref,
     props.boxShadow,
     props.color,
+    props.motion,
     props.offset,
     props.target,
     props.thickness,

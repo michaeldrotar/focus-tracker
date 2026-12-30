@@ -10,6 +10,6 @@ export function UserFocusTracker(): null {
     return () => {
       stopUserFocusTracker()
     }
-  })
+  }, [])
   return null
 }

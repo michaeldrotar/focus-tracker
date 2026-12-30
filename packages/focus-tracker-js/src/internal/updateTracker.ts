@@ -33,7 +33,7 @@ export function updateTracker(
   }
 
   if (targetChanged) {
-    enableTransitions(focusTracker)
+    enableTransitions(focusTracker, configuration)
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
   } else if (targetRectChanged) {
     disableTransitions(focusTracker)
@@ -41,7 +41,7 @@ export function updateTracker(
   }
 
   if (configurationChanged) {
-    enableTransitions(focusTracker)
+    enableTransitions(focusTracker, configuration)
     applyConfiguration(indicatorEl, configuration)
   }
 
