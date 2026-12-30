@@ -1,4 +1,7 @@
-function upsertStyleElement() {
+/**
+ * Hides default focus styles on the elements that have them disabled.
+ */
+export function hideDisabledFocusStyles() {
   const existingStyleElement = document.querySelector(
     '[data-focus-tracker-disable-default-focus-styles]',
   )
@@ -21,11 +24,20 @@ function upsertStyleElement() {
 }
 
 /**
- * Given an element, disables default focus styles for its children.
+ * Shows default focus styles again, even on the elements that have them disabled.
+ */
+export function showDisabledFocusStyles() {
+  document
+    .querySelector('[data-focus-tracker-disable-default-focus-styles]')
+    ?.remove()
+}
+
+/**
+ * Given an element, disables default focus styles for its children while the
+ * user's focus is tracked.
  * Defaults to document.body.
  */
 export function disableDefaultFocusStyles(element?: HTMLElement) {
-  upsertStyleElement()
   if (!element) element = document.body
   element.setAttribute('data-focus-tracker-disable-default-focus', '')
 }

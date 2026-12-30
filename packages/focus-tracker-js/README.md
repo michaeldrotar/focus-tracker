@@ -64,9 +64,18 @@ focusTracker.register(document.body, {
   color: '#0ea5e9',
   thickness: 3,
 })
+focusTracker.start()
 ```
 
 Check advanced use cases for more.
+
+### start()
+
+Shows the focus tracker on registered elements as the user moves focus with their keyboard. Until it's called, the browser's default focus is used.
+
+### stop()
+
+Returns to the browser's default focus.
 
 ### unregister(element: HTMLElement)
 

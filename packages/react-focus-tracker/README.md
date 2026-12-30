@@ -29,6 +29,7 @@ Import into your code
 
 ```ts
 import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
 ```
 
 ## Next.js App Router
@@ -69,9 +70,12 @@ For most users, wrap this component around the `<body>` and use the `configurati
 
 ```tsx
 return (
-  <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
-    <body>...</body>
-  </FocusTrackerRegistration>
+  <>
+    <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+      <body>...</body>
+    </FocusTrackerRegistration>
+    <UserFocusTracker />
+  </>
 )
 ```
 
