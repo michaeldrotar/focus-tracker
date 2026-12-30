@@ -8,9 +8,30 @@ import { updateTracker } from './updateTracker'
 
 export function createUserFocusTracker(): UserFocusTracker {
   let isKeyboard = false
+  let wasKeyLastPressed = false
+  let lastFocusedElement: HTMLElement | undefined
   let internalTarget: HTMLElement | undefined
 
+  /**
+   * Gets the focused element and detects if a key moved focus to it, since keys
+   * other than Tab may do so, such as arrow keys in a radio group.
+   */
+  function detectFocusedElement() {
+    const focusedElement = getFocusedElement()
+    if (
+      wasKeyLastPressed &&
+      focusedElement &&
+      focusedElement !== lastFocusedElement
+    ) {
+      isKeyboard = true
+    }
+    lastFocusedElement = focusedElement
+    return focusedElement
+  }
+
   function mouseKeyboardEventHandler(event: KeyboardEvent | MouseEvent) {
+    detectFocusedElement()
+    wasKeyLastPressed = 'key' in event
     if ('key' in event) {
       if (event.key === 'Tab') isKeyboard = true
     } else {
@@ -18,14 +39,15 @@ export function createUserFocusTracker(): UserFocusTracker {
     }
   }
 
+  // Uses capture to also see events that a component stops from propagating.
   function addDocumentEventHandlers() {
-    document.addEventListener('keydown', mouseKeyboardEventHandler)
-    document.addEventListener('mousedown', mouseKeyboardEventHandler)
+    document.addEventListener('keydown', mouseKeyboardEventHandler, true)
+    document.addEventListener('mousedown', mouseKeyboardEventHandler, true)
   }
 
   function removeDocumentEventHandlers() {
-    document.removeEventListener('keydown', mouseKeyboardEventHandler)
-    document.removeEventListener('mousedown', mouseKeyboardEventHandler)
+    document.removeEventListener('keydown', mouseKeyboardEventHandler, true)
+    document.removeEventListener('mousedown', mouseKeyboardEventHandler, true)
   }
 
   const { containerEl, indicatorEl } = createFocusTrackerIndicator()
@@ -38,12 +60,13 @@ export function createUserFocusTracker(): UserFocusTracker {
     indicatorEl,
 
     update() {
+      const focusedElement = detectFocusedElement()
+
       if (!isKeyboard) {
         removeTracker(focusTracker)
         internalTarget = undefined
       }
 
-      const focusedElement = getFocusedElement()
       if (!focusedElement) {
         if (internalTarget) {
           removeTracker(focusTracker)
