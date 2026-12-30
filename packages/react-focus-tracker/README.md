@@ -58,6 +58,7 @@ The configuration object allows customization of how your focus tracker looks. T
 | --------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | boxShadow | `string`                            | Provides access to the `box-shadow` css property so multiple inner and outer shadows can simply be defined. Use `currentColor` to refer to the `configuration.color` property for better re-use.                                                                          |
 | color     | `string`                            | Sets the main color of the the focus tracker. By default, uses the browser's default focus styles. Any valid css value may be used, including helpers like `color-mix()`.                                                                                                 |
+| motion    | `'auto' \| 'always' \| 'never'`     | Sets when the focus tracker slides and scales. By default, `'auto'` moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone.              |
 | offset    | `string \| number`                  | Sets an offset distance. By default, the offset is `0` so that the tracker tightly wraps the edges of the target element. A negative offset will move the tracker inside the bounds of the element. A string may be used to include css units like `"0.1rem"` or `"3px"`. |
 | target    | `'self' \| 'target' \| HTMLElement` | Sets where the focus tracker's indicator will be positioned. By default, uses `'target'` as the target of the focus event. May use `'self'` for nested configurations so children show focus on itself, or may pass any other element.                                    |
 | thickness | `string \| number`                  | Sets how thick the focus tracker's outline should be. By default, uses the browser's default thickness. A string may be used to include css units like `"0.1rem"` or `"3px"`.                                                                                             |
@@ -117,3 +118,15 @@ return (
 ```
 
 Now when focus moves to the hero banner or one of its children, the color will transition from green to white.
+
+### Reduced motion
+
+By default, the focus tracker doesn't slide or scale for users whose device is set to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). That one device setting covers every kind of motion, so if your site has its own motion setting, pass the user's choice as `motion`.
+
+```tsx
+return (
+  <FocusTrackerRegistration motion={userWantsMotion ? 'always' : 'never'}>
+    <body>...</body>
+  </FocusTrackerRegistration>
+)
+```

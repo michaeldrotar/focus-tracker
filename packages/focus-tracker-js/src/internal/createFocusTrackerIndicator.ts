@@ -8,7 +8,6 @@ export function createFocusTrackerIndicator() {
   containerEl.style.pointerEvents = 'none'
   containerEl.style.position = 'absolute'
   containerEl.style.overflow = 'hidden'
-  containerEl.style.transition = 'ease-in-out all 200ms'
   containerEl.style.zIndex = '999999' // TODO: make this configurable
 
   const indicatorEl = document.createElement('div')

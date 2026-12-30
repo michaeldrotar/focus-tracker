@@ -30,7 +30,7 @@ export function addTracker(
   disableTransitions(focusTracker)
 
   window.requestAnimationFrame(() => {
-    enableTransitions(focusTracker)
+    enableTransitions(focusTracker, configuration)
     indicatorEl.style.opacity = '1'
     assignTransform(indicatorEl, { scale: '1' })
   })

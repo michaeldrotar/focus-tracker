@@ -57,6 +57,7 @@ export function Generator(props: GeneratorProps) {
     thickness: 1,
     offset: 0,
     boxShadow: 'none',
+    motion: 'auto',
     target: 'target',
   }
   const [userConfig, setUserConfig] = useState<

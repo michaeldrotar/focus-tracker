@@ -1,0 +1,54 @@
+---
+title: Reduced Motion
+sidebar_position: 3
+---
+
+import { SampleCodeTabs } from '@site/src/components/SampleCodeTabs'
+
+# Reduced Motion
+
+Some people set their device to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) because movement on screen makes them ill or distracts them.
+For them, Focus Tracker appears on each element straight away instead of sliding and scaling. It keeps your color, thickness and other configuration, and responds if the setting changes while the page is open.
+
+## Offer a setting
+
+A device has one setting for every kind of motion. Someone may turn it on to stop large animations, but still find that a moving focus tracker helps them follow where they are.
+
+If your site has its own motion setting, pass the user's choice as `motion`. Use `'auto'` until they choose.
+
+<SampleCodeTabs>
+  <SampleCodeTabs.Typescript>
+    ```ts
+    import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
+
+    function setFocusMotion(motion: 'auto' | 'always' | 'never') {
+      registerFocusTrackerConfiguration(document.body, {
+        color: 'blue',
+        thickness: 2,
+        // highlight-next-line
+        motion,
+      })
+    }
+    ```
+
+  </SampleCodeTabs.Typescript>
+  <SampleCodeTabs.React>
+    ```tsx
+    import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+
+    function App({ motion }: { motion: 'auto' | 'always' | 'never' }) {
+      return (
+        // highlight-next-line
+        <FocusTrackerRegistration color="blue" thickness={2} motion={motion}>
+          <body />
+        </FocusTrackerRegistration>
+      )
+    }
+    ```
+
+  </SampleCodeTabs.React>
+</SampleCodeTabs>
+
+:::caution
+Setting `'always'` without giving users a choice overrides what they asked their device to do.
+:::
