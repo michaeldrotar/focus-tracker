@@ -3,12 +3,17 @@ title: Reduced Motion
 sidebar_position: 3
 ---
 
+import { ReducedMotionDemo } from '@site/src/components/ReducedMotionDemo'
 import { SampleCodeTabs } from '@site/src/components/SampleCodeTabs'
 
 # Reduced Motion
 
 Some people set their device to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) because movement on screen makes them ill or distracts them.
 For them, Focus Tracker appears on each element straight away instead of sliding and scaling. It keeps your color, thickness and other configuration, and responds if the setting changes while the page is open.
+
+This is the default, `motion: 'auto'`. Turn on reduced motion on your device to see the demo below change. The focus tracker on this site uses `'auto'` too, so you can also press Tab to try it.
+
+<ReducedMotionDemo />
 
 ## Offer a setting
 
@@ -50,5 +55,5 @@ If your site has its own motion setting, pass the user's choice as `motion`. Use
 </SampleCodeTabs>
 
 :::caution
-Setting `'always'` without giving users a choice overrides what they asked their device to do.
+Setting `'always'` without giving users a choice overrides what they asked their device to do. These docs only use it for demos, where the motion is what's being shown.
 :::

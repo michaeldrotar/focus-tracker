@@ -114,8 +114,6 @@
   --ifm-global-spacing: 1rem;
   --ifm-spacing-vertical: var(--ifm-global-spacing);
   --ifm-spacing-horizontal: var(--ifm-global-spacing);
-  --ifm-transition-fast: 200ms;
-  --ifm-transition-slow: 400ms;
   --ifm-transition-timing-default: cubic-bezier(0.08, 0.52, 0.52, 1);
   --ifm-global-shadow-lw: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
   --ifm-global-shadow-md: 0 5px 40px rgba(0, 0, 0, 0.2);

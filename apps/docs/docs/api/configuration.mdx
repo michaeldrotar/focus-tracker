@@ -69,11 +69,13 @@ Nested configurations afford simple flexibility for complex layouts.
     type: `'auto' | 'always' | 'never'`\
     default: `'auto'`
 
-    Sets when the focus tracker slides and scales. By default, it moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone. See [Reduced Motion](../guides/reduced-motion) for when to use each.
+    Sets whether the focus tracker slides and scales. Use `'always'` to move between elements, or `'never'` to appear on each one straight away.
+
+    By default, `'auto'` picks one for each user. It works like `'never'` if their device is set to reduce motion and like `'always'` if not, and switches if they change the setting. See [Reduced Motion](../guides/reduced-motion) to try it and for when to use each.
 
   </ConfigurationSettingContent>
   <ConfigurationSettingDemo>
-    {['auto', 'never'].map((motion) => (
+    {['always', 'never'].map((motion) => (
       <DemoWindow
         key={motion}
         actions={[

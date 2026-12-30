@@ -101,7 +101,8 @@ export function DemoWindow(props: DemoWindowProps) {
 
     let index = 0
     let timeout: NodeJS.Timeout
-    const focusTracker = createOtherFocusTracker()
+    // demos exist to show motion, so they move even if the user's device reduces it
+    const focusTracker = createOtherFocusTracker({ motion: 'always' })
     const clickOverlay = element.querySelector('[data-demo-click-overlay]')
     const flyoutList = element.querySelector('[data-demo-flyout-list]')
     let flyoutListOpener: HTMLElement | null = null
