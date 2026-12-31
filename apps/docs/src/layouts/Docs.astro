@@ -1,0 +1,260 @@
+---
+import { getText } from '../i18n'
+import { getNav, isSamePage } from '../nav'
+import Base from './Base.astro'
+
+interface Props {
+  title: string
+  description: string
+  headings?: { depth: number; slug: string; text: string }[]
+}
+
+const { title, description, headings = [] } = Astro.props
+const text = getText(Astro.currentLocale)
+const nav = getNav(text)
+const contents = headings.filter(({ depth }) => depth === 2)
+const pages = nav.flatMap((section) =>
+  section.pages.map((page) => ({ ...page, section: section.title })),
+)
+const index = pages.findIndex(({ href }) =>
+  isSamePage(href, Astro.url.pathname),
+)
+const steps = [
+  { page: pages[index - 1], label: text.docs.previous },
+  { page: pages[index + 1], label: text.docs.next },
+]
+const getLabel = (page: (typeof pages)[number]) =>
+  page.title === text.nav.overview ? page.section : page.title
+---
+
+<Base title={title} description={description}>
+  <div class="docs">
+    <nav class="sidebar" aria-label={text.docs.label}>
+      <details open>
+        <summary>{text.docs.menu}</summary>
+        {nav.map((section) => (
+          <div class="section">
+            <p>{section.title}</p>
+            <ul>
+              {section.pages.map((page) => (
+                <li>
+                  <a
+                    href={page.href}
+                    aria-current={
+                      isSamePage(page.href, Astro.url.pathname)
+                        ? 'page'
+                        : undefined
+                    }
+                  >
+                    {page.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </details>
+    </nav>
+    <script is:inline>
+      // The menu starts closed on phones, where it would push the page down.
+      if (matchMedia('(max-width: 860px)').matches)
+        document.querySelector('.sidebar details').open = false
+    </script>
+
+    <main id="content" tabindex="-1">
+      <article data-pagefind-body>
+        <h1 class="slant">{title}</h1>
+        <p class="lead">{description}</p>
+        <slot />
+      </article>
+      <nav class="steps" aria-label={text.docs.pages}>
+        {steps.map(({ page, label }) =>
+          page ? (
+            <a href={page.href}>
+              <span>{label}</span>
+              {getLabel(page)}
+            </a>
+          ) : (
+            <span />
+          ),
+        )}
+      </nav>
+    </main>
+
+    {contents.length > 1 && (
+      <nav class="contents" aria-label={text.docs.contents}>
+        <p>{text.docs.contents}</p>
+        <ul>
+          {contents.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .docs {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 760px) minmax(190px, 1fr);
+    gap: clamp(32px, 4.4vw, 72px);
+    flex: 1;
+    padding: 40px var(--gutter) 64px;
+  }
+  main {
+    outline: none;
+  }
+
+  .sidebar,
+  .contents {
+    align-self: start;
+    position: sticky;
+    top: 32px;
+    font-size: 17px;
+  }
+  .contents {
+    justify-self: start;
+  }
+  .sidebar summary {
+    display: none;
+  }
+  .section + .section {
+    margin-top: 24px;
+  }
+  .section p,
+  .contents p {
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sidebar a,
+  .contents a {
+    position: relative;
+    display: block;
+    padding: 5px 12px;
+    margin-left: -12px;
+    border-radius: 10px;
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .sidebar a:hover,
+  .contents a:hover,
+  .sidebar a[aria-current] {
+    color: var(--text);
+  }
+  .sidebar a[aria-current] {
+    padding-left: 24px;
+    font-weight: 700;
+  }
+  /* Leans like the ring in the logo. */
+  .sidebar a[aria-current]::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 9px;
+    bottom: 9px;
+    width: 5px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: skewX(-13deg);
+  }
+
+  h1 {
+    font-size: clamp(48px, 7vw, 84px);
+  }
+  .lead {
+    margin: 20px 0 40px;
+    color: var(--soft);
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  article :global(:is(p, ul, ol, table, aside, pre, code-tabs, focus-demo)) {
+    margin-block: 0 20px;
+  }
+  article :global(:is(code-tabs, focus-demo, pre, table)) {
+    margin-block: 28px;
+  }
+  article :global(:is(code-tabs pre, li p, aside p:last-child, focus-demo p)) {
+    margin-block: 0;
+  }
+  article :global(h2) {
+    margin: 56px 0 16px;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  article :global(h3) {
+    margin: 32px 0 12px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  article :global(table) {
+    display: block;
+    border-collapse: collapse;
+    overflow-x: auto;
+  }
+  article :global(:is(th, td)) {
+    padding: 10px 24px 10px 0;
+    border-bottom: 2px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 4px solid var(--text);
+  }
+  .steps a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .steps a:last-child {
+    text-align: right;
+  }
+  .steps a span {
+    display: block;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1160px) {
+    .docs {
+      grid-template-columns: 200px minmax(0, 760px);
+    }
+    .contents {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .docs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding-top: 16px;
+    }
+    .sidebar {
+      position: static;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .sidebar summary {
+      display: list-item;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .sidebar summary ~ .section:first-of-type {
+      margin-top: 16px;
+    }
+  }
+</style>

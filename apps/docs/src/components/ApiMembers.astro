@@ -1,0 +1,18 @@
+---
+import type { ApiMember } from '../lib/api'
+
+interface Props {
+  members: ApiMember[]
+}
+const { members } = Astro.props
+---
+
+{members.map(({ name, type, html }) => (
+  <section>
+    <h3 id={name.toLowerCase()}>{name}</h3>
+    <p>
+      <code>{type}</code>
+    </p>
+    <Fragment set:html={html} />
+  </section>
+))}

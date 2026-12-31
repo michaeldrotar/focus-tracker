@@ -28,8 +28,7 @@ build
 dist
 
 # Generated files
-.docusaurus
-.cache-loader
+.astro
 
 # Debug
 npm-debug.log*

@@ -1,0 +1,41 @@
+---
+import ApiEntries from '../../components/ApiEntries.astro'
+import ApiMembers from '../../components/ApiMembers.astro'
+import { getText } from '../../i18n'
+import Docs from '../../layouts/Docs.astro'
+import { getApi, getMembers } from '../../lib/api'
+
+const text = getText(Astro.currentLocale)
+const entries = getApi('react-focus-tracker')
+const [area, ...others] = entries
+const settings = new Set(
+  getMembers(
+    'focus-tracker-js',
+    'internal/FocusRingConfiguration.ts',
+    'FocusRingConfiguration',
+  ).map(({ name }) => name),
+)
+const props = getMembers(
+  'react-focus-tracker',
+  'FocusRingArea.tsx',
+  'FocusRingAreaProps',
+).filter(({ name }) => !settings.has(name))
+---
+
+<Docs
+  title={text.nav.components}
+  description={text.api.components}
+  headings={entries.map(({ name }) => ({
+    depth: 2,
+    slug: name.toLowerCase(),
+    text: name,
+  }))}
+>
+  <ApiEntries entries={area ? [area] : []} hideSignature />
+  <ApiMembers members={props} />
+  <p>
+    {text.api.settingsProps}
+    <a href="/api/configuration">{text.api.settingsLink}</a>.
+  </p>
+  <ApiEntries entries={others} hideSignature />
+</Docs>

@@ -1,4 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "git": { "deploymentEnabled": false }
+  "framework": "astro",
+  "buildCommand": "cd ../.. && npx turbo run build --filter=docs",
+  "outputDirectory": "dist",
+  "git": { "deploymentEnabled": false },
+  "redirects": [
+    {
+      "source": "/guides/user-focus-tracker",
+      "destination": "/guides/user-focus-ring",
+      "permanent": true
+    },
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/markdown-page", "destination": "/", "permanent": true }
+  ]
 }

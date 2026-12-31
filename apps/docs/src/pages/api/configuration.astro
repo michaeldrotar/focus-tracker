@@ -1,0 +1,135 @@
+---
+import Demo, { type DemoStep } from '../../components/Demo.astro'
+import { getText } from '../../i18n'
+import Docs from '../../layouts/Docs.astro'
+import { getSettings } from '../../lib/api'
+
+const text = getText(Astro.currentLocale)
+const settings = getSettings()
+
+// The values each demo moves through.
+const values: Record<string, (string | number)[]> = {
+  boxShadow: [
+    'none',
+    '0 0 14px 5px currentColor',
+    '0 0 0 6px var(--panel), 0 0 0 9px currentColor',
+  ],
+  color: [
+    '-webkit-focus-ring-color',
+    'var(--accent)',
+    'color-mix(in srgb, var(--text) 60%, transparent)',
+  ],
+  offset: [0, 6, '-0.5rem'],
+  thickness: [1, 4, '0.6rem'],
+}
+const starts = {
+  boxShadow: { color: 'var(--accent)', thickness: 2 },
+  offset: { color: 'var(--accent)', thickness: 3 },
+  thickness: { color: 'var(--accent)' },
+}
+
+function getSteps(name: string): DemoStep[] {
+  return (values[name] ?? []).map((value) => ({
+    focus: '[data-first]',
+    set: { [name]: value },
+    caption: JSON.stringify(value).replaceAll('"', "'"),
+  }))
+}
+---
+
+<Docs
+  title={text.nav.configuration}
+  description={text.api.configuration}
+  headings={settings.map(({ name }) => ({
+    depth: 2,
+    slug: name.toLowerCase(),
+    text: name,
+  }))}
+>
+  {settings.map(({ name, type, default: initial, html }) => (
+    <section>
+      <h2 id={name.toLowerCase()}>{name}</h2>
+      <dl>
+        <dt>{text.api.type}</dt>
+        <dd>
+          <code>{type}</code>
+        </dd>
+        <dt>{text.api.default}</dt>
+        <dd>
+          <code>{initial}</code>
+        </dd>
+      </dl>
+      <Fragment set:html={html} />
+      {name in values && (
+        <Demo steps={getSteps(name)} look={starts[name as keyof typeof starts]}>
+          <button type="button" class="demo-button" data-first>
+            Save
+          </button>
+        </Demo>
+      )}
+      {name === 'motion' && (
+        <Demo
+          look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+          steps={[{ focus: '[data-a]' }, { focus: '[data-b]' }]}
+          stages={[
+            { caption: "'always'", look: { motion: 'always' } },
+            { caption: "'never'", look: { motion: 'never' } },
+          ]}
+        >
+          <button type="button" class="demo-button" data-a>
+            Save
+          </button>
+          <button type="button" class="demo-button" data-b>
+            Undo
+          </button>
+        </Demo>
+      )}
+      {name === 'target' && (
+        <Demo
+          look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+          steps={[
+            { focus: 'input', caption: "'target'" },
+            { focus: '[data-box]', caption: "'self'" },
+          ]}
+        >
+          <label class="box" data-box>
+            Search
+            <input type="search" />
+          </label>
+        </Demo>
+      )}
+    </section>
+  ))}
+</Docs>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 0 0 20px;
+  }
+  dt {
+    color: var(--soft);
+  }
+  dd {
+    margin: 0;
+  }
+  .box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 2px solid var(--soft);
+    border-radius: 14px;
+    font-weight: 700;
+  }
+  .box input {
+    width: 150px;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--background);
+  }
+</style>

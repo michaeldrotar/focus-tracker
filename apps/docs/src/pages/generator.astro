@@ -1,0 +1,36 @@
+---
+import { Generator } from '../components/Generator'
+import { getText } from '../i18n'
+import Base from '../layouts/Base.astro'
+
+const { copied, copy, demo, generator, header } = getText(Astro.currentLocale)
+---
+
+<Base title={header.generator} description={generator.description}>
+  <main id="content" tabindex="-1">
+    <h1 class="slant">{header.generator}</h1>
+    <p>{generator.description}</p>
+    <Generator
+      client:load
+      text={generator}
+      demo={demo}
+      copy={copy}
+      copied={copied}
+    />
+  </main>
+</Base>
+
+<style>
+  main {
+    padding: 40px var(--gutter) 64px;
+    outline: none;
+  }
+  h1 {
+    font-size: clamp(48px, 7vw, 84px);
+  }
+  p {
+    margin: 20px 0 40px;
+    color: var(--soft);
+    font-size: 21px;
+  }
+</style>

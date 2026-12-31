@@ -1,0 +1,24 @@
+<aside>
+  <slot />
+</aside>
+
+<style>
+  aside {
+    position: relative;
+    padding: 18px 24px 18px 36px;
+    border-radius: 16px;
+    background: var(--panel);
+  }
+  /* A short piece of the leaning ring. */
+  aside::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 20px;
+    bottom: 20px;
+    width: 5px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: skewX(-4deg);
+  }
+</style>

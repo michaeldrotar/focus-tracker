@@ -1,0 +1,30 @@
+---
+import { getText } from '../i18n'
+import Base from '../layouts/Base.astro'
+
+const { notFound } = getText(Astro.currentLocale)
+---
+
+<Base title={notFound.title}>
+  <main id="content" tabindex="-1">
+    <h1 class="slant">{notFound.title}</h1>
+    <p>{notFound.text}</p>
+    <a class="button" href="/">
+      {notFound.link}
+    </a>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 80px var(--gutter);
+    outline: none;
+  }
+  h1 {
+    font-size: clamp(64px, 11vw, 140px);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+title: Additional focus rings
+description: Point something out without moving the user's own focus.
+---
+
+import Demo from '../../../../components/Demo.astro'
+import Note from '../../../../components/Note.astro'
+
+Use [`createOtherFocusRing`](/api/functions#createotherfocusring) for things like product tours. You can have as many as you like, and they work separately from the user's own focus ring. Every demo on this site that moves by itself uses one.
+
+```ts
+import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
+
+const tourRing = createOtherFocusRing({ color: 'purple', thickness: 3 })
+
+tourRing.focus(document.querySelector('[data-step-1]')!)
+tourRing.focus(document.querySelector('[data-step-2]')!)
+
+// Hide it, or remove it for good.
+tourRing.blur()
+tourRing.destroy()
+```
+
+It uses the look of the [area](/guides/nested-configurations) it's in, and its own configuration overrides that.
+
+<Demo
+  look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+  steps={[
+    { focus: '[data-a]', caption: '1. Add your photo' },
+    { focus: '[data-b]', caption: '2. Invite your team' },
+    { focus: '[data-c]', caption: '3. You’re ready' },
+  ]}
+>
+  <button type="button" class="demo-button" data-a>
+    Photo
+  </button>
+  <button type="button" class="demo-button" data-b>
+    Invite
+  </button>
+  <button type="button" class="demo-button" data-c>
+    Finish
+  </button>
+</Demo>
+
+<Note>
+  Screen readers don't announce these. If someone needs to know about the
+  element, move their focus or describe it in text too.
+</Note>

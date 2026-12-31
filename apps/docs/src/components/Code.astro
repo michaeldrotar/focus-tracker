@@ -1,0 +1,21 @@
+---
+import { Code } from 'astro:components'
+import { codeStyle } from '../lib/code'
+
+interface Props {
+  code: string
+  lang: 'html' | 'shell' | 'ts' | 'tsx'
+  /** Lines to highlight, such as `{1,4-6}`. */
+  meta?: string
+}
+const { code, ...props } = Astro.props
+const { themes, defaultColor, transformers } = codeStyle
+---
+
+<Code
+  {...props}
+  code={code.trim()}
+  themes={themes}
+  defaultColor={defaultColor}
+  transformers={[...transformers]}
+/>

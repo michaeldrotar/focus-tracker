@@ -1,0 +1,50 @@
+---
+title: Reduced motion
+description: The focus ring stops sliding for people who ask their device for less motion.
+---
+
+import Code from '../../../../components/Code.astro'
+import Demo from '../../../../components/Demo.astro'
+import Note from '../../../../components/Note.astro'
+import Tabs from '../../../../components/Tabs.astro'
+import javascript from '../../../../samples/reduced-motion.ts?raw'
+import react from '../../../../samples/reduced-motion.tsx?raw'
+
+Some people set their device to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) because movement on screen makes them ill or distracts them. For them, the focus ring appears on each element straight away instead of sliding and scaling. It keeps its color, thickness and other settings.
+
+You don't need to do anything. This is the default, [`motion: 'auto'`](/api/configuration#motion), and it responds if someone changes the setting while your page is open.
+
+<Demo
+  look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+  steps={[{ focus: '[data-a]' }, { focus: '[data-b]' }, { focus: '[data-c]' }]}
+  stages={[
+    { caption: 'Usual motion', look: { motion: 'always' } },
+    { caption: 'Reduced motion', look: { motion: 'never' } },
+  ]}
+>
+  <button type="button" class="demo-button" data-a>
+    One
+  </button>
+  <button type="button" class="demo-button" data-b>
+    Two
+  </button>
+  <button type="button" class="demo-button" data-c>
+    Three
+  </button>
+</Demo>
+
+## Offer a setting
+
+A device has one setting for every kind of motion. Someone may turn it on to stop large animations, but still find that a moving focus ring helps them follow where they are.
+
+If your site has its own motion setting, pass the user's choice as `motion`. Use `'auto'` until they choose.
+
+<Tabs labels={['JavaScript', 'React']} group="language">
+  <Code slot="javascript" code={javascript} lang="ts" meta="{7}" />
+  <Code slot="react" code={react} lang="tsx" meta="{5}" />
+</Tabs>
+
+<Note>
+  Setting `'always'` without giving people a choice overrides what they asked
+  their device to do.
+</Note>

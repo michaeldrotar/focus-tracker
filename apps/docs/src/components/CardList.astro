@@ -1,0 +1,38 @@
+---
+// Links to every other page in this part of the docs.
+import { getText } from '../i18n'
+import { getNav, isSamePage } from '../nav'
+
+const section = getNav(getText(Astro.currentLocale)).find(({ pages }) =>
+  pages.some(({ href }) => isSamePage(href, Astro.url.pathname)),
+)
+const pages = section?.pages.slice(1) ?? []
+---
+
+<ul>
+  {pages.map(({ title, href }) => (
+    <li>
+      <a href={href}>{title}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: block;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--panel);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

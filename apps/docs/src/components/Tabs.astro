@@ -1,0 +1,129 @@
+---
+// Shows one block of code at a time. Every group with the same name follows the visitor's choice.
+import { getText } from '../i18n'
+
+interface Props {
+  labels: string[]
+  group: string
+}
+const { labels, group } = Astro.props
+const text = getText(Astro.currentLocale)
+const panels = await Promise.all(
+  labels.map((label) => Astro.slots.render(label.toLowerCase())),
+)
+---
+
+<code-tabs data-group={group} data-code>
+  <div class="bar">
+    <div role="tablist" aria-label={group}>
+      {labels.map((label, index) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+    <button type="button" data-copy data-copied={text.copied}>
+      {text.copy}
+    </button>
+  </div>
+  {panels.map((html, index) => (
+    <div
+      role="tabpanel"
+      aria-label={labels[index]}
+      hidden={index > 0}
+      set:html={html}
+    />
+  ))}
+</code-tabs>
+
+<script>
+  class CodeTabs extends HTMLElement {
+    get tabs() {
+      return [...this.querySelectorAll<HTMLButtonElement>('[role=tab]')]
+    }
+
+    connectedCallback() {
+      const { tabs } = this
+      const key = `tab-${this.dataset.group}`
+      for (const [index, tab] of tabs.entries()) {
+        tab.addEventListener('click', () => {
+          const label = tab.textContent ?? ''
+          const group = `code-tabs[data-group="${this.dataset.group}"]`
+          for (const other of document.querySelectorAll<CodeTabs>(group))
+            other.show(label)
+          try {
+            localStorage.setItem(key, label)
+          } catch {
+            // Storage is blocked, so the choice lasts until they leave the page.
+          }
+        })
+        tab.addEventListener('keydown', ({ key: pressed }) => {
+          const move = { ArrowLeft: -1, ArrowRight: 1 }[pressed]
+          if (!move) return
+          const next = tabs[(index + move + tabs.length) % tabs.length]
+          next?.focus()
+          next?.click()
+        })
+      }
+      try {
+        this.show(localStorage.getItem(key) ?? '')
+      } catch {
+        // Storage is blocked, so nothing was saved.
+      }
+    }
+
+    show(label: string) {
+      const picked = this.tabs.findIndex((tab) => tab.textContent === label)
+      if (picked < 0) return
+      const panels = this.querySelectorAll<HTMLElement>('[role=tabpanel]')
+      for (const [index, tab] of this.tabs.entries()) {
+        tab.setAttribute('aria-selected', String(index === picked))
+        tab.tabIndex = index === picked ? 0 : -1
+        panels[index]!.hidden = index !== picked
+      }
+    }
+  }
+  customElements.define('code-tabs', CodeTabs)
+</script>
+
+<style>
+  code-tabs {
+    display: block;
+    min-width: 0;
+    border-radius: 16px;
+    background: var(--panel);
+  }
+  .bar,
+  [role='tablist'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .bar {
+    padding: 12px 12px 0;
+  }
+  button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  button[aria-selected='true'] {
+    background: var(--text);
+    color: var(--background);
+  }
+  [role='tabpanel'] :global(pre + pre) {
+    border-top: 2px solid var(--background);
+    border-radius: 0;
+  }
+</style>

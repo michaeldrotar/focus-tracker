@@ -4,5 +4,9 @@ module.exports = {
   singleQuote: true,
   tabWidth: 2,
   useTabs: false,
-  plugins: ['prettier-plugin-packagejson', 'prettier-plugin-tailwindcss'],
+  plugins: [
+    'prettier-plugin-astro',
+    'prettier-plugin-packagejson',
+    'prettier-plugin-tailwindcss',
+  ],
 }

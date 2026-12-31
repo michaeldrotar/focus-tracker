@@ -1,220 +1,177 @@
-import { FocusRingArea } from 'react-proper-focus'
-import CodeBlock from '@theme/CodeBlock'
-import dedent from 'dedent'
-import type { FocusRingConfiguration } from 'proper-focus'
-import type { HTMLAttributes } from 'react'
-import { useState } from 'react'
-import { HomepageMainDemo } from './HomepageMainDemo'
-import { SampleCodeTabs } from './SampleCodeTabs'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
+import { useEffect, useRef, useState } from 'react'
+import type { en } from '../i18n/en'
+import { getJavaScript, getReact, type Look } from '../lib/generate'
+import { addPlayer } from '../scripts/player'
+import styles from './Generator.module.css'
 
-export type GeneratorProps = Pick<HTMLAttributes<HTMLElement>, 'className'>
+const start = { color: '#F0452D', thickness: 4, offset: 4, boxShadow: '' }
 
-function buildJsConfigString(userConfig: Partial<FocusRingConfiguration>) {
-  let configString = ''
-  const indent = '  '
-  if (userConfig.color) {
-    configString += `${indent}color: '${userConfig.color}',\n`
+// Matches a new install, instead of the look this site uses.
+const defaults = {
+  boxShadow: 'none',
+  color: '-webkit-focus-ring-color',
+  motion: 'auto',
+  offset: 0,
+  target: 'target',
+  thickness: 1,
+} as const
+
+/** Leaves out settings that match the defaults, so the code stays short. */
+function getLook(values: typeof start, usesBrowserColor: boolean): Look {
+  const { boxShadow, color, offset, thickness } = values
+  const shadow = boxShadow.trim()
+  return {
+    ...(usesBrowserColor ? {} : { color }),
+    ...(thickness === defaults.thickness ? {} : { thickness }),
+    ...(offset === defaults.offset ? {} : { offset }),
+    ...(!shadow || shadow === 'none' ? {} : { boxShadow: shadow }),
   }
-  if (userConfig.thickness && userConfig.thickness !== 1) {
-    configString += `${indent}thickness: ${userConfig.thickness},\n`
-  }
-  if (userConfig.offset) {
-    configString += `${indent}offset: ${userConfig.offset},\n`
-  }
-  if (userConfig.boxShadow && userConfig.boxShadow !== 'none') {
-    configString += `${indent}boxShadow: '${userConfig.boxShadow}',\n`
-  }
-  if (configString !== '') {
-    configString = `\n${configString}`
-  }
-  return configString
 }
 
-function buildReactConfigString(userConfig: Partial<FocusRingConfiguration>) {
-  let configString = ''
-  if (userConfig.color) {
-    configString += ` color="${userConfig.color}"`
-  }
-  if (userConfig.thickness && userConfig.thickness !== 1) {
-    configString += ` thickness={${userConfig.thickness}}`
-  }
-  if (userConfig.offset) {
-    configString += ` offset={${userConfig.offset}}`
-  }
-  if (userConfig.boxShadow && userConfig.boxShadow !== 'none') {
-    configString += ` boxShadow="${userConfig.boxShadow}"`
-  }
-  return configString
-}
+export function Generator({
+  text,
+  demo,
+  copy,
+  copied,
+}: {
+  text: (typeof en)['generator']
+  demo: (typeof en)['demo']
+  copy: string
+  copied: string
+}) {
+  const [values, setValues] = useState(start)
+  const [usesBrowserColor, setUsesBrowserColor] = useState(false)
+  const [language, setLanguage] = useState('JavaScript')
+  const [isCopied, setIsCopied] = useState(false)
 
-export function Generator(props: GeneratorProps) {
-  // need to merge our own default config so the demo is true to a new install that doesn't
-  // inherit from the doc's own config
-  const defaultConfig: FocusRingConfiguration = {
-    color: '-webkit-focus-ring-color',
-    thickness: 1,
-    offset: 0,
-    boxShadow: 'none',
-    motion: 'auto',
-    target: 'target',
-  }
-  const [userConfig, setUserConfig] = useState<Partial<FocusRingConfiguration>>(
-    { thickness: 1, offset: 0, boxShadow: 'none' },
-  )
+  const previewRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const preview = previewRef.current
+    if (!preview) return
+    const targets = preview.querySelectorAll<HTMLElement>('input, button')
+    const ring = createOtherFocusRing()
+    let index = 0
+    const next = () => ring.focus(targets[index++ % targets.length]!)
+    next()
+    const removePlayer = addPlayer(preview, demo, next)
+    return () => {
+      removePlayer()
+      ring.destroy()
+    }
+  }, [demo])
 
-  const jsConfigString = buildJsConfigString(userConfig)
-  const reactConfigString = buildReactConfigString(userConfig)
+  const look = getLook(values, usesBrowserColor)
+  const code = language === 'React' ? getReact(look) : getJavaScript(look)
+  const set = (change: Partial<typeof start>) =>
+    setValues((current) => ({ ...current, ...change }))
 
   return (
-    <div {...props}>
-      <div className="flex w-full flex-col gap-8 sm:flex-row">
-        <div className="flex-auto">
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
+    <div className={styles.generator}>
+      <form
+        className={styles.settings}
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <label>
+          {text.color}
+          <input
+            disabled={usesBrowserColor}
+            onChange={(event) => set({ color: event.target.value })}
+            type="color"
+            value={values.color}
+          />
+        </label>
+        <label className={styles.check}>
+          <input
+            checked={usesBrowserColor}
+            onChange={(event) => setUsesBrowserColor(event.target.checked)}
+            type="checkbox"
+          />
+          {text.browserColor}
+        </label>
+        {(
+          [
+            ['thickness', 1, 12],
+            ['offset', -8, 16],
+          ] as const
+        ).map(([name, min, max]) => (
+          <label key={name}>
+            <span>
+              {text[name]} <output>{values[name]}</output>
+            </span>
+            <input
+              max={max}
+              min={min}
+              onChange={(event) => set({ [name]: Number(event.target.value) })}
+              type="range"
+              value={values[name]}
+            />
+          </label>
+        ))}
+        <label>
+          {text.boxShadow}
+          <input
+            onChange={(event) => set({ boxShadow: event.target.value })}
+            placeholder="0 0 12px 4px currentColor"
+            type="text"
+            value={values.boxShadow}
+          />
+        </label>
+      </form>
+
+      <section
+        aria-label={text.preview}
+        className={styles.preview}
+        ref={previewRef}
+      >
+        <FocusRingArea {...defaults} {...look}>
+          <div className={styles.sample} {...{ inert: '' }}>
+            <h2>{text.sample.title}</h2>
+            <input
+              aria-label={text.sample.name}
+              placeholder={text.sample.name}
+            />
+            <label className={styles.check}>
+              <input type="checkbox" />
+              {text.sample.window}
+            </label>
+            <div className={styles.buttons}>
+              <button type="button">{text.sample.book}</button>
+              <button className={styles.quiet} type="button">
+                {text.sample.cancel}
+              </button>
+            </div>
+          </div>
+        </FocusRingArea>
+      </section>
+
+      <section className={styles.code}>
+        <div className={styles.bar}>
+          {['JavaScript', 'React'].map((name) => (
+            <button
+              aria-pressed={name === language}
+              key={name}
+              onClick={() => setLanguage(name)}
+              type="button"
+            >
+              {name}
+            </button>
+          ))}
+          <button
+            className={styles.copy}
+            onClick={async () => {
+              await navigator.clipboard.writeText(code)
+              setIsCopied(true)
+              setTimeout(() => setIsCopied(false), 1500)
             }}
+            type="button"
           >
-            <div className="mt-2">
-              <div>
-                <label className="font-bold text-neutral-700" htmlFor="color">
-                  Color
-                </label>
-              </div>
-              <input
-                id="color"
-                onChange={(event) => {
-                  setUserConfig((config) => {
-                    const value = event.target.value
-                    if (value === '') {
-                      delete config.color
-                      return config
-                    }
-                    return { ...config, color: value }
-                  })
-                }}
-                type="color"
-                value={userConfig.color}
-              />
-            </div>
-            <div className="mt-2">
-              <div>
-                <label
-                  className="font-bold text-neutral-700"
-                  htmlFor="thickness"
-                >
-                  Thickness
-                </label>
-              </div>
-              <input
-                id="thickness"
-                min={0}
-                onChange={(event) => {
-                  setUserConfig((config) => {
-                    const value = parseInt(event.target.value)
-                    if (isNaN(value)) {
-                      delete config.thickness
-                      return config
-                    }
-                    return { ...config, thickness: value }
-                  })
-                }}
-                type="number"
-                value={userConfig.thickness}
-              />
-            </div>
-            <div className="mt-2">
-              <div>
-                <label className="font-bold text-neutral-700" htmlFor="offset">
-                  Offset
-                </label>
-              </div>
-              <input
-                id="offset"
-                onChange={(event) => {
-                  setUserConfig((config) => {
-                    const value = parseInt(event.target.value)
-                    if (isNaN(value)) {
-                      delete config.offset
-                      return config
-                    }
-                    return { ...config, offset: value }
-                  })
-                }}
-                type="number"
-                value={userConfig.offset}
-              />
-            </div>
-            <div className="mt-2">
-              <div>
-                <label
-                  className="font-bold text-neutral-700"
-                  htmlFor="boxShadow"
-                >
-                  Box Shadow
-                </label>
-              </div>
-              <input
-                id="boxShadow"
-                onChange={(event) => {
-                  setUserConfig((config) => {
-                    const value = event.target.value
-                    if (value === '') {
-                      delete config.boxShadow
-                      return config
-                    }
-                    return { ...config, boxShadow: value }
-                  })
-                }}
-                type="text"
-                value={userConfig.boxShadow}
-              />
-            </div>
-          </form>
+            {isCopied ? copied : copy}
+          </button>
         </div>
-        <div className="flex flex-auto flex-col items-center justify-center">
-          <FocusRingArea
-            refProperty="rootRef"
-            {...defaultConfig}
-            {...userConfig}
-          >
-            <HomepageMainDemo />
-          </FocusRingArea>
-        </div>
-      </div>
-      <SampleCodeTabs className="mt-8">
-        <SampleCodeTabs.Typescript>
-          <CodeBlock language="typescript">
-            {dedent(`
-              import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
-              import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
-
-              registerFocusRingArea(document.body, {{config}})
-              startUserFocusRing()
-            `).replace('{config}', jsConfigString)}
-          </CodeBlock>
-        </SampleCodeTabs.Typescript>
-        <SampleCodeTabs.React>
-          <CodeBlock language="tsx">
-            {dedent(`
-              import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
-              import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
-
-              function App() {
-                return (
-                  <>
-                    <FocusRingArea${reactConfigString}>
-                      <body>
-                        {/* ... */}
-                      </body>
-                    </FocusRingArea>
-                    <UserFocusRing />
-                  </>
-                )
-              }
-            `)}
-          </CodeBlock>
-        </SampleCodeTabs.React>
-      </SampleCodeTabs>
+        <pre>{code}</pre>
+      </section>
     </div>
   )
 }

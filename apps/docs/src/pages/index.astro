@@ -1,0 +1,256 @@
+---
+import Code from '../components/Code.astro'
+import Demo from '../components/Demo.astro'
+import BigP from '../components/home/BigP.astro'
+import Tabs from '../components/Tabs.astro'
+import { getText } from '../i18n'
+import Base from '../layouts/Base.astro'
+
+const text = getText(Astro.currentLocale)
+const { looks, people, setup, start } = text.home
+
+const examples = [
+  {
+    caption: looks.bold,
+    look: { color: 'var(--text)', thickness: 8, offset: 5 },
+  },
+  {
+    caption: looks.double,
+    look: {
+      color: 'var(--accent)',
+      thickness: 3,
+      offset: 0,
+      boxShadow: '0 0 0 7px var(--panel), 0 0 0 10px var(--accent)',
+    },
+  },
+  {
+    caption: looks.glow,
+    look: {
+      color: 'var(--accent)',
+      thickness: 2,
+      offset: 3,
+      boxShadow: '0 0 22px 7px currentColor',
+    },
+  },
+]
+
+const javascript = `import { properFocus } from 'proper-focus'
+
+properFocus.register(document.body, {
+  color: 'tomato',
+  thickness: 4,
+})
+properFocus.start()`
+
+const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
+
+<FocusRingArea color="tomato" thickness={4}>
+  <body>...</body>
+</FocusRingArea>
+<UserFocusRing />`
+---
+
+<Base>
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <div class="words">
+        <h1 class="slant">
+          Proper
+          <br />
+          Focus
+        </h1>
+        <p class="tagline">{text.tagline}</p>
+        <p class="description">{text.description}</p>
+        <div class="start">
+          <a class="button" href="/get-started/">
+            {start}
+          </a>
+          <code>npm i proper-focus</code>
+        </div>
+      </div>
+      <div class="ring">
+        <BigP />
+      </div>
+    </section>
+
+    <section class="looks">
+      <div class="intro">
+        <h2 class="slant">{looks.title}</h2>
+        <p>
+          {looks.text} <a href="/api/configuration">{looks.link}</a>
+        </p>
+      </div>
+      <Demo
+        steps={[
+          { focus: '[data-a]' },
+          { focus: '[data-b]' },
+          { focus: 'input' },
+        ]}
+        stages={examples}
+      >
+        <button type="button" class="demo-button" data-a>
+          {looks.save}
+        </button>
+        <button type="button" class="demo-button quiet" data-b>
+          {looks.undo}
+        </button>
+        <input
+          class="field"
+          aria-label={looks.field}
+          placeholder={looks.field}
+        />
+      </Demo>
+    </section>
+
+    <section class="setup">
+      <div class="intro">
+        <h2 class="slant">{setup.title}</h2>
+        <p>
+          {setup.text} <a href="/get-started/">{setup.link}</a>
+        </p>
+      </div>
+      <Tabs labels={['JavaScript', 'React']} group="language">
+        <Code slot="javascript" code={javascript} lang="ts" />
+        <Code slot="react" code={react} lang="tsx" />
+      </Tabs>
+    </section>
+
+    <section class="people">
+      <h2 class="slant">{people.title}</h2>
+      <ul>
+        {people.items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    outline: none;
+  }
+  section {
+    padding: clamp(56px, 8vw, 104px) var(--gutter);
+  }
+  h2 {
+    font-size: clamp(42px, 6vw, 76px);
+  }
+  p {
+    max-width: 34em;
+  }
+  .hero {
+    display: grid;
+    /* The ring stops shrinking at 500px, then runs off the right side. */
+    grid-template-columns: minmax(440px, 480px) minmax(500px, 640px);
+    justify-content: space-between;
+    align-items: end;
+    padding-top: 24px;
+    padding-bottom: 48px;
+    overflow-x: clip;
+  }
+  .words {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-self: start;
+    max-width: calc(100vw - 2 * var(--gutter));
+    /* Leaves room for the tail. */
+    padding: 20px 0 110px;
+  }
+  h1 {
+    font-size: clamp(64px, 9.4vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+  .tagline {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .description {
+    max-width: 430px;
+    color: var(--soft);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .start code {
+    padding: 0;
+    background: none;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .intro p {
+    color: var(--soft);
+  }
+  .intro a {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .looks .intro {
+    margin-bottom: 40px;
+  }
+  .field {
+    width: 100%;
+    max-width: 210px;
+    height: 48px;
+    padding: 0 16px;
+    border: 2px solid var(--soft);
+    border-radius: 12px;
+    background: var(--background);
+  }
+
+  .setup {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 40px clamp(40px, 6vw, 88px);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 32px 48px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding-top: 20px;
+    border-top: 4px solid var(--text);
+  }
+  li p {
+    margin-top: 8px;
+    color: var(--soft);
+  }
+
+  @media (max-width: 640px) {
+    .words {
+      padding-bottom: 72px;
+    }
+  }
+  @media (max-width: 860px) {
+    .setup {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

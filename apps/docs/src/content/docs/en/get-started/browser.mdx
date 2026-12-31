@@ -1,0 +1,33 @@
+---
+title: Browser
+description: Add the focus ring with a script tag, without a build step.
+---
+
+import Install from '../../../../components/Install.astro'
+import Note from '../../../../components/Note.astro'
+
+<Install name="proper-focus" />
+
+Add the scripts just before `</body>`, so the body exists when they run. Everything is on `window.properFocus`.
+
+```html
+<script src="/node_modules/proper-focus/dist/index.global.js"></script>
+<script>
+  window.properFocus.register(document.body, { color: 'tomato', thickness: 3 })
+  window.properFocus.start()
+</script>
+```
+
+`properFocus` has four functions, which are shorter names for the ones in the [API](/api/functions):
+
+| Function                           | Same as                                                             |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| `register(element, configuration)` | [`registerFocusRingArea`](/api/functions#registerfocusringarea)     |
+| `unregister(element)`              | [`unregisterFocusRingArea`](/api/functions#unregisterfocusringarea) |
+| `start()`                          | [`startUserFocusRing`](/api/functions#startuserfocusring)           |
+| `stop()`                           | [`stopUserFocusRing`](/api/functions#stopuserfocusring)             |
+
+<Note>
+  If you have a build step, use the [module](/get-started/module) instead. It
+  only includes the parts you import.
+</Note>

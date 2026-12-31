@@ -1,0 +1,22 @@
+---
+import Code from './Code.astro'
+import type { ApiEntry } from '../lib/api'
+
+interface Props {
+  entries: ApiEntry[]
+  /** Shown instead of the signature, for components. */
+  hideSignature?: boolean
+}
+const { entries, hideSignature } = Astro.props
+---
+
+{entries.map(({ name, importCode, signature, html }) => (
+  <section>
+    <h2 id={name.toLowerCase()}>{name}</h2>
+    <Fragment set:html={html} />
+    <Code
+      code={hideSignature ? importCode : `${importCode}\n\n${signature}`}
+      lang="ts"
+    />
+  </section>
+))}
