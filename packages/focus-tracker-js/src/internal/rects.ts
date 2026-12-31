@@ -29,11 +29,20 @@ export function getElementRect(element: Element): Rect {
 /**
  * Gets how far the page scrolls without the focus tracker, which can otherwise
  * hold the page open after its content shrinks.
+ *
+ * Only changes the container to measure if it extends past the filled area.
  */
-function getPageSize(containerEl: HTMLElement) {
+function getPageSize(
+  containerEl: HTMLElement,
+  filled: { left: number; right: number; bottom: number },
+) {
   const page = document.scrollingElement ?? document.documentElement
   let { scrollWidth, scrollHeight } = page
   const { left, right, bottom } = containerEl.getBoundingClientRect()
+  const extendsPastFilled =
+    left < filled.left - 1 ||
+    right > filled.right + 1 ||
+    bottom > filled.bottom + 1
   const reachesSide =
     scrollWidth > page.clientWidth &&
     Math.max(right + window.scrollX, page.clientWidth - left - window.scrollX) >
@@ -41,7 +50,7 @@ function getPageSize(containerEl: HTMLElement) {
   const reachesBottom =
     scrollHeight > page.clientHeight &&
     bottom + window.scrollY > scrollHeight - 1
-  if (reachesSide || reachesBottom) {
+  if (extendsPastFilled && (reachesSide || reachesBottom)) {
     // Fixed elements don't count towards the size.
     containerEl.style.position = 'fixed'
     ;({ scrollWidth, scrollHeight } = page)
@@ -77,7 +86,11 @@ export function getPageRect(target: Rect, containerEl: HTMLElement): Rect {
   const targetRight = target.x + target.width * 2
   const targetBottom = target.y + target.height * 2
   if (targetLeft < left || targetRight > right || targetBottom > bottom) {
-    const { scrollWidth, scrollHeight } = getPageSize(containerEl)
+    const { scrollWidth, scrollHeight } = getPageSize(containerEl, {
+      left,
+      right,
+      bottom,
+    })
     // Pages written right to left scroll past the left edge instead.
     const pageLeft = pageX + clientWidth - scrollWidth
     left = Math.min(left, Math.max(targetLeft, pageLeft))
