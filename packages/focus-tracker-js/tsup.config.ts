@@ -13,6 +13,8 @@ export default defineConfig((options) => [
     ],
     format: ['cjs', 'esm'],
     dts: true,
+    // Shares one copy of the state between the files, or they can't work together.
+    splitting: true,
     sourcemap: true,
     external: [],
     ...options,
