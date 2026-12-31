@@ -143,8 +143,12 @@ run(
   ...['-color_trc', 'bt709', '-movflags', '+faststart'],
   join(FILM_OUT, 'proper-focus.mp4'),
 )
-run(
-  ...['-i', getPath(0), '-vf', 'scale=1920:-1:flags=lanczos'],
-  ...['-q:v', '3', join(FILM_OUT, 'proper-focus.jpg')],
-)
+const save = (name, seconds) =>
+  run(
+    ...['-i', getPath(Math.round(seconds * fps))],
+    ...['-vf', 'scale=1920:-1:flags=lanczos', '-q:v', '3'],
+    join(FILM_OUT, name),
+  )
+save('proper-focus.jpg', 0)
+save('proper-focus-still.jpg', 3.35) // The ring is on Edit, in the menu.
 await rm(folder, { recursive: true })
