@@ -26,6 +26,9 @@
       "require": "./dist/UserFocusTracker.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "npm run build -- --watch",

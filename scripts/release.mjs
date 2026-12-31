@@ -1,6 +1,7 @@
 // Releases the packages to npm and the docs to Vercel together.
 // If a step fails, fix the problem and run it again. Finished steps are skipped or safe to repeat.
 import { execFileSync } from 'node:child_process'
+import { rmSync } from 'node:fs'
 
 const VERCEL = [
   '--yes',
@@ -41,6 +42,10 @@ if (!canRun('git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'))
 if (!canRun('npm', 'whoami')) stop('sign in with `npm login` first.')
 if (!canRun('npx', ...VERCEL, 'whoami'))
   stop('sign in with `npx vercel login` first.')
+
+// Files left over from earlier builds would be published too.
+for (const name of ['focus-tracker-js', 'react-focus-tracker'])
+  rmSync(`packages/${name}/dist`, { recursive: true, force: true })
 
 run('npx', 'turbo', 'run', 'build', 'lint', 'test')
 
