@@ -1,4 +1,4 @@
-# Focus Tracker
+# Proper Focus
 
 Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
 

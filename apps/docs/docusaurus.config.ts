@@ -5,9 +5,9 @@ import posthogPlugin from './plugins/posthog-plugin.cjs'
 import tailwindPlugin from './plugins/tailwind-plugin.cjs'
 
 const config: Config = {
-  title: 'Smooth Focus',
+  title: 'Proper Focus',
   tagline: 'Accessible keyboard navigation for the web.',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/logo.svg',
 
   // Set the production url of your site here
   url: 'https://focus-tracker.michaeldrotar.com',
@@ -61,10 +61,11 @@ const config: Config = {
   themeConfig: {
     image: 'img/social-banner.png',
     navbar: {
-      title: 'Smooth Focus',
+      title: 'Proper Focus',
       logo: {
-        alt: 'Smooth Focus',
-        src: 'img/box-icon.svg',
+        alt: 'Proper Focus',
+        src: 'img/logo.svg',
+        srcDark: 'img/logo-dark.svg',
       },
       items: [
         {

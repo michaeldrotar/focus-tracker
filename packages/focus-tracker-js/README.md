@@ -4,7 +4,7 @@
 [![NPM License](https://img.shields.io/npm/l/%40michaeldrotar%2Ffocus-tracker-js.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
 [![NPM Downloads](https://img.shields.io/npm/dt/%40michaeldrotar%2Ffocus-tracker-js.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/focus-tracker-js)
 
-Typescript-friendly Focus Tracker library for use with browsers or frameworks.
+Proper Focus for browsers and any framework, with TypeScript types included.
 
 Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
 
