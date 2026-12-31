@@ -3,6 +3,7 @@ import Code from '../components/Code.astro'
 import Demo from '../components/Demo.astro'
 import Gallery from '../components/home/Gallery.astro'
 import BigP from '../components/home/BigP.astro'
+import Video from '../components/home/Video.astro'
 import Shapes from '../components/Shapes.astro'
 import Tabs from '../components/Tabs.astro'
 import { getText } from '../i18n'
@@ -57,8 +58,7 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
     <section class="hero">
       <div class="words">
         <h1 class="slant">
-          Proper
-          <br />
+          Proper <br />
           Focus
         </h1>
         <p class="tagline">{text.tagline}</p>
@@ -71,7 +71,9 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
         </div>
       </div>
       <div class="ring">
-        <BigP />
+        <BigP>
+          <Video />
+        </BigP>
       </div>
     </section>
 
@@ -164,8 +166,7 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
   }
   .hero {
     display: grid;
-    /* The ring stops shrinking at 500px, then runs off the right side. */
-    grid-template-columns: minmax(440px, 480px) minmax(500px, 640px);
+    grid-template-columns: minmax(440px, 480px) minmax(500px, 760px);
     justify-content: space-between;
     align-items: end;
     padding-top: 24px;
@@ -193,6 +194,7 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
   .description {
     max-width: 430px;
@@ -263,9 +265,62 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
     color: var(--soft);
   }
 
-  @media (max-width: 640px) {
+  /* Keeps the command off the tail. */
+  @media (max-width: 1320px) and (min-width: 1001px) {
+    .start {
+      flex-direction: column;
+      align-items: start;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 1080px) {
+    .hero {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    }
+  }
+  /* The words, then the ring, both in the middle of the page. */
+  @media (max-width: 1000px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 36px;
+      padding-bottom: 0;
+    }
     .words {
-      padding-bottom: 72px;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0 0;
+      text-align: center;
+    }
+    h1 {
+      font-size: min(14vw, 120px);
+    }
+    h1 br {
+      display: none;
+    }
+    .tagline {
+      font-size: clamp(21px, 6.4vw, 34px);
+    }
+    .description {
+      max-width: 30em;
+      text-wrap: balance;
+    }
+    .start {
+      justify-content: center;
+      gap: 16px;
+    }
+    /* Its loop nearly fills the page, whose edge cuts off the tail. */
+    .ring {
+      width: min((100vw - 24px) * 1.127, 760px);
+      margin-bottom: -6%;
+    }
+  }
+  @media (max-width: 480px) {
+    .start .button {
+      padding: 0 22px;
+    }
+    .start code {
+      font-size: 15px;
     }
   }
   @media (max-width: 860px) {

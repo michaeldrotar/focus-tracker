@@ -3,7 +3,7 @@ import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
 import { useEffect, useRef, useState } from 'react'
 import type { en } from '../i18n/en'
 import { getJavaScript, getReact, type Look } from '../lib/generate'
-import { addPlayer } from '../scripts/player'
+import { addPlayer, repeat } from '../scripts/player'
 import styles from './Generator.module.css'
 
 const start = { color: '#F0452D', thickness: 4, offset: 4, boxShadow: '' }
@@ -56,7 +56,7 @@ export function Generator({
     let index = 0
     const next = () => ring.focus(targets[index++ % targets.length]!)
     next()
-    const removePlayer = addPlayer(preview, demo, next)
+    const removePlayer = addPlayer(preview, demo, repeat(next))
     return () => {
       removePlayer()
       ring.destroy()

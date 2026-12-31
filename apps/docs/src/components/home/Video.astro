@@ -1,0 +1,80 @@
+---
+// The promo video, inside the ring at the top of the page. It's silent, and
+// plays while it's on screen.
+import { getText } from '../../i18n'
+
+const { label, pause, play } = getText(Astro.currentLocale).home.video
+---
+
+<promo-video data-play={play} data-pause={pause}>
+  <video
+    src="/media/proper-focus.mp4"
+    poster="/media/proper-focus.jpg"
+    width="1920"
+    height="1080"
+    aria-label={label}
+    preload="none"
+    loop
+    muted
+    playsinline
+  ></video>
+</promo-video>
+
+<script>
+  import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+  import { addPlayer } from '../../scripts/player'
+
+  class PromoVideo extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector('video')!
+      const { play = '', pause = '' } = this.dataset
+      registerFocusRingArea(this, { ringClass: 'leaning', thickness: 0 })
+      addPlayer(this, { play, pause }, (block) => {
+        // Some devices don't let videos start by themselves, such as to save power.
+        video.play().catch(({ name }) => {
+          if (name === 'NotAllowedError') block()
+        })
+        return () => video.pause()
+      })
+    }
+  }
+  customElements.define('promo-video', PromoVideo)
+</script>
+
+<style>
+  promo-video {
+    position: absolute;
+    inset: 0;
+    border-radius: 24.7% / 35.1%;
+    overflow: hidden;
+  }
+  /* Stands up straight inside the leaning ring, and reaches its corners. */
+  video {
+    display: block;
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    transform: translateX(-50%) skewX(13deg);
+  }
+  /* The ring already leans, so the glass doesn't have to. */
+  promo-video :global(.player-cover) {
+    --slant: 0px;
+  }
+  promo-video :global(.player-cover i) {
+    transform: skewX(13deg);
+  }
+
+  /* Leans with the video, and fills the gap around it. Focus rings get a box
+     that fits all of it, so this leaves out what the leaning adds. */
+  :global(.leaning::before) {
+    content: '';
+    position: absolute;
+    inset: 0 7%;
+    border-radius: 24.7% / 35.1%;
+    box-shadow: 0 0 0 8px currentColor;
+    transform: skewX(-13deg);
+  }
+</style>

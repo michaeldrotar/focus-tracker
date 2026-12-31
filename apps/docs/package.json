@@ -8,6 +8,7 @@
     "dev": "astro dev --port 3002",
     "lint": "astro check",
     "preview": "astro preview",
+    "record": "node scripts/record-film.mjs",
     "test": "node scripts/check-links.mjs"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
     "pagefind": "^1.6.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.4.5"
   },
   "engines": {

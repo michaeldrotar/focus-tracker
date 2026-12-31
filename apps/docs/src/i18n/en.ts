@@ -50,6 +50,12 @@ export const en = {
 
   home: {
     start: 'Get started',
+    video: {
+      label:
+        'Someone presses Tab, and the focus ring moves through one small world after another.',
+      play: 'Play video',
+      pause: 'Pause video',
+    },
     looks: {
       title: 'Your look, not ours.',
       text: 'Color is only the start. Make the ring bold, doubled or glowing, and change it for any part of your page.',

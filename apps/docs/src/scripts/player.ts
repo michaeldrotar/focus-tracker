@@ -3,14 +3,15 @@ import '../styles/player.css'
 /**
  * Makes a demo one big button that plays and pauses it.
  *
- * Calls `next` for each step, but only while the demo is on screen. Dark glass
- * with a play icon covers it while it's paused, which is how it starts for
- * people who prefer reduced motion.
+ * Calls `start` to play it, but only while the demo is on screen, and the
+ * function that `start` returns to stop it. If it can't play, `start` can call
+ * `block` to show it as paused. Dark glass with a play icon covers it while it's
+ * paused, which is how it starts for people who prefer reduced motion.
  */
 export function addPlayer(
   demo: HTMLElement,
   text: { play: string; pause: string },
-  next: () => void,
+  start: (block: () => void) => () => void,
 ) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const button = document.createElement('button')
@@ -24,13 +25,18 @@ export function addPlayer(
 
   let isPlaying = !calm.matches
   let isSeen = false
-  let timer: ReturnType<typeof setInterval> | undefined
+  let stop: (() => void) | undefined
 
   function update() {
-    clearInterval(timer)
-    if (isPlaying && isSeen) timer = setInterval(next, 1200)
+    stop?.()
+    stop = isPlaying && isSeen ? start(block) : undefined
     button.ariaLabel = isPlaying ? text.pause : text.play
     demo.classList.toggle('paused', !isPlaying)
+  }
+
+  function block() {
+    isPlaying = false
+    update()
   }
 
   button.addEventListener('click', () => {
@@ -49,9 +55,17 @@ export function addPlayer(
   update()
 
   return function remove() {
-    clearInterval(timer)
+    stop?.()
     observer.disconnect()
     button.remove()
     cover.remove()
+  }
+}
+
+/** Plays a demo by calling `next` for each step. */
+export function repeat(next: () => void) {
+  return () => {
+    const timer = setInterval(next, 1200)
+    return () => clearInterval(timer)
   }
 }

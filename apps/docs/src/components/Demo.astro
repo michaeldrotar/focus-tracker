@@ -63,7 +63,7 @@ const shown: Partial<DemoStage>[] = stages ?? [{ caption: steps[0]?.caption }]
   import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
   import type { FocusRingConfiguration } from 'proper-focus/FocusRingConfiguration'
   import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
-  import { addPlayer } from '../scripts/player'
+  import { addPlayer, repeat } from '../scripts/player'
   import type { DemoStep } from './Demo.astro'
 
   type Look = Partial<FocusRingConfiguration>
@@ -110,7 +110,7 @@ const shown: Partial<DemoStage>[] = stages ?? [{ caption: steps[0]?.caption }]
       }
       next()
       const { play = '', pause = '' } = this.dataset
-      addPlayer(this, { play, pause }, next)
+      addPlayer(this, { play, pause }, repeat(next))
     }
   }
   customElements.define('focus-demo', FocusDemo)

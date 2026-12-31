@@ -1,0 +1,166 @@
+---
+// Everyday controls: a few buttons, and a menu that opens.
+import '../styles/global.css'
+import { getText } from '../i18n'
+
+const { shapes } = getText('en')
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>{shapes.name}</title>
+  </head>
+  <body>
+    <div class="post">
+      <svg class="photo" viewBox="0 0 150 190" preserveAspectRatio="none">
+        <path fill="#8fd0f5" d="M0 0h150v190H0z"></path>
+        <circle cx="106" cy="50" r="18" fill="#fff3c4"></circle>
+        <path fill="#3f7fa8" d="M0 128 48 74l34 42 24-26 44 46v54H0z"></path>
+        <path fill="#1f5677" d="M0 150q40-16 76 0t74-4v44H0z"></path>
+      </svg>
+      <strong>{shapes.name}</strong>
+      <div class="buttons">
+        <button class="like" aria-label="Like">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"></path>
+          </svg>
+        </button>
+        <button class="comment" aria-label="Comment">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 5h14v11h-8l-4 3.5V16H5z"></path>
+          </svg>
+        </button>
+        <button class="more" aria-label="More">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="4"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="menu">
+        <button class="share">Share</button>
+        <button class="edit">Edit</button>
+        <button class="remove">Delete</button>
+      </div>
+    </div>
+    <script>
+      import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
+
+      const ring = createOtherFocusRing({
+        color: '#1f45c9',
+        offset: 3,
+        thickness: 5,
+      })
+      const get = (selector: string) =>
+        document.querySelector<HTMLElement>(selector)!
+      const stops = ['.like', '.comment', '.more', '.share', '.edit']
+      let index = 0
+
+      ring.focus(get('.like'))
+      addEventListener('message', ({ data }) => {
+        if (data !== 'next') return
+        const stop = stops[++index]!
+        if (stop === '.share') {
+          const menu = get('.menu')
+          menu.style.visibility = 'visible'
+          menu.animate(
+            { clipPath: ['inset(-40px -40px 100%)', 'inset(-40px)'] },
+            { duration: 180, easing: 'ease-out' },
+          )
+        }
+        ring.focus(get(stop))
+      })
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    background: #ffc845;
+    overflow: hidden;
+  }
+  .post {
+    position: absolute;
+    top: 30px;
+    left: 116px;
+    display: grid;
+    grid-template: auto 1fr / 150px 1fr;
+    gap: 10px 22px;
+    width: 408px;
+    height: 226px;
+    padding: 18px;
+    border-radius: 26px;
+    background: #fff;
+  }
+  .photo {
+    grid-row: span 2;
+    width: 150px;
+    height: 190px;
+    border-radius: 14px;
+  }
+  strong {
+    margin-top: 4px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .buttons {
+    display: flex;
+    gap: 16px;
+  }
+  .buttons button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #edebe6;
+  }
+  .buttons .like {
+    background: #f0452d;
+    color: #fff;
+  }
+  .buttons svg {
+    width: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .like svg {
+    fill: currentColor;
+  }
+  .menu {
+    position: absolute;
+    top: 134px;
+    left: 260px;
+    display: grid;
+    gap: 6px;
+    width: 196px;
+    padding: 10px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 34px rgb(20 22 26 / 0.3);
+    visibility: hidden;
+  }
+  .menu button {
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #edebe6;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: left;
+  }
+  .menu .edit {
+    background: #1f45c9;
+    color: #fff;
+  }
+</style>
