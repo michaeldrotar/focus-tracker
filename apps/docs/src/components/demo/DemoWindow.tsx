@@ -1,7 +1,7 @@
 import { useEffect, useRef, type HTMLAttributes, type RefObject } from 'react'
-import { createOtherFocusTracker } from '@michaeldrotar/focus-tracker-js/createOtherFocusTracker'
+import { createOtherFocusTracker } from 'proper-focus/createOtherFocusTracker'
 import { clsx } from 'clsx'
-import type { FocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/FocusTrackerConfiguration'
+import type { FocusTrackerConfiguration } from 'proper-focus/FocusTrackerConfiguration'
 import { useStableEffect } from '@site/src/hooks/useStableEffect'
 import styles from './DemoWindow.module.css'
 

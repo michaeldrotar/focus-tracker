@@ -1,5 +1,5 @@
 ---
-'@michaeldrotar/focus-tracker-js': patch
+'proper-focus': patch
 ---
 
 Fix the error when loading from a script tag. Use `dist/index.global.js` instead of `dist/index.js`

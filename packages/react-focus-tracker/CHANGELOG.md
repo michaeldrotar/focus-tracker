@@ -1,4 +1,4 @@
-# @michaeldrotar/react-focus-tracker
+# react-proper-focus
 
 ## 0.3.0
 

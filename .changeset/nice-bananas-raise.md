@@ -1,5 +1,5 @@
 ---
-'@michaeldrotar/focus-tracker-js': minor
+'proper-focus': minor
 ---
 
 Add startUserFocusTracker and stopUserFocusTracker methods

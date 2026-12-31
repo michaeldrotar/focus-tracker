@@ -1,6 +1,6 @@
 ---
-'@michaeldrotar/focus-tracker-js': minor
-'@michaeldrotar/react-focus-tracker': minor
+'proper-focus': minor
+'react-proper-focus': minor
 ---
 
 Respect the reduced motion setting, add motion configuration to override it

@@ -1,5 +1,5 @@
 ---
-'@michaeldrotar/react-focus-tracker': minor
+'react-proper-focus': minor
 ---
 
 Support React 19

@@ -9,7 +9,7 @@ import { DemoGrid } from '@site/src/components/demo/DemoGrid'
 import { DemoHero } from '@site/src/components/demo/DemoHero'
 import { DemoWindow } from '@site/src/components/demo/DemoWindow'
 import { SampleCodeTabs } from '@site/src/components/SampleCodeTabs'
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
 
 # Nested Configurations
 
@@ -115,8 +115,8 @@ To fix contrast issues, a nested configuration makes it simple to change just th
     ```
 
     ```ts
-    import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-    import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
+    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+    import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
 
     // highlight-start
     registerFocusTrackerConfiguration(document.body, {
@@ -133,8 +133,8 @@ To fix contrast issues, a nested configuration makes it simple to change just th
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-    import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+    import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
     function App() {
       return (
