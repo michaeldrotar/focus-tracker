@@ -1,10 +1,10 @@
-# React Focus Tracker
+# Proper Focus for React
 
 [![NPM Version](https://img.shields.io/npm/v/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/react-focus-tracker)
 [![NPM License](https://img.shields.io/npm/l/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
 [![NPM Downloads](https://img.shields.io/npm/dt/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/react-focus-tracker)
 
-Typescript-friendly Focus Tracker library for use with React 18 and 19.
+Proper Focus as components for React 18 and 19, with TypeScript types included.
 
 Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
 
