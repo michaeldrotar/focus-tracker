@@ -1,8 +1,8 @@
-# focus-tracker-js
+# proper-focus
 
-[![NPM Version](https://img.shields.io/npm/v/%40michaeldrotar%2Ffocus-tracker-js.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/focus-tracker-js)
-[![NPM License](https://img.shields.io/npm/l/%40michaeldrotar%2Ffocus-tracker-js.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
-[![NPM Downloads](https://img.shields.io/npm/dt/%40michaeldrotar%2Ffocus-tracker-js.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/focus-tracker-js)
+[![NPM Version](https://img.shields.io/npm/v/proper-focus.svg?style=flat)](https://www.npmjs.com/package/proper-focus)
+[![NPM License](https://img.shields.io/npm/l/proper-focus.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
+[![NPM Downloads](https://img.shields.io/npm/dt/proper-focus.svg?style=flat)](https://www.npmjs.com/package/proper-focus)
 
 Proper Focus for browsers and any framework, with TypeScript types included.
 
@@ -18,9 +18,9 @@ Install with any package manager.
 The focus tracker is a visual element that runs in your application so should usually be a production dependency.
 
 ```sh
-npm install @michaeldrotar/focus-tracker-js
-pnpm add @michaeldrotar/focus-tracker-js
-bun add @michaeldrotar/focus-tracker-js
+npm install proper-focus
+pnpm add proper-focus
+bun add proper-focus
 ```
 
 ## Access
@@ -28,22 +28,22 @@ bun add @michaeldrotar/focus-tracker-js
 Import into your code
 
 ```ts
-import { focusTracker } from '@michaeldrotar/focus-tracker-js'
+import { focusTracker } from 'proper-focus'
 ```
 
 or import only the parts you need
 
 ```ts
-import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-import { unregisterFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/unregisterFocusTrackerConfiguration'
-import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
-import { stopUserFocusTracker } from '@michaeldrotar/focus-tracker-js/stopUserFocusTracker'
+import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+import { unregisterFocusTrackerConfiguration } from 'proper-focus/unregisterFocusTrackerConfiguration'
+import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
+import { stopUserFocusTracker } from 'proper-focus/stopUserFocusTracker'
 ```
 
 or add the `dist/index.global.js` file to your scripts, just before `</body>`, and access from the `window` object.
 
 ```html
-<script src="/path/to/node_modules/@michaeldrotar/focus-tracker-js/dist/index.global.js"></script>
+<script src="/path/to/node_modules/proper-focus/dist/index.global.js"></script>
 <script>
   window.focusTracker
 </script>
@@ -146,7 +146,7 @@ Now when focus moves to the `[data-hero-banner]` element or one of its children,
 To point out an element without moving the user's focus, such as in a product tour, create another focus tracker. It uses the configuration of registered elements, and its own configuration overrides that.
 
 ```ts
-import { createOtherFocusTracker } from '@michaeldrotar/focus-tracker-js/createOtherFocusTracker'
+import { createOtherFocusTracker } from 'proper-focus/createOtherFocusTracker'
 
 const tourTracker = createOtherFocusTracker({ color: 'purple', thickness: 3 })
 

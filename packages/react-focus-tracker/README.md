@@ -1,8 +1,8 @@
 # Proper Focus for React
 
-[![NPM Version](https://img.shields.io/npm/v/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/react-focus-tracker)
-[![NPM License](https://img.shields.io/npm/l/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
-[![NPM Downloads](https://img.shields.io/npm/dt/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/react-focus-tracker)
+[![NPM Version](https://img.shields.io/npm/v/react-proper-focus.svg?style=flat)](https://www.npmjs.com/package/react-proper-focus)
+[![NPM License](https://img.shields.io/npm/l/react-proper-focus.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
+[![NPM Downloads](https://img.shields.io/npm/dt/react-proper-focus.svg?style=flat)](https://www.npmjs.com/package/react-proper-focus)
 
 Proper Focus as components for React 18 and 19, with TypeScript types included.
 
@@ -18,9 +18,9 @@ Install with any package manager.
 The focus tracker is a visual element that runs in your application so should usually be a production dependency.
 
 ```sh
-npm install @michaeldrotar/react-focus-tracker
-pnpm add @michaeldrotar/react-focus-tracker
-bun add @michaeldrotar/react-focus-tracker
+npm install react-proper-focus
+pnpm add react-proper-focus
+bun add react-proper-focus
 ```
 
 ## Access
@@ -28,8 +28,8 @@ bun add @michaeldrotar/react-focus-tracker
 Import into your code
 
 ```ts
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 ```
 
 ## Next.js App Router
@@ -41,8 +41,8 @@ Render the `<body>` in a client component of your own, then use that in your lay
 'use client'
 
 import type { ReactNode } from 'react'
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
 export function Body({ children }: { children: ReactNode }) {
   return (

@@ -14,27 +14,27 @@ Then import the functions you need to get going.
 <PackageManagerTabs>
   <PackageManagerTabs.Npm>
     ```shell
-    npm install @michaeldrotar/focus-tracker-js --save
+    npm install proper-focus --save
     ```
 
   </PackageManagerTabs.Npm>
   <PackageManagerTabs.Yarn>
     ```shell
-    yarn add @michaeldrotar/focus-tracker-js
+    yarn add proper-focus
     ```
 
   </PackageManagerTabs.Yarn>
   <PackageManagerTabs.Pnpm>
     ```shell
-    pnpm add @michaeldrotar/focus-tracker-js
+    pnpm add proper-focus
     ```
 
   </PackageManagerTabs.Pnpm>
 </PackageManagerTabs>
 
 ```tsx
-import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
+import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
 
 registerFocusTrackerConfiguration(document.body)
 startUserFocusTracker()

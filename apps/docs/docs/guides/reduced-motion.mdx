@@ -24,7 +24,7 @@ If your site has its own motion setting, pass the user's choice as `motion`. Use
 <SampleCodeTabs>
   <SampleCodeTabs.Typescript>
     ```ts
-    import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
+    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
 
     function setFocusMotion(motion: 'auto' | 'always' | 'never') {
       registerFocusTrackerConfiguration(document.body, {
@@ -39,7 +39,7 @@ If your site has its own motion setting, pass the user's choice as `motion`. Use
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
 
     function App({ motion }: { motion: 'auto' | 'always' | 'never' }) {
       return (

@@ -14,27 +14,27 @@ Then use the components you need. React 18 and 19 are supported.
 <PackageManagerTabs>
   <PackageManagerTabs.Npm>
     ```shell
-    npm install @michaeldrotar/react-focus-tracker --save
+    npm install react-proper-focus --save
     ```
 
   </PackageManagerTabs.Npm>
   <PackageManagerTabs.Yarn>
     ```shell
-    yarn add @michaeldrotar/react-focus-tracker
+    yarn add react-proper-focus
     ```
 
   </PackageManagerTabs.Yarn>
   <PackageManagerTabs.Pnpm>
     ```shell
-    pnpm add @michaeldrotar/react-focus-tracker
+    pnpm add react-proper-focus
     ```
 
   </PackageManagerTabs.Pnpm>
 </PackageManagerTabs>
 
 ```tsx
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
 function App() {
   return (
@@ -59,8 +59,8 @@ Render the `<body>` in a client component of your own, then use that in your lay
 'use client'
 
 import type { ReactNode } from 'react'
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
 export function Body({ children }: { children: ReactNode }) {
   return (

@@ -1,5 +1,5 @@
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker'
-import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+import { FocusTrackerRegistration } from 'react-proper-focus'
+import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 import React, { useEffect, useState } from 'react'
 import { PostHogProvider } from 'posthog-js/react'
 import type { PostHog } from 'posthog-js'

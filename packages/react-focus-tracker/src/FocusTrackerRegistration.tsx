@@ -1,6 +1,6 @@
-import type { FocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/FocusTrackerConfiguration'
-import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-import { unregisterFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/unregisterFocusTrackerConfiguration'
+import type { FocusTrackerConfiguration } from 'proper-focus/FocusTrackerConfiguration'
+import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+import { unregisterFocusTrackerConfiguration } from 'proper-focus/unregisterFocusTrackerConfiguration'
 import type { ReactElement, Ref } from 'react'
 import {
   Children,

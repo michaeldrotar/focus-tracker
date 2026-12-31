@@ -1,7 +1,7 @@
-import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker'
+import { FocusTrackerRegistration } from 'react-proper-focus'
 import CodeBlock from '@theme/CodeBlock'
 import dedent from 'dedent'
-import type { FocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js'
+import type { FocusTrackerConfiguration } from 'proper-focus'
 import type { HTMLAttributes } from 'react'
 import { useState } from 'react'
 import { HomepageMainDemo } from './HomepageMainDemo'
@@ -187,8 +187,8 @@ export function Generator(props: GeneratorProps) {
         <SampleCodeTabs.Typescript>
           <CodeBlock language="typescript">
             {dedent(`
-              import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-              import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
+              import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+              import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
 
               registerFocusTrackerConfiguration(document.body, {{config}})
               startUserFocusTracker()
@@ -198,8 +198,8 @@ export function Generator(props: GeneratorProps) {
         <SampleCodeTabs.React>
           <CodeBlock language="tsx">
             {dedent(`
-              import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-              import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+              import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+              import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
               function App() {
                 return (

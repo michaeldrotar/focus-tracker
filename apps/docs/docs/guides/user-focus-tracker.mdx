@@ -13,8 +13,8 @@ A single configuration can be created on the `document.body` to provide a consis
 <SampleCodeTabs>
   <SampleCodeTabs.Typescript>
     ```ts showLineNumbers
-    import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
-    import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
+    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+    import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
 
     // highlight-start
     registerFocusTrackerConfiguration(document.body, {
@@ -28,8 +28,8 @@ A single configuration can be created on the `document.body` to provide a consis
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
-    import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+    import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
 
     function App() {
       return (
@@ -50,7 +50,7 @@ A single configuration can be created on the `document.body` to provide a consis
   </SampleCodeTabs.React>
 </SampleCodeTabs>
 
-To return to the browser's own focus, call `stopUserFocusTracker` from `@michaeldrotar/focus-tracker-js/stopUserFocusTracker`, or stop rendering `<UserFocusTracker />`.
+To return to the browser's own focus, call `stopUserFocusTracker` from `proper-focus/stopUserFocusTracker`, or stop rendering `<UserFocusTracker />`.
 
 :::tip
 Check out the [Configuration](../api/configuration) page to see all options.

@@ -18,19 +18,19 @@ See the [module](./module) documentation for more information.
 <PackageManagerTabs>
   <PackageManagerTabs.Npm>
     ```shell
-    npm install @michaeldrotar/focus-tracker-js --save
+    npm install proper-focus --save
     ```
 
   </PackageManagerTabs.Npm>
   <PackageManagerTabs.Yarn>
     ```shell
-    yarn add @michaeldrotar/focus-tracker-js
+    yarn add proper-focus
     ```
 
   </PackageManagerTabs.Yarn>
   <PackageManagerTabs.Pnpm>
     ```shell
-    pnpm add @michaeldrotar/focus-tracker-js
+    pnpm add proper-focus
     ```
 
   </PackageManagerTabs.Pnpm>
@@ -39,7 +39,7 @@ See the [module](./module) documentation for more information.
 Add the scripts just before `</body>`, so the body exists when they run.
 
 ```html
-<script src="/node_modules/@michaeldrotar/focus-tracker-js/dist/index.global.js"></script>
+<script src="/node_modules/proper-focus/dist/index.global.js"></script>
 <script>
   window.focusTracker.register(document.body)
   window.focusTracker.start()

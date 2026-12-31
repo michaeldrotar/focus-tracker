@@ -1,4 +1,4 @@
-import type { FocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js'
+import type { FocusTrackerConfiguration } from 'proper-focus'
 import { useMemo, useState, type ReactNode } from 'react'
 import styles from './ConfigurationSetting.module.css'
 import type { DemoWindowAction } from './demo/DemoWindow'

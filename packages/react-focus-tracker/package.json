@@ -1,5 +1,5 @@
 {
-  "name": "@michaeldrotar/react-focus-tracker",
+  "name": "react-proper-focus",
   "version": "0.3.0",
   "description": "Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.",
   "keywords": [
@@ -35,7 +35,7 @@
     "lint": "eslint . --fix --max-warnings 0"
   },
   "dependencies": {
-    "@michaeldrotar/focus-tracker-js": "0.3.0"
+    "proper-focus": "0.3.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "*",

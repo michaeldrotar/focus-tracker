@@ -1,4 +1,4 @@
-# @michaeldrotar/focus-tracker-js
+# proper-focus
 
 ## 0.3.0
 

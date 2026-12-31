@@ -1,6 +1,6 @@
 ---
-'@michaeldrotar/focus-tracker-js': patch
-'@michaeldrotar/react-focus-tracker': patch
+'proper-focus': patch
+'react-proper-focus': patch
 ---
 
 Fix the ring trailing behind elements that move
