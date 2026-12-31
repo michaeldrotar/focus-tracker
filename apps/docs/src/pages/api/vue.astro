@@ -1,0 +1,27 @@
+---
+import ApiEntries from '../../components/ApiEntries.astro'
+import { getText } from '../../i18n'
+import Docs from '../../layouts/Docs.astro'
+import { getApi } from '../../lib/api'
+
+const text = getText(Astro.currentLocale)
+const entries = getApi('vue-proper-focus')
+const [area, ...others] = entries
+---
+
+<Docs
+  title={text.nav.vueComponents}
+  description={text.api.vueComponents}
+  headings={entries.map(({ name }) => ({
+    depth: 2,
+    slug: name.toLowerCase(),
+    text: name,
+  }))}
+>
+  <ApiEntries entries={area ? [area] : []} hideSignature />
+  <p>
+    {text.api.settingsOnly}{' '}
+    <a href="/api/configuration">{text.api.settingsLink}</a>.
+  </p>
+  <ApiEntries entries={others} hideSignature />
+</Docs>

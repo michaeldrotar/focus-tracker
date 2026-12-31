@@ -11,9 +11,19 @@ export default defineConfig({
     contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'vite pages',
-    // Vite picks another port if this one is taken, such as by another worktree.
-    wait: { stdout: /localhost:(?<PAGES_PORT>\d+)/ },
-  },
+  // Each server picks another port if its own is taken, such as by another worktree.
+  webServer: [
+    {
+      command: 'vite pages',
+      wait: { stdout: /localhost:(?<PAGES_PORT>\d+)/ },
+    },
+    {
+      command: 'vite build pages/vue && vite preview pages/vue',
+      wait: { stdout: /localhost:(?<VUE_PORT>\d+)/ },
+    },
+    {
+      command: 'nuxt build pages/nuxt && nuxt preview pages/nuxt',
+      wait: { stdout: /Listening on http:.+:(?<NUXT_PAGES_PORT>\d+)/ },
+    },
+  ],
 })

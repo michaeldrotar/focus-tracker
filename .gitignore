@@ -27,9 +27,11 @@ test-results
 out/
 build
 dist
+.output
 
 # Generated files
 .astro
+.nuxt
 
 # Debug
 npm-debug.log*

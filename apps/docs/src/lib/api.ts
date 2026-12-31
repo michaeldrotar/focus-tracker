@@ -16,7 +16,7 @@ export type ApiMember = {
 export type ApiEntry = {
   name: string
   importCode: string
-  signature: string
+  signature?: string
   html: string
 }
 
@@ -75,18 +75,20 @@ export function getApi(folder: string): ApiEntry[] {
   const { checker, symbols } = loadPackage(folder)
   return symbols.flatMap(({ name, path, symbol }) => {
     const declaration = symbol.valueDeclaration
-    if (!declaration || !ts.isFunctionDeclaration(declaration)) return []
+    if (!declaration) return []
+    const entry = {
+      name,
+      importCode: `import { ${name} } from '${path}'`,
+      html: getDocs(symbol, checker),
+    }
+    // Vue components aren't functions.
+    if (!ts.isFunctionDeclaration(declaration)) return [entry]
     const parameters = declaration.parameters
       .map((parameter) => `\n  ${parameter.getText()},`)
       .join('')
     const list = parameters && `${parameters}\n`
     const returns = declaration.type?.getText() ?? 'void'
-    return {
-      name,
-      importCode: `import { ${name} } from '${path}'`,
-      signature: `${name}(${list}): ${returns}`,
-      html: getDocs(symbol, checker),
-    }
+    return [{ ...entry, signature: `${name}(${list}): ${returns}` }]
   })
 }
 

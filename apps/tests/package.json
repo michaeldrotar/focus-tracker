@@ -4,14 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "tsc",
+    "lint": "vue-tsc && nuxt typecheck pages/nuxt",
     "test": "playwright install --only-shell chromium && playwright test"
   },
   "dependencies": {
+    "nuxt": "^4.7.1",
     "proper-focus": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-proper-focus": "*"
+    "react-proper-focus": "*",
+    "vue": "^3.5.48",
+    "vue-proper-focus": "*",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -20,8 +24,10 @@
     "@types/pngjs": "^6.0.5",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-vue": "^6.1.2",
     "pngjs": "^7.0.0",
     "typescript": "^5.4.5",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.5"
   }
 }

@@ -12,6 +12,7 @@ export function getNav({ nav }: typeof en): NavSection[] {
         { title: nav.browser, href: '/get-started/browser' },
         { title: nav.module, href: '/get-started/module' },
         { title: nav.react, href: '/get-started/react' },
+        { title: nav.vue, href: '/get-started/vue' },
       ],
     },
     {
@@ -33,6 +34,7 @@ export function getNav({ nav }: typeof en): NavSection[] {
         { title: nav.configuration, href: '/api/configuration' },
         { title: nav.functions, href: '/api/functions' },
         { title: nav.components, href: '/api/react' },
+        { title: nav.vueComponents, href: '/api/vue' },
       ],
     },
   ]

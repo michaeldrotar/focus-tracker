@@ -6,7 +6,7 @@
   "scripts": {
     "build": "astro build && pagefind --site dist",
     "dev": "astro dev --port 3002",
-    "lint": "astro check",
+    "lint": "astro check && vue-tsc",
     "preview": "astro preview",
     "record": "node scripts/record-film.mjs",
     "test": "node scripts/check-links.mjs"
@@ -29,7 +29,9 @@
     "proper-focus": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-proper-focus": "*"
+    "react-proper-focus": "*",
+    "vue": "^3.5.48",
+    "vue-proper-focus": "*"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -37,7 +39,8 @@
     "@types/react-dom": "^18.3.0",
     "pagefind": "^1.6.0",
     "playwright-core": "^1.66.1",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "vue-tsc": "^3.4.5"
   },
   "engines": {
     "node": "22.x"

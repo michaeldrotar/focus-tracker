@@ -15,6 +15,9 @@
     },
     "test": {
       "dependsOn": ["build"]
+    },
+    "tests#test": {
+      "dependsOn": ["build", "lint"]
     }
   }
 }

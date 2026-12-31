@@ -10,6 +10,7 @@ For specific implementations, check the nested packages:
 
 - [proper-focus](packages/focus-tracker-js)
 - [react-proper-focus](packages/react-focus-tracker)
+- [vue-proper-focus](packages/vue-proper-focus)
 
 ## Releasing
 
