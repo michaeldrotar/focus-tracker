@@ -5,12 +5,12 @@ sidebar_position: 4
 
 # Additional Focus Trackers
 
-Use `createOtherFocusTracker` to point out an element without moving the user's focus, such as in a product tour or a demo. You can have as many as you like, and they work separately from the user's own focus tracker.
+Use `createOtherFocusRing` to point out an element without moving the user's focus, such as in a product tour or a demo. You can have as many as you like, and they work separately from the user's own focus tracker.
 
 ```ts
-import { createOtherFocusTracker } from 'proper-focus/createOtherFocusTracker'
+import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
 
-const tourTracker = createOtherFocusTracker({ color: 'purple', thickness: 3 })
+const tourTracker = createOtherFocusRing({ color: 'purple', thickness: 3 })
 tourTracker.focus(document.querySelector('[data-tour-step]')!)
 ```
 

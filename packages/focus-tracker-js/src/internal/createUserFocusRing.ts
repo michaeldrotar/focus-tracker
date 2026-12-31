@@ -1,12 +1,12 @@
-import { UserFocusTracker } from './FocusTracker'
-import { createFocusTrackerIndicator } from './createFocusTrackerIndicator'
-import { addTracker } from './addTracker'
+import { UserFocusRing } from './FocusRing'
+import { createFocusRingIndicator } from './createFocusRingIndicator'
+import { addRing } from './addRing'
 import { getElementConfiguration } from './getElementConfiguration'
 import { getFocusedElement } from './getFocusedElement'
-import { removeTracker } from './removeTracker'
-import { updateTracker } from './updateTracker'
+import { removeRing } from './removeRing'
+import { updateRing } from './updateRing'
 
-export function createUserFocusTracker(): UserFocusTracker {
+export function createUserFocusRing(): UserFocusRing {
   let isKeyboard = false
   let wasKeyLastPressed = false
   let lastFocusedElement: Element | undefined
@@ -50,11 +50,11 @@ export function createUserFocusTracker(): UserFocusTracker {
     document.removeEventListener('mousedown', mouseKeyboardEventHandler, true)
   }
 
-  const { containerEl, indicatorEl } = createFocusTrackerIndicator()
+  const { containerEl, indicatorEl } = createFocusRingIndicator()
 
   addDocumentEventHandlers()
 
-  const focusTracker: UserFocusTracker = {
+  const focusRing: UserFocusRing = {
     containerEl,
     indicatorEl,
 
@@ -63,23 +63,23 @@ export function createUserFocusTracker(): UserFocusTracker {
 
       if (!focusedElement || !isKeyboard) {
         if (internalTarget) {
-          removeTracker(focusTracker)
+          removeRing(focusRing)
           internalTarget = undefined
         }
       } else {
         const response = getElementConfiguration(focusedElement)
         if (!response) {
           if (internalTarget) {
-            removeTracker(focusTracker)
+            removeRing(focusRing)
             internalTarget = undefined
           }
         } else {
           const { configuration, target } = response
           if (!internalTarget) {
-            addTracker(focusTracker, target, configuration)
+            addRing(focusRing, target, configuration)
             internalTarget = target
           } else {
-            updateTracker(focusTracker, target, configuration)
+            updateRing(focusRing, target, configuration)
             if (internalTarget !== target) {
               internalTarget = target
             }
@@ -93,5 +93,5 @@ export function createUserFocusTracker(): UserFocusTracker {
     },
   }
 
-  return focusTracker
+  return focusRing
 }

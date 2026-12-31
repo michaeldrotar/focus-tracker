@@ -1,6 +1,6 @@
-import { FocusTrackerConfiguration } from './FocusTrackerConfiguration'
+import { FocusRingConfiguration } from './FocusRingConfiguration'
 
-export const baseConfiguration: FocusTrackerConfiguration = {
+export const baseConfiguration: FocusRingConfiguration = {
   boxShadow: 'none',
   color: '-webkit-focus-ring-color',
   motion: 'auto',

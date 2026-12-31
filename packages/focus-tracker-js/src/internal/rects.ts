@@ -27,7 +27,7 @@ export function getElementRect(element: Element): Rect {
 }
 
 /**
- * Gets how far the page scrolls without the focus tracker, which can otherwise
+ * Gets how far the page scrolls without the focus ring, which can otherwise
  * hold the page open after its content shrinks.
  *
  * Only changes the container to measure if it extends past the filled area.
@@ -60,7 +60,7 @@ function getPageSize(
 }
 
 /**
- * Gets the area of the page that the focus tracker may draw in.
+ * Gets the area of the page that the focus ring may draw in.
  *
  * Content can extend past the body, such as when the body is as tall as the
  * window. This leaves room around the target to enter and leave at twice its

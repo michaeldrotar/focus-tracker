@@ -1,5 +1,2 @@
-export {
-  FocusTrackerRegistration,
-  type FocusTrackerRegistrationProps,
-} from './FocusTrackerRegistration'
-export { UserFocusTracker } from './UserFocusTracker'
+export { FocusRingArea, type FocusRingAreaProps } from './FocusRingArea'
+export { UserFocusRing } from './UserFocusRing'

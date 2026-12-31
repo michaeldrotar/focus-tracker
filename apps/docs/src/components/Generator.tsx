@@ -1,7 +1,7 @@
-import { FocusTrackerRegistration } from 'react-proper-focus'
+import { FocusRingArea } from 'react-proper-focus'
 import CodeBlock from '@theme/CodeBlock'
 import dedent from 'dedent'
-import type { FocusTrackerConfiguration } from 'proper-focus'
+import type { FocusRingConfiguration } from 'proper-focus'
 import type { HTMLAttributes } from 'react'
 import { useState } from 'react'
 import { HomepageMainDemo } from './HomepageMainDemo'
@@ -9,7 +9,7 @@ import { SampleCodeTabs } from './SampleCodeTabs'
 
 export type GeneratorProps = Pick<HTMLAttributes<HTMLElement>, 'className'>
 
-function buildJsConfigString(userConfig: Partial<FocusTrackerConfiguration>) {
+function buildJsConfigString(userConfig: Partial<FocusRingConfiguration>) {
   let configString = ''
   const indent = '  '
   if (userConfig.color) {
@@ -30,9 +30,7 @@ function buildJsConfigString(userConfig: Partial<FocusTrackerConfiguration>) {
   return configString
 }
 
-function buildReactConfigString(
-  userConfig: Partial<FocusTrackerConfiguration>,
-) {
+function buildReactConfigString(userConfig: Partial<FocusRingConfiguration>) {
   let configString = ''
   if (userConfig.color) {
     configString += ` color="${userConfig.color}"`
@@ -52,7 +50,7 @@ function buildReactConfigString(
 export function Generator(props: GeneratorProps) {
   // need to merge our own default config so the demo is true to a new install that doesn't
   // inherit from the doc's own config
-  const defaultConfig: FocusTrackerConfiguration = {
+  const defaultConfig: FocusRingConfiguration = {
     color: '-webkit-focus-ring-color',
     thickness: 1,
     offset: 0,
@@ -60,9 +58,9 @@ export function Generator(props: GeneratorProps) {
     motion: 'auto',
     target: 'target',
   }
-  const [userConfig, setUserConfig] = useState<
-    Partial<FocusTrackerConfiguration>
-  >({ thickness: 1, offset: 0, boxShadow: 'none' })
+  const [userConfig, setUserConfig] = useState<Partial<FocusRingConfiguration>>(
+    { thickness: 1, offset: 0, boxShadow: 'none' },
+  )
 
   const jsConfigString = buildJsConfigString(userConfig)
   const reactConfigString = buildReactConfigString(userConfig)
@@ -174,42 +172,42 @@ export function Generator(props: GeneratorProps) {
           </form>
         </div>
         <div className="flex flex-auto flex-col items-center justify-center">
-          <FocusTrackerRegistration
+          <FocusRingArea
             refProperty="rootRef"
             {...defaultConfig}
             {...userConfig}
           >
             <HomepageMainDemo />
-          </FocusTrackerRegistration>
+          </FocusRingArea>
         </div>
       </div>
       <SampleCodeTabs className="mt-8">
         <SampleCodeTabs.Typescript>
           <CodeBlock language="typescript">
             {dedent(`
-              import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
-              import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
+              import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+              import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
 
-              registerFocusTrackerConfiguration(document.body, {{config}})
-              startUserFocusTracker()
+              registerFocusRingArea(document.body, {{config}})
+              startUserFocusRing()
             `).replace('{config}', jsConfigString)}
           </CodeBlock>
         </SampleCodeTabs.Typescript>
         <SampleCodeTabs.React>
           <CodeBlock language="tsx">
             {dedent(`
-              import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-              import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+              import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+              import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
               function App() {
                 return (
                   <>
-                    <FocusTrackerRegistration${reactConfigString}>
+                    <FocusRingArea${reactConfigString}>
                       <body>
                         {/* ... */}
                       </body>
-                    </FocusTrackerRegistration>
-                    <UserFocusTracker />
+                    </FocusRingArea>
+                    <UserFocusRing />
                   </>
                 )
               }

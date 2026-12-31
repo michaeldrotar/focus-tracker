@@ -1,7 +1,7 @@
-import { FocusTrackerConfiguration } from './FocusTrackerConfiguration'
+import { FocusRingConfiguration } from './FocusRingConfiguration'
 import { Rect } from './rects'
 
-export type FocusTracker = {
+export type FocusRing = {
   update: () => void
   destroy: () => void
   indicatorEl: HTMLElement
@@ -12,15 +12,15 @@ export type FocusTracker = {
   lastTopLayerParent?: Element | null | undefined
   lastTargetRect?: Rect | undefined
   lastParentRect?: Rect | undefined
-  lastConfiguration?: FocusTrackerConfiguration | undefined
+  lastConfiguration?: FocusRingConfiguration | undefined
 }
 
-export type UserFocusTracker = FocusTracker & {}
+export type UserFocusRing = FocusRing & {}
 
-export type OtherFocusTracker = FocusTracker & {
-  configure: (configuration: Partial<FocusTrackerConfiguration>) => void
+export type OtherFocusRing = FocusRing & {
+  configure: (configuration: Partial<FocusRingConfiguration>) => void
   focus: (element: HTMLElement) => void
   blur: () => void
 
-  configuration: Partial<FocusTrackerConfiguration>
+  configuration: Partial<FocusRingConfiguration>
 }

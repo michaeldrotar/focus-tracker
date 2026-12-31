@@ -1,4 +1,4 @@
-import { FocusTracker } from './FocusTracker'
+import { FocusRing } from './FocusRing'
 
 const selector = ':modal, :popover-open, :fullscreen'
 
@@ -14,7 +14,7 @@ function hideContainerBackdrop() {
   if (!backdropStyles) {
     backdropStyles = new CSSStyleSheet()
     backdropStyles.replaceSync(
-      '[data-focus-tracker-container]::backdrop { display: none !important }',
+      '[data-focus-ring-container]::backdrop { display: none !important }',
     )
   }
   if (!document.adoptedStyleSheets.includes(backdropStyles)) {
@@ -47,17 +47,17 @@ export function getTopLayerParent(element: Element): Element | null {
 }
 
 /**
- * Draws the focus tracker above the given top layer element, or with the rest
+ * Draws the focus ring above the given top layer element, or with the rest
  * of the page if there isn't one.
  *
  * The top layer ignores z-index and draws its elements in the order they were
  * shown, so the container is shown again each time.
  */
 export function assignTopLayerParent(
-  focusTracker: FocusTracker,
+  focusRing: FocusRing,
   topLayerParent: Element | null,
 ) {
-  const { containerEl } = focusTracker
+  const { containerEl } = focusRing
   containerEl.removeAttribute('popover')
   if (topLayerParent && containerEl.isConnected) {
     hideContainerBackdrop()
@@ -65,7 +65,7 @@ export function assignTopLayerParent(
     containerEl.showPopover()
 
     // The parent may close and open again, above the container, between updates.
-    const showAgain = () => (focusTracker.lastTopLayerParent = undefined)
+    const showAgain = () => (focusRing.lastTopLayerParent = undefined)
     topLayerParent.addEventListener('close', showAgain, { once: true })
     topLayerParent.addEventListener('toggle', showAgain, { once: true })
   }

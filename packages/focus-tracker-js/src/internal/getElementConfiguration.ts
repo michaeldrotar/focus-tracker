@@ -1,14 +1,14 @@
-import { FocusTrackerConfiguration } from '..'
+import { FocusRingConfiguration } from '..'
 import { baseConfiguration } from './baseConfiguration'
 import { registrations } from './registrations'
 
 export function getElementConfiguration(
   element: Element,
-): { configuration: FocusTrackerConfiguration; target: Element } | undefined {
+): { configuration: FocusRingConfiguration; target: Element } | undefined {
   let hasRegistration = false
-  let partialConfiguration: Partial<FocusTrackerConfiguration> = {}
+  let partialConfiguration: Partial<FocusRingConfiguration> = {}
   let target: Element | undefined
-  // find self or parent element that has data-focus-tracker--parent attribute defined
+  // find self or parent element that has data-focus-ring--parent attribute defined
   let currentElement: Element | null = element
   while (currentElement) {
     const registration = registrations.find(

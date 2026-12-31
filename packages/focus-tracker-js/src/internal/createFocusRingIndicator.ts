@@ -3,9 +3,9 @@
  *
  * Also creates a container element that can be used to clip the indicator element.
  */
-export function createFocusTrackerIndicator() {
+export function createFocusRingIndicator() {
   const containerEl = document.createElement('div')
-  containerEl.setAttribute('data-focus-tracker-container', '')
+  containerEl.setAttribute('data-focus-ring-container', '')
   // The container is a popover at times, which browsers and pages may style.
   containerEl.style.all = 'initial'
   containerEl.style.pointerEvents = 'none'

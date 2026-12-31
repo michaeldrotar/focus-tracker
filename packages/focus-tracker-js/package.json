@@ -1,15 +1,18 @@
 {
   "name": "proper-focus",
   "version": "0.3.0",
-  "description": "Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.",
+  "description": "Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.",
   "keywords": [
     "accessibility",
-    "focus tracking",
+    "focus indicator",
+    "focus ring",
     "keyboard navigation"
   ],
+  "homepage": "https://properfocus.michaeldrotar.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/michaeldrotar/focus-tracker/tree/main/packages/focus-tracker-js"
+    "url": "git+https://github.com/michaeldrotar/focus-tracker.git",
+    "directory": "packages/focus-tracker-js"
   },
   "license": "MIT",
   "author": "Michael Drotar",
@@ -19,35 +22,35 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./FocusTrackerConfiguration": {
-      "types": "./dist/FocusTrackerConfiguration.d.ts",
-      "import": "./dist/FocusTrackerConfiguration.mjs",
-      "require": "./dist/FocusTrackerConfiguration.js"
+    "./FocusRingConfiguration": {
+      "types": "./dist/FocusRingConfiguration.d.ts",
+      "import": "./dist/FocusRingConfiguration.mjs",
+      "require": "./dist/FocusRingConfiguration.js"
     },
-    "./createOtherFocusTracker": {
-      "types": "./dist/createOtherFocusTracker.d.ts",
-      "import": "./dist/createOtherFocusTracker.mjs",
-      "require": "./dist/createOtherFocusTracker.js"
+    "./createOtherFocusRing": {
+      "types": "./dist/createOtherFocusRing.d.ts",
+      "import": "./dist/createOtherFocusRing.mjs",
+      "require": "./dist/createOtherFocusRing.js"
     },
-    "./registerFocusTrackerConfiguration": {
-      "types": "./dist/registerFocusTrackerConfiguration.d.ts",
-      "import": "./dist/registerFocusTrackerConfiguration.mjs",
-      "require": "./dist/registerFocusTrackerConfiguration.js"
+    "./registerFocusRingArea": {
+      "types": "./dist/registerFocusRingArea.d.ts",
+      "import": "./dist/registerFocusRingArea.mjs",
+      "require": "./dist/registerFocusRingArea.js"
     },
-    "./unregisterFocusTrackerConfiguration": {
-      "types": "./dist/unregisterFocusTrackerConfiguration.d.ts",
-      "import": "./dist/unregisterFocusTrackerConfiguration.mjs",
-      "require": "./dist/unregisterFocusTrackerConfiguration.js"
+    "./unregisterFocusRingArea": {
+      "types": "./dist/unregisterFocusRingArea.d.ts",
+      "import": "./dist/unregisterFocusRingArea.mjs",
+      "require": "./dist/unregisterFocusRingArea.js"
     },
-    "./startUserFocusTracker": {
-      "types": "./dist/startUserFocusTracker.d.ts",
-      "import": "./dist/startUserFocusTracker.mjs",
-      "require": "./dist/startUserFocusTracker.js"
+    "./startUserFocusRing": {
+      "types": "./dist/startUserFocusRing.d.ts",
+      "import": "./dist/startUserFocusRing.mjs",
+      "require": "./dist/startUserFocusRing.js"
     },
-    "./stopUserFocusTracker": {
-      "types": "./dist/stopUserFocusTracker.d.ts",
-      "import": "./dist/stopUserFocusTracker.mjs",
-      "require": "./dist/stopUserFocusTracker.js"
+    "./stopUserFocusRing": {
+      "types": "./dist/stopUserFocusRing.d.ts",
+      "import": "./dist/stopUserFocusRing.mjs",
+      "require": "./dist/stopUserFocusRing.js"
     }
   },
   "main": "./dist/index.js",

@@ -1,27 +1,27 @@
 import { register, unregister } from './internal/registrations'
-import { startUserFocusTracker } from './startUserFocusTracker'
-import { stopUserFocusTracker } from './stopUserFocusTracker'
+import { startUserFocusRing } from './startUserFocusRing'
+import { stopUserFocusRing } from './stopUserFocusRing'
 
-const focusTracker = {
+const properFocus = {
   register,
   unregister,
   // watch: (selector: string, options: { style: { color: string } }) => {},
   // unwatch: (selector: string) => {},
-  start: startUserFocusTracker,
-  stop: stopUserFocusTracker,
+  start: startUserFocusRing,
+  stop: stopUserFocusRing,
 }
 
 declare global {
   interface Window {
-    focusTracker?: typeof focusTracker
+    properFocus?: typeof properFocus
   }
 }
 
-if (typeof window !== 'undefined' && !window.focusTracker) {
-  window.focusTracker = focusTracker
+if (typeof window !== 'undefined' && !window.properFocus) {
+  window.properFocus = properFocus
 }
 
-export { focusTracker }
-export type { FocusTrackerConfiguration } from './internal/FocusTrackerConfiguration'
-export { startUserFocusTracker }
-export { stopUserFocusTracker }
+export { properFocus }
+export type { FocusRingConfiguration } from './internal/FocusRingConfiguration'
+export { startUserFocusRing }
+export { stopUserFocusRing }

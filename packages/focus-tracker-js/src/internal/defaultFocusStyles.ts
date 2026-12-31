@@ -3,20 +3,17 @@
  */
 export function hideDisabledFocusStyles() {
   const existingStyleElement = document.querySelector(
-    '[data-focus-tracker-disable-default-focus-styles]',
+    '[data-focus-ring-disable-default-focus-styles]',
   )
   if (existingStyleElement) return
 
   const styleElement = document.createElement('style')
-  styleElement.setAttribute(
-    'data-focus-tracker-disable-default-focus-styles',
-    '',
-  )
+  styleElement.setAttribute('data-focus-ring-disable-default-focus-styles', '')
   styleElement.textContent = `
-    [data-focus-tracker-disable-default-focus]:focus,
-    [data-focus-tracker-disable-default-focus]:focus-visible,
-    [data-focus-tracker-disable-default-focus] *:focus,
-    [data-focus-tracker-disable-default-focus] *:focus-visible {
+    [data-focus-ring-disable-default-focus]:focus,
+    [data-focus-ring-disable-default-focus]:focus-visible,
+    [data-focus-ring-disable-default-focus] *:focus,
+    [data-focus-ring-disable-default-focus] *:focus-visible {
       outline: none !important;
     }
   `
@@ -28,7 +25,7 @@ export function hideDisabledFocusStyles() {
  */
 export function showDisabledFocusStyles() {
   document
-    .querySelector('[data-focus-tracker-disable-default-focus-styles]')
+    .querySelector('[data-focus-ring-disable-default-focus-styles]')
     ?.remove()
 }
 
@@ -39,7 +36,7 @@ export function showDisabledFocusStyles() {
  */
 export function disableDefaultFocusStyles(element?: HTMLElement) {
   if (!element) element = document.body
-  element.setAttribute('data-focus-tracker-disable-default-focus', '')
+  element.setAttribute('data-focus-ring-disable-default-focus', '')
 }
 
 /**
@@ -48,5 +45,5 @@ export function disableDefaultFocusStyles(element?: HTMLElement) {
  */
 export function reenableDefaultFocusStyles(element?: HTMLElement) {
   if (!element) element = document.body
-  element.removeAttribute('data-focus-tracker-disable-default-focus')
+  element.removeAttribute('data-focus-ring-disable-default-focus')
 }

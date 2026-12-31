@@ -24,10 +24,10 @@ If your site has its own motion setting, pass the user's choice as `motion`. Use
 <SampleCodeTabs>
   <SampleCodeTabs.Typescript>
     ```ts
-    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
+    import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
 
     function setFocusMotion(motion: 'auto' | 'always' | 'never') {
-      registerFocusTrackerConfiguration(document.body, {
+      registerFocusRingArea(document.body, {
         color: 'blue',
         thickness: 2,
         // highlight-next-line
@@ -39,14 +39,14 @@ If your site has its own motion setting, pass the user's choice as `motion`. Use
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+    import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
 
     function App({ motion }: { motion: 'auto' | 'always' | 'never' }) {
       return (
         // highlight-next-line
-        <FocusTrackerRegistration color="blue" thickness={2} motion={motion}>
+        <FocusRingArea color="blue" thickness={2} motion={motion}>
           <body />
-        </FocusTrackerRegistration>
+        </FocusRingArea>
       )
     }
     ```

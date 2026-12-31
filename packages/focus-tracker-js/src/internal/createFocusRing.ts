@@ -1,30 +1,30 @@
-import { OtherFocusTracker } from './FocusTracker'
-import { FocusTrackerConfiguration } from './FocusTrackerConfiguration'
-import { FocusTrackerRegistry } from './FocusTrackerRegistry'
-import { createFocusTrackerIndicator } from './createFocusTrackerIndicator'
-import { addTracker } from './addTracker'
+import { OtherFocusRing } from './FocusRing'
+import { FocusRingConfiguration } from './FocusRingConfiguration'
+import { FocusRingRegistry } from './FocusRingRegistry'
+import { createFocusRingIndicator } from './createFocusRingIndicator'
+import { addRing } from './addRing'
 import { getElementConfiguration } from './getElementConfiguration'
-import { removeTracker } from './removeTracker'
-import { updateTracker } from './updateTracker'
+import { removeRing } from './removeRing'
+import { updateRing } from './updateRing'
 import { baseConfiguration } from './baseConfiguration'
 import { Engine } from './Engine'
 
-export function createFocusTracker(
-  initialConfiguration?: Partial<FocusTrackerConfiguration>,
-): OtherFocusTracker {
+export function createFocusRing(
+  initialConfiguration?: Partial<FocusRingConfiguration>,
+): OtherFocusRing {
   let focusedElement: HTMLElement | undefined
   let internalTarget: Element | undefined
 
-  const { containerEl, indicatorEl } = createFocusTrackerIndicator()
+  const { containerEl, indicatorEl } = createFocusRingIndicator()
 
-  const focusTracker: OtherFocusTracker = {
+  const focusRing: OtherFocusRing = {
     containerEl,
     indicatorEl,
     configuration: {},
 
-    configure(configuration: Partial<FocusTrackerConfiguration>) {
-      focusTracker.configuration = {
-        ...focusTracker.configuration,
+    configure(configuration: Partial<FocusRingConfiguration>) {
+      focusRing.configuration = {
+        ...focusRing.configuration,
         ...configuration,
       }
     },
@@ -37,7 +37,7 @@ export function createFocusTracker(
     update() {
       if (!focusedElement) {
         if (internalTarget) {
-          removeTracker(focusTracker)
+          removeRing(focusRing)
           internalTarget = undefined
         }
       } else {
@@ -48,13 +48,13 @@ export function createFocusTracker(
         const { target } = response
         const configuration = {
           ...response.configuration,
-          ...focusTracker.configuration,
+          ...focusRing.configuration,
         }
         if (!internalTarget) {
-          addTracker(focusTracker, target, configuration)
+          addRing(focusRing, target, configuration)
           internalTarget = target
         } else {
-          updateTracker(focusTracker, target, configuration)
+          updateRing(focusRing, target, configuration)
           if (internalTarget !== target) {
             internalTarget = target
           }
@@ -63,7 +63,7 @@ export function createFocusTracker(
     },
     destroy() {
       containerEl.remove()
-      FocusTrackerRegistry.remove(focusTracker)
+      FocusRingRegistry.remove(focusRing)
       if (!Engine.isNeeded()) {
         Engine.stop()
       }
@@ -71,11 +71,11 @@ export function createFocusTracker(
   }
 
   if (initialConfiguration) {
-    focusTracker.configure(initialConfiguration)
+    focusRing.configure(initialConfiguration)
   }
 
-  FocusTrackerRegistry.add(focusTracker)
+  FocusRingRegistry.add(focusRing)
   Engine.start()
 
-  return focusTracker
+  return focusRing
 }

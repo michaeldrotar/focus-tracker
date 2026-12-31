@@ -1,4 +1,4 @@
-import type { FocusTrackerConfiguration } from 'proper-focus'
+import type { FocusRingConfiguration } from 'proper-focus'
 import { useMemo, useState, type ReactNode } from 'react'
 import styles from './ConfigurationSetting.module.css'
 import type { DemoWindowAction } from './demo/DemoWindow'
@@ -26,7 +26,7 @@ export function ConfigurationSettingDemo({
 }
 
 export type ConfigurationSettingPropertyDemoProps = {
-  name: keyof FocusTrackerConfiguration
+  name: keyof FocusRingConfiguration
   values: (string | number)[]
 }
 

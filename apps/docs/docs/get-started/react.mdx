@@ -33,16 +33,16 @@ Then use the components you need. React 18 and 19 are supported.
 </PackageManagerTabs>
 
 ```tsx
-import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
 function App() {
   return (
     <>
-      <FocusTrackerRegistration>
+      <FocusRingArea>
         <body />
-      </FocusTrackerRegistration>
-      <UserFocusTracker />
+      </FocusRingArea>
+      <UserFocusRing />
     </>
   )
 }
@@ -59,16 +59,16 @@ Render the `<body>` in a client component of your own, then use that in your lay
 'use client'
 
 import type { ReactNode } from 'react'
-import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
 export function Body({ children }: { children: ReactNode }) {
   return (
     <>
-      <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+      <FocusRingArea color="#0ea5e9" thickness={3}>
         <body>{children}</body>
-      </FocusTrackerRegistration>
-      <UserFocusTracker />
+      </FocusRingArea>
+      <UserFocusRing />
     </>
   )
 }

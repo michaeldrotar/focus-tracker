@@ -1,5 +1,5 @@
-import { FocusTrackerRegistration } from 'react-proper-focus'
-import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+import { FocusRingArea } from 'react-proper-focus'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 import React, { useEffect, useState } from 'react'
 import { PostHogProvider } from 'posthog-js/react'
 import type { PostHog } from 'posthog-js'
@@ -22,14 +22,14 @@ export default function Root({ children }) {
 
   return (
     <PostHogProvider client={posthogClient}>
-      <FocusTrackerRegistration
+      <FocusRingArea
         boxShadow="0 0 0.5rem 1px currentColor"
         color="rgb(var(--theme-color-primary-500))"
         thickness={2}
       >
         <div>{children}</div>
-      </FocusTrackerRegistration>
-      <UserFocusTracker />
+      </FocusRingArea>
+      <UserFocusRing />
     </PostHogProvider>
   )
 }

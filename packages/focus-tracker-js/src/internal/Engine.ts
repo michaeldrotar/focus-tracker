@@ -1,4 +1,4 @@
-import { FocusTrackerRegistry } from './FocusTrackerRegistry'
+import { FocusRingRegistry } from './FocusRingRegistry'
 
 let loopId = 0
 
@@ -9,8 +9,8 @@ export const Engine = {
     if (loopId) return
 
     function loop() {
-      FocusTrackerRegistry.forEach((focusTracker) => {
-        focusTracker.update()
+      FocusRingRegistry.forEach((focusRing) => {
+        focusRing.update()
       })
       loopId = requestAnimationFrame(loop)
     }
@@ -26,6 +26,6 @@ export const Engine = {
   },
 
   isNeeded: () => {
-    return FocusTrackerRegistry.getCount() > 0
+    return FocusRingRegistry.getCount() > 0
   },
 }

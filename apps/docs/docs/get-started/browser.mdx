@@ -8,7 +8,7 @@ import { PackageManagerTabs } from '@site/src/components/PackageManagerTabs'
 
 # Browser
 
-For direct browser usage, install the package and then load the main distribution file. The `window.focusTracker` namespace will hold all the documented functionality.
+For direct browser usage, install the package and then load the main distribution file. The `window.properFocus` namespace will hold all the documented functionality.
 
 :::tip
 If possible, it is preferable to use the module version and only import the necessary pieces.
@@ -41,7 +41,7 @@ Add the scripts just before `</body>`, so the body exists when they run.
 ```html
 <script src="/node_modules/proper-focus/dist/index.global.js"></script>
 <script>
-  window.focusTracker.register(document.body)
-  window.focusTracker.start()
+  window.properFocus.register(document.body)
+  window.properFocus.start()
 </script>
 ```

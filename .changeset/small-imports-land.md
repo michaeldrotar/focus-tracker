@@ -2,6 +2,6 @@
 'proper-focus': minor
 ---
 
-Add separate imports for each part, such as `proper-focus/startUserFocusTracker`
+Add separate imports for each part, such as `proper-focus/startUserFocusRing`
 
 **Breaking:** Files can no longer be imported by their path, such as `/dist/index.mjs`. Import the package or one of its parts.

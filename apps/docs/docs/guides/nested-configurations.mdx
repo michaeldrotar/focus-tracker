@@ -9,7 +9,7 @@ import { DemoGrid } from '@site/src/components/demo/DemoGrid'
 import { DemoHero } from '@site/src/components/demo/DemoHero'
 import { DemoWindow } from '@site/src/components/demo/DemoWindow'
 import { SampleCodeTabs } from '@site/src/components/SampleCodeTabs'
-import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
 
 # Nested Configurations
 
@@ -70,7 +70,7 @@ To fix contrast issues, a nested configuration makes it simple to change just th
     ]}
     caption="With Nested Configuration"
   >
-    <FocusTrackerRegistration
+    <FocusRingArea
       color="rgb(var(--theme-color-neutral-200))"
       refProperty="rootRef"
     >
@@ -90,7 +90,7 @@ To fix contrast issues, a nested configuration makes it simple to change just th
           />
         }
       ></DemoHero>
-    </FocusTrackerRegistration>
+    </FocusRingArea>
     <DemoBox>
       <DemoButton
         colored
@@ -115,51 +115,51 @@ To fix contrast issues, a nested configuration makes it simple to change just th
     ```
 
     ```ts
-    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
-    import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
+    import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+    import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
 
     // highlight-start
-    registerFocusTrackerConfiguration(document.body, {
+    registerFocusRingArea(document.body, {
       color: 'blue',
       thickness: 2
     })
-    registerFocusTrackerConfiguration(document.querySelector('header')!, {
+    registerFocusRingArea(document.querySelector('header')!, {
       color: 'white'
     })
     // highlight-end
-    startUserFocusTracker()
+    startUserFocusRing()
     ```
 
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-    import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+    import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+    import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
     function App() {
       return (
         <>
           {/* highlight-start */}
-          <FocusTrackerRegistration color="blue" thickness={2}>
+          <FocusRingArea color="blue" thickness={2}>
           {/* highlight-end */}
             <body style={{ backgroundColor: 'white', color: 'black' }}>
               {/* highlight-start */}
-              <FocusTrackerRegistration color="white">
+              <FocusRingArea color="white">
               {/* highlight-end */}
                 <header style={{ backgroundColor: 'blue', color: 'white' }}>
                   <h1>Cool Stuff</h1>
                   <button>Get started</button>
                 </header>
               {/* highlight-start */}
-              </FocusTrackerRegistration>
+              </FocusRingArea>
               {/* highlight-end */}
               <p>Lorem ipsum dolor sit amet...</p>
               <button>Another button</button>
             </body>
           {/* highlight-start */}
-          </FocusTrackerRegistration>
+          </FocusRingArea>
           {/* highlight-end */}
-          <UserFocusTracker />
+          <UserFocusRing />
         </>
       )
     }
