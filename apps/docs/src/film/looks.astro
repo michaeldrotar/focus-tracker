@@ -1,0 +1,91 @@
+---
+// A row of buttons. Each one names the look that it gives the ring.
+import '../styles/global.css'
+import '../samples/custom-shapes.css'
+import { getText } from '../i18n'
+
+const { home, shapes } = getText('en')
+const { looks } = home
+const stops = [
+  { word: looks.bold, look: { color: '#ffffff', thickness: 11, offset: 7 } },
+  {
+    word: looks.double,
+    look: {
+      color: '#ffd23f',
+      thickness: 5,
+      offset: 3,
+      boxShadow: '0 0 0 12px #1f45c9, 0 0 0 17px #ffd23f',
+    },
+  },
+  {
+    word: looks.glow,
+    look: {
+      color: '#8dfbff',
+      thickness: 3,
+      offset: 4,
+      boxShadow: '0 0 34px 13px currentColor',
+    },
+  },
+  {
+    word: shapes.marker,
+    look: { color: '#ff6b52', ringClass: 'ring-marker', thickness: 0 },
+  },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{looks.title}</title>
+  </head>
+  <body data-looks={JSON.stringify(stops.map(({ look }) => look))}>
+    {stops.map(({ word }, index) => (
+      <button style={{ left: `${index * 330 + 210}px` }}>{word}</button>
+    ))}
+    <script>
+      import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
+      import type { FocusRingConfiguration } from 'proper-focus/FocusRingConfiguration'
+
+      const looks: Partial<FocusRingConfiguration>[] = JSON.parse(
+        document.body.dataset.looks!,
+      )
+      const buttons = document.querySelectorAll('button')
+      const ring = createOtherFocusRing()
+      let index = 0
+
+      function show() {
+        const plain = { offset: 0, boxShadow: 'none', ringClass: '' }
+        ring.configure({ ...plain, ...looks[index] })
+        ring.focus(buttons[index]!)
+      }
+      show()
+      addEventListener('message', ({ data }) => {
+        if (data !== 'next') return
+        index++
+        show()
+      })
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    background: #1f45c9;
+    overflow: hidden;
+  }
+  button {
+    position: absolute;
+    top: 92px;
+    width: 220px;
+    height: 104px;
+    border: 0;
+    border-radius: 26px;
+    background: #14161a;
+    color: #fff;
+    font-size: 46px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.04em;
+  }
+</style>

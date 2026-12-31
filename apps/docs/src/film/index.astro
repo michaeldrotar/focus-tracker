@@ -1,0 +1,106 @@
+---
+// The promo video, as a page. It only exists in development, where
+// scripts/record-film.mjs records it.
+import '../styles/global.css'
+import { getText } from '../i18n'
+
+const scenes = [
+  { id: 'start', color: '#f0452d' },
+  { id: 'app', color: '#ffc845', src: '/film/app' },
+  { id: 'looks', color: '#1f45c9', src: '/film/looks' },
+  { id: 'museum', color: '#f4ecdb', src: '/gallery/museum' },
+  { id: 'planets', color: '#053a44', src: '/gallery/planets' },
+  { id: 'arcade', color: '#17113f', src: '/gallery/arcade' },
+  { id: 'spotlight', color: '#26060e', src: '/gallery/spotlight' },
+  { id: 'end', color: '#f0452d' },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{getText('en').name}</title>
+  </head>
+  <body>
+    <div id="film">
+      {scenes.map(({ color, id, src }) => (
+        <div class="scene" id={id} style={{ '--color': color }}>
+          {src ? <iframe src={src} title="" /> : <div class="key">Tab</div>}
+        </div>
+      ))}
+      <div id="key">
+        <span>Tab</span>
+      </div>
+    </div>
+    <script>
+      import './film'
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  astro-dev-toolbar {
+    display: none;
+  }
+</style>
+<style>
+  body {
+    overflow: hidden;
+  }
+  #film {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+  }
+  .scene {
+    background: var(--color);
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    border: 0;
+    transform-origin: 0 0;
+    /* Covers the dark line that zooming leaves around a page. */
+    outline: 6px solid var(--color);
+    outline-offset: -4px;
+  }
+  /* Drawn at half size, so their rings look bold. */
+  #app iframe {
+    width: 640px;
+    height: 360px;
+  }
+  #looks iframe {
+    width: 1700px;
+    height: 360px;
+  }
+  .key {
+    --press: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 396px;
+    height: calc(264px - 27px * var(--press));
+    margin: calc(27px * var(--press)) 0 0;
+    border: 15px solid #14161a;
+    border-bottom-width: calc(42px - 27px * var(--press));
+    border-radius: 60px;
+    background: #fff;
+    color: #14161a;
+    font-size: 108px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transform-origin: 0 0;
+  }
+</style>
