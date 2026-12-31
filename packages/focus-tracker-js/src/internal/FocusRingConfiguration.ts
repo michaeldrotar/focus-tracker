@@ -14,6 +14,13 @@ export type FocusRingConfiguration = {
   color: string
 
   /**
+   * Adds a second color around the outside of the focus ring, so that one of the two stands out on any background. Accepts any CSS color, including variables.
+   *
+   * It's as thick as `thickness`, which makes the whole focus ring twice as thick. It isn't added to your own `ringClass` drawing. Use `'transparent'` to turn it off.
+   */
+  contrastColor: string
+
+  /**
    * Sets whether the focus ring slides and scales.
    *
    * - `'auto'` moves unless the user's device is set to reduce motion.

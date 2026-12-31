@@ -19,11 +19,13 @@ const values: Record<string, (string | number)[]> = {
     'var(--accent)',
     'color-mix(in srgb, var(--text) 60%, transparent)',
   ],
+  contrastColor: ['transparent', 'var(--text)', 'gold'],
   offset: [0, 6, '-0.5rem'],
   thickness: [1, 4, '0.6rem'],
 }
 const starts = {
   boxShadow: { color: 'var(--accent)', thickness: 2 },
+  contrastColor: { color: 'var(--accent)', thickness: 4, offset: 3 },
   offset: { color: 'var(--accent)', thickness: 3 },
   thickness: { color: 'var(--accent)' },
 }

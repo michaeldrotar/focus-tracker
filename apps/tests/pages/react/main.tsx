@@ -7,7 +7,7 @@ function App() {
   const [isOn, setIsOn] = useState(true)
   return (
     <>
-      <FocusRingArea color="#f00" thickness={3}>
+      <FocusRingArea color="#f00" contrastColor="#00f" thickness={3}>
         <main>
           <p>
             <a href="#link">Link</a>

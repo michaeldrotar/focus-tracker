@@ -104,6 +104,57 @@ export async function expectRing(
   }).toPass({ timeout: 3000 })
 }
 
+// Every color that `expectColors` can tell apart.
+const COLORS = {
+  red: [255, 0, 0],
+  blue: [0, 0, 255],
+  yellow: [255, 255, 0],
+  green: [0, 128, 0],
+  black: [0, 0, 0],
+  white: [255, 255, 255],
+}
+
+/**
+ * Lists the colors in a line that goes left from an element's left edge, up to
+ * 20 pixels away. A ring that is 3 pixels thick is `['red 3', 'white 17']`.
+ *
+ * Use `inset` to start inside of the element, or `corner` to go up and left from
+ * its top left corner.
+ */
+export async function getColors(
+  element: Locator,
+  { inset = 0, corner = false }: { inset?: number; corner?: boolean } = {},
+) {
+  const { left, top, bottom } = await getEdges(element)
+  const { data, width } = PNG.sync.read(await element.page().screenshot())
+  const runs: { name: string; size: number }[] = []
+  const start = Math.round(left) + inset - 1
+  for (let x = start; x >= Math.max(0, left - 20); x--) {
+    const y = Math.round(corner ? top + x - left : (top + bottom) / 2)
+    const pixel = (y * width + x) * 4
+    const getDistance = (color: number[]) =>
+      Math.hypot(...color.map((value, i) => value - (data[pixel + i] ?? 0)))
+    const [name] = Object.entries(COLORS).reduce((a, b) =>
+      getDistance(b[1]) < getDistance(a[1]) ? b : a,
+    )
+    const last = runs.at(-1)
+    if (last?.name === name) last.size++
+    else runs.push({ name, size: 1 })
+  }
+  return runs.map(({ name, size }) => `${name} ${size}`)
+}
+
+/** Checks the colors that `getColors` lists. */
+export async function expectColors(
+  element: Locator,
+  colors: string[],
+  options?: Parameters<typeof getColors>[1],
+) {
+  await expect
+    .poll(() => getColors(element, options), { timeout: 3000 })
+    .toEqual(colors)
+}
+
 export async function expectNoRing(page: Page) {
   await expect.poll(() => findRing(page), { timeout: 3000 }).toBeNull()
 }

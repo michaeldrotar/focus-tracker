@@ -1,9 +1,15 @@
 import { expect, test } from '@playwright/test'
-import { expectBrowserOutline, expectNoRing, expectRing } from './ring'
+import {
+  expectBrowserOutline,
+  expectColors,
+  expectNoRing,
+  expectRing,
+} from './ring'
 
 const pages = `http://localhost:${process.env.PAGES_PORT}`
 
-// Each address has the same controls, with the ring in the look from `ring.ts`.
+// Each address has the same controls, with the ring in the look from `ring.ts`
+// and a blue contrast color.
 const frameworks = {
   JavaScript: `${pages}/javascript/`,
   React: `${pages}/react/`,
@@ -27,6 +33,12 @@ for (const [name, address] of Object.entries(frameworks)) {
         await expectRing(control)
         await expectBrowserOutline(control, false)
       }
+    })
+
+    test('the ring has both colors', async ({ page }) => {
+      const link = page.getByRole('link', { name: 'Link' })
+      await page.keyboard.press('Tab')
+      await expectColors(link, ['red 3', 'blue 3', 'white 2'])
     })
 
     test('a mouse press hides the ring', async ({ page }) => {
