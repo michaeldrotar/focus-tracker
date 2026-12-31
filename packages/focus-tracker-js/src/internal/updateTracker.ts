@@ -1,6 +1,6 @@
 import { getStackingParent } from './getStackingParent'
 import { FocusTrackerConfiguration } from '../index'
-import { applyConfiguration } from './configurations'
+import { applyConfiguration, configurationsDiffer } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, rectsDiffer } from './rects'
 import { FocusTracker } from './FocusTracker'
@@ -26,7 +26,7 @@ export function updateTracker(
   const parentRectChanged =
     !lastParentRect || rectsDiffer(lastParentRect, parentRect)
   const configurationChanged =
-    !lastConfiguration || lastConfiguration !== configuration
+    !lastConfiguration || configurationsDiffer(lastConfiguration, configuration)
 
   if (parentRectChanged) {
     assignRect(containerEl, parentRect, { addWindow: true })

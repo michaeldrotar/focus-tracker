@@ -13,6 +13,19 @@ function getOutline(configuration: FocusTrackerConfiguration): string {
   return outline
 }
 
+export function configurationsDiffer(
+  configA: FocusTrackerConfiguration,
+  configB: FocusTrackerConfiguration,
+) {
+  return (
+    configA.boxShadow !== configB.boxShadow ||
+    configA.color !== configB.color ||
+    configA.offset !== configB.offset ||
+    configA.target !== configB.target ||
+    configA.thickness !== configB.thickness
+  )
+}
+
 export function applyConfiguration(
   element: HTMLElement,
   configuration: FocusTrackerConfiguration,
