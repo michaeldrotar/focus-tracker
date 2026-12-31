@@ -1,6 +1,6 @@
 import { getStackingParent } from './getStackingParent'
 import { FocusTrackerConfiguration } from '../index'
-import { applyConfiguration } from './configurations'
+import { applyConfiguration, inheritBodyStyles } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, getPageRect } from './rects'
 import { assignTransform } from './transforms'
@@ -38,6 +38,7 @@ export function addTracker(
     transform: 'scale(2)',
   })
 
+  inheritBodyStyles(containerEl, configuration)
   applyConfiguration(indicatorEl, configuration)
 
   indicatorEl.style.opacity = '0'

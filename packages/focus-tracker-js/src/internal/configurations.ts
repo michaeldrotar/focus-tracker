@@ -26,6 +26,24 @@ export function configurationsDiffer(
   )
 }
 
+/**
+ * Copies styles from the body that a configuration may use, such as variables
+ * and `currentColor`, since the container isn't in the body to inherit them.
+ */
+export function inheritBodyStyles(
+  containerEl: HTMLElement,
+  { boxShadow, color, offset, thickness }: FocusTrackerConfiguration,
+) {
+  const { style } = containerEl
+  const bodyStyle = getComputedStyle(document.body)
+  const variables =
+    [boxShadow, color, offset, thickness].join(' ').match(/--[\w-]+/g) ?? []
+  for (const name of ['color', 'color-scheme', 'font-size', ...variables]) {
+    const value = bodyStyle.getPropertyValue(name)
+    if (style.getPropertyValue(name) !== value) style.setProperty(name, value)
+  }
+}
+
 export function applyConfiguration(
   element: HTMLElement,
   configuration: FocusTrackerConfiguration,
