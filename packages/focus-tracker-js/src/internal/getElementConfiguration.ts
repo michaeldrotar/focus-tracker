@@ -3,15 +3,13 @@ import { baseConfiguration } from './baseConfiguration'
 import { registrations } from './registrations'
 
 export function getElementConfiguration(
-  element: HTMLElement,
-):
-  | { configuration: FocusTrackerConfiguration; target: HTMLElement }
-  | undefined {
+  element: Element,
+): { configuration: FocusTrackerConfiguration; target: Element } | undefined {
   let hasRegistration = false
   let partialConfiguration: Partial<FocusTrackerConfiguration> = {}
-  let target: HTMLElement | undefined
+  let target: Element | undefined
   // find self or parent element that has data-focus-tracker--parent attribute defined
-  let currentElement: HTMLElement | null = element
+  let currentElement: Element | null = element
   while (currentElement) {
     const registration = registrations.find(
       (reg) => reg.element === currentElement,

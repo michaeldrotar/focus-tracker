@@ -8,7 +8,7 @@ import { FocusTracker } from './FocusTracker'
 
 export function addTracker(
   focusTracker: FocusTracker,
-  target: HTMLElement,
+  target: Element,
   configuration: FocusTrackerConfiguration,
 ) {
   const { indicatorEl, containerEl } = focusTracker

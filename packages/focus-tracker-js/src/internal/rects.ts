@@ -11,7 +11,7 @@ export type Rect = {
   radius: string
 }
 
-export function getElementRect(element: HTMLElement): Rect {
+export function getElementRect(element: Element): Rect {
   const rect = element.getBoundingClientRect()
   const style = getComputedStyle(element)
   const translation = getTranslation(element)

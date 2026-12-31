@@ -1,6 +1,6 @@
 export type Transform = { x?: string; y?: string; scale?: string }
 
-export function getTransform(element: HTMLElement): Transform {
+export function getTransform(element: Element): Transform {
   const style = getComputedStyle(element)
   const transformStrings = style.transform.match(/\w+\([^\)]+\)/g)
   if (!transformStrings) return {}
@@ -30,9 +30,9 @@ function toPixels(value: string | undefined, size: number) {
  * Gets how far `transform` and `translate` on an element and its parents have
  * moved it.
  */
-export function getTranslation(element: HTMLElement) {
+export function getTranslation(element: Element) {
   const translation = { x: 0, y: 0 }
-  let current: HTMLElement | null = element
+  let current: Element | null = element
   while (current) {
     const { x, y } = getTransform(current)
     if (x) translation.x += parseFloat(x)
