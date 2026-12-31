@@ -18,4 +18,4 @@ Merging to `main` publishes nothing. To release the packages to npm and the docs
 npm run release
 ```
 
-It needs `npm login` and `npx vercel login` once. The docs only go live after the packages are published. If there are no new changesets, only the docs are updated.
+Sign in with `npm login` before each release, and with `npx vercel login` the first time. npm asks you to confirm each package. The docs only go live after the packages are published. If there are no new changesets, only the docs are updated.
