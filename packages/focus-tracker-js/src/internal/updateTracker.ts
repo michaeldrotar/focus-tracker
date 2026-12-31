@@ -3,6 +3,7 @@ import { FocusTrackerConfiguration } from '../index'
 import { applyConfiguration, configurationsDiffer } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, getPageRect, rectsDiffer } from './rects'
+import { assignTopLayerParent, getTopLayerParent } from './topLayer'
 import { FocusTracker } from './FocusTracker'
 
 export function updateTracker(
@@ -34,6 +35,11 @@ export function updateTracker(
   const configurationChanged =
     !lastConfiguration || configurationsDiffer(lastConfiguration, configuration)
 
+  const topLayerParent = getTopLayerParent(target)
+  if (topLayerParent !== focusTracker.lastTopLayerParent) {
+    assignTopLayerParent(focusTracker, topLayerParent)
+  }
+
   if (parentRectChanged) {
     assignRect(containerEl, parentRect, { addWindow: true })
   }
@@ -51,6 +57,7 @@ export function updateTracker(
     applyConfiguration(indicatorEl, configuration)
   }
 
+  focusTracker.lastTopLayerParent = topLayerParent
   focusTracker.lastParentRect = parentRect
   // lastParent = parent
   focusTracker.lastTargetRect = targetRect

@@ -5,6 +5,9 @@
  */
 export function createFocusTrackerIndicator() {
   const containerEl = document.createElement('div')
+  containerEl.setAttribute('data-focus-tracker-container', '')
+  // The container is a popover at times, which browsers and pages may style.
+  containerEl.style.all = 'initial'
   containerEl.style.pointerEvents = 'none'
   containerEl.style.position = 'absolute'
   containerEl.style.overflow = 'hidden'
