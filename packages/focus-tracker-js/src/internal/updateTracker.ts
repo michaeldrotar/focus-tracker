@@ -1,6 +1,10 @@
 import { getStackingParent } from './getStackingParent'
 import { FocusTrackerConfiguration } from '../index'
-import { applyConfiguration, configurationsDiffer } from './configurations'
+import {
+  applyConfiguration,
+  configurationsDiffer,
+  inheritBodyStyles,
+} from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, getPageRect, rectsDiffer } from './rects'
 import { assignTopLayerParent, getTopLayerParent } from './topLayer'
@@ -52,6 +56,7 @@ export function updateTracker(
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
   }
 
+  inheritBodyStyles(containerEl, configuration)
   if (configurationChanged) {
     enableTransitions(focusTracker, configuration)
     applyConfiguration(indicatorEl, configuration)
