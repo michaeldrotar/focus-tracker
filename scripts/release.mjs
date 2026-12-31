@@ -85,7 +85,10 @@ for (const path of PACKAGES) {
   if (canRun('npm', 'view', `${name}@${version}`, 'version', '--json'))
     console.log(`${name} ${version} is already on npm.`)
   else run('npm', 'publish', '--access', 'public', '--workspace', path)
+
+  const tag = `${name}@${version}`
+  if (!canRun('git', 'rev-parse', '--verify', `refs/tags/${tag}`))
+    run('git', 'tag', '--annotate', tag, '--message', tag)
 }
-run('npx', 'changeset', 'tag')
 run('npx', ...VERCEL, 'promote', docs, '--yes')
 run('git', 'push', '--follow-tags', 'origin', 'main')
