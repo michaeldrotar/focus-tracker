@@ -1,0 +1,33 @@
+/* Four shifted copies leave a step in each corner, like pixel art. */
+.player::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  box-shadow:
+    0 -6px currentColor,
+    0 6px currentColor,
+    -6px 0 currentColor,
+    6px 0 currentColor;
+}
+.player::after {
+  content: 'P1';
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 1px;
+  padding: 0 8px;
+  background: currentColor;
+  -webkit-text-fill-color: #17113f;
+  font: 700 18px/24px 'Silkscreen';
+}
+
+/* Dashes, so both players show when they're on the same hero. */
+.friend::before {
+  inset: -11px;
+  border: 6px dashed;
+  box-shadow: none;
+}
+.friend::after {
+  content: 'P2';
+  right: 1px;
+  left: auto;
+}

@@ -1,0 +1,28 @@
+.spotlight {
+  background: rgb(255 226 160 / 0.14);
+}
+
+/* The glow, and the dark around it. */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 36px 8px rgb(255 214 130 / 0.45),
+    0 0 0 300vmax rgb(8 0 3 / 0.36);
+}
+
+/* The beam, from high above. */
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: auto -9px calc(100% + 9px);
+  height: 1400px;
+  background: linear-gradient(
+    to top,
+    rgb(255 226 160 / 0.15),
+    rgb(255 226 160 / 0.04) 800px
+  );
+  clip-path: polygon(calc(50% - 20px) 0, calc(50% + 20px) 0, 100% 100%, 0 100%);
+}

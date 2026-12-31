@@ -1,0 +1,14 @@
+.pen::before {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.circle::before {
+  inset: -4px;
+  mask: url('./circle.svg') center / 100% 100% no-repeat;
+}
+.line::before {
+  inset: auto -4px -8px;
+  height: 12px;
+  mask: url('./line.svg') center / 100% 100% no-repeat;
+}

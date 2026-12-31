@@ -1,6 +1,7 @@
 ---
 import Code from '../components/Code.astro'
 import Demo from '../components/Demo.astro'
+import Gallery from '../components/home/Gallery.astro'
 import BigP from '../components/home/BigP.astro'
 import Shapes from '../components/Shapes.astro'
 import Tabs from '../components/Tabs.astro'
@@ -8,7 +9,7 @@ import { getText } from '../i18n'
 import Base from '../layouts/Base.astro'
 
 const text = getText(Astro.currentLocale)
-const { looks, people, setup, shapes, start } = text.home
+const { gallery, looks, people, setup, shapes, start } = text.home
 
 const examples = [
   {
@@ -111,6 +112,14 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
         </p>
       </div>
       <Shapes />
+    </section>
+
+    <section class="looks">
+      <div class="intro">
+        <h2 class="slant">{gallery.title}</h2>
+        <p>{gallery.text}</p>
+      </div>
+      <Gallery />
     </section>
 
     <section class="setup">
