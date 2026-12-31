@@ -6,12 +6,19 @@ import { getJavaScript, getReact, type Look } from '../lib/generate'
 import { addPlayer, repeat } from '../scripts/player'
 import styles from './Generator.module.css'
 
-const start = { color: '#F0452D', thickness: 4, offset: 4, boxShadow: '' }
+const start = {
+  color: '#F0452D',
+  contrastColor: '#14161A',
+  thickness: 4,
+  offset: 4,
+  boxShadow: '',
+}
 
 // Matches a new install, instead of the look this site uses.
 const defaults = {
   boxShadow: 'none',
   color: '-webkit-focus-ring-color',
+  contrastColor: 'transparent',
   motion: 'auto',
   offset: 0,
   ringClass: '',
@@ -20,11 +27,16 @@ const defaults = {
 } as const
 
 /** Leaves out settings that match the defaults, so the code stays short. */
-function getLook(values: typeof start, usesBrowserColor: boolean): Look {
-  const { boxShadow, color, offset, thickness } = values
+function getLook(
+  values: typeof start,
+  usesBrowserColor: boolean,
+  hasContrast: boolean,
+): Look {
+  const { boxShadow, color, contrastColor, offset, thickness } = values
   const shadow = boxShadow.trim()
   return {
     ...(usesBrowserColor ? {} : { color }),
+    ...(hasContrast ? { contrastColor } : {}),
     ...(thickness === defaults.thickness ? {} : { thickness }),
     ...(offset === defaults.offset ? {} : { offset }),
     ...(!shadow || shadow === 'none' ? {} : { boxShadow: shadow }),
@@ -44,6 +56,7 @@ export function Generator({
 }) {
   const [values, setValues] = useState(start)
   const [usesBrowserColor, setUsesBrowserColor] = useState(false)
+  const [hasContrast, setHasContrast] = useState(false)
   const [language, setLanguage] = useState('JavaScript')
   const [isCopied, setIsCopied] = useState(false)
 
@@ -63,7 +76,7 @@ export function Generator({
     }
   }, [demo])
 
-  const look = getLook(values, usesBrowserColor)
+  const look = getLook(values, usesBrowserColor, hasContrast)
   const code = language === 'React' ? getReact(look) : getJavaScript(look)
   const set = (change: Partial<typeof start>) =>
     setValues((current) => ({ ...current, ...change }))
@@ -90,6 +103,23 @@ export function Generator({
             type="checkbox"
           />
           {text.browserColor}
+        </label>
+        <label>
+          {text.contrastColor}
+          <input
+            disabled={!hasContrast}
+            onChange={(event) => set({ contrastColor: event.target.value })}
+            type="color"
+            value={values.contrastColor}
+          />
+        </label>
+        <label className={styles.check}>
+          <input
+            checked={hasContrast}
+            onChange={(event) => setHasContrast(event.target.checked)}
+            type="checkbox"
+          />
+          {text.addContrast}
         </label>
         {(
           [

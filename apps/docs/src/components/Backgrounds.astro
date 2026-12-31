@@ -1,0 +1,104 @@
+---
+// The same ring on six very different backgrounds, with and without a second color.
+import { getText } from '../i18n'
+import Demo from './Demo.astro'
+
+const { backgrounds } = getText(Astro.currentLocale)
+const [snow, night, sea, lake, dusk, sand] = backgrounds.places
+---
+
+<Demo
+  look={{ color: 'white', thickness: 3, offset: 3 }}
+  stages={[
+    { caption: backgrounds.one },
+    { caption: backgrounds.two, look: { contrastColor: 'black' } },
+  ]}
+  steps={['snow', 'night', 'lake', 'sea', 'dusk', 'sand'].map((name) => ({
+    focus: `.${name} button`,
+  }))}
+>
+  <div class="places">
+    <div class="snow">
+      <button type="button">{snow}</button>
+    </div>
+    <div class="night">
+      <button type="button">{night}</button>
+    </div>
+    <div class="sea">
+      <button type="button">{sea}</button>
+    </div>
+    <div class="lake">
+      <svg aria-hidden="true" viewBox="0 0 160 110" preserveAspectRatio="none">
+        <circle cx="112" cy="26" r="13" fill="#fff4c4"></circle>
+        <path d="M0 78 44 26 74 62 104 34 160 88V110H0Z" fill="#3f7fa9"></path>
+        <path d="M0 82q40-14 80 2t80-6v32H0Z" fill="#17405a"></path>
+      </svg>
+      <button type="button">{lake}</button>
+    </div>
+    <div class="dusk">
+      <button type="button">{dusk}</button>
+    </div>
+    <div class="sand">
+      <button type="button">{sand}</button>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .places > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 110px;
+    color: #14161a;
+  }
+  .places svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .places button {
+    position: relative;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid;
+    border-radius: 12px;
+    background: none;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .places .snow {
+    background: white;
+  }
+  .places .night {
+    background: #14161a;
+    color: white;
+  }
+  .places .sea {
+    background: royalblue;
+    color: white;
+  }
+  .places .lake {
+    background: #8fd0f4;
+  }
+  .places .lake button {
+    border-color: white;
+    background: white;
+  }
+  .places .dusk {
+    background: linear-gradient(100deg, #2b1055, #d53a7d 55%, #ffc36b);
+    color: white;
+  }
+  .places .sand {
+    background: #ffc845;
+  }
+</style>

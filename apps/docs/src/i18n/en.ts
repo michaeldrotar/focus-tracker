@@ -39,6 +39,12 @@ export const en = {
     pause: 'Pause demo',
   },
 
+  backgrounds: {
+    one: 'One color',
+    two: 'Two colors',
+    places: ['Snow', 'Night', 'Sea', 'Lake', 'Dusk', 'Sand'],
+  },
+
   shapes: {
     marker: 'Marker',
     highlight: 'Highlighter',
@@ -286,6 +292,8 @@ export const en = {
     offset: 'Offset',
     boxShadow: 'Box shadow',
     browserColor: 'Use the browser’s color',
+    contrastColor: 'Contrast color',
+    addContrast: 'Add a contrast color',
     preview: 'Preview',
     sample: {
       title: 'Book a table',
@@ -310,6 +318,7 @@ export const en = {
     guides: 'Guides',
     userFocusRing: 'User focus ring',
     nested: 'Nested configurations',
+    anyBackground: 'Any background',
     customShapes: 'Custom shapes',
     reducedMotion: 'Reduced motion',
     additional: 'Additional focus rings',

@@ -46,6 +46,7 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
     registerFocusRingArea(element, {
       boxShadow: props.boxShadow,
       color: props.color,
+      contrastColor: props.contrastColor,
       motion: props.motion,
       offset: props.offset,
       ringClass: props.ringClass,
@@ -59,6 +60,7 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
     ref,
     props.boxShadow,
     props.color,
+    props.contrastColor,
     props.motion,
     props.offset,
     props.ringClass,

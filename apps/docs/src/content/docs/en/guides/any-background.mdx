@@ -1,0 +1,38 @@
+---
+title: Any background
+description: Give your focus ring two colors, so one of them always stands out.
+---
+
+import Backgrounds from '../../../../components/Backgrounds.astro'
+import Code from '../../../../components/Code.astro'
+import Note from '../../../../components/Note.astro'
+import Tabs from '../../../../components/Tabs.astro'
+import javascript from '../../../../samples/any-background.ts?raw'
+import react from '../../../../samples/any-background.tsx?raw'
+
+A focus ring of one color disappears wherever the page is a similar color. Give it a light color and a dark one, and you can use the same ring on white, dark, your brand's colors, photos and gradients.
+
+<Backgrounds />
+
+## Add a second color
+
+Set [`contrastColor`](/api/configuration#contrastcolor) once for the whole page. It goes around the outside of the ring and is just as thick.
+
+<Tabs labels={['JavaScript', 'React']} group="language">
+  <Code slot="javascript" code={javascript} lang="ts" meta="{6}" />
+  <Code slot="react" code={react} lang="tsx" meta="{7}" />
+</Tabs>
+
+## Choose your colors
+
+- Pick one light color and one dark color, with at least 9:1 contrast between them. On any solid background, one of them then has the 3:1 contrast that people need to see it.
+- Black and white have the most, at 21:1. Your own colors can work too, such as `#fff1b8` with `#1b2a5c`, at 12:1.
+- Set `thickness` to `2` or more, so that each color is easy to see by itself.
+- To keep both colors inside the element, set `offset` to at least minus twice the `thickness`, such as `-6` for a `thickness` of `3`.
+
+This follows the WCAG technique for [two-color focus indicators](https://www.w3.org/WAI/WCAG22/Techniques/css/C40).
+
+<Note>
+  Photos and gradients can change color under the ring. Try it on yours to check
+  that it's easy to see.
+</Note>

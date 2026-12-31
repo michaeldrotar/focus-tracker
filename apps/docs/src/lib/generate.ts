@@ -2,7 +2,10 @@ import type { FocusRingConfiguration } from 'proper-focus'
 
 /** The settings a visitor changed in the generator. */
 export type Look = Partial<
-  Pick<FocusRingConfiguration, 'color' | 'thickness' | 'offset' | 'boxShadow'>
+  Pick<
+    FocusRingConfiguration,
+    'color' | 'contrastColor' | 'thickness' | 'offset' | 'boxShadow'
+  >
 >
 
 const quote = (value: string) =>
