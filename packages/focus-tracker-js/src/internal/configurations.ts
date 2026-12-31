@@ -21,6 +21,7 @@ export function configurationsDiffer(
     configA.boxShadow !== configB.boxShadow ||
     configA.color !== configB.color ||
     configA.offset !== configB.offset ||
+    configA.ringClass !== configB.ringClass ||
     configA.target !== configB.target ||
     configA.thickness !== configB.thickness
   )
@@ -48,6 +49,7 @@ export function applyConfiguration(
   element: HTMLElement,
   configuration: FocusRingConfiguration,
 ) {
+  element.className = configuration.ringClass
   element.style.boxShadow = configuration.boxShadow
   element.style.color = configuration.color
   element.style.outline = getOutline(configuration)

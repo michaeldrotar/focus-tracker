@@ -14,6 +14,7 @@ const defaults = {
   color: '-webkit-focus-ring-color',
   motion: 'auto',
   offset: 0,
+  ringClass: '',
   target: 'target',
   thickness: 1,
 } as const

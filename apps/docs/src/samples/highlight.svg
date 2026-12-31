@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" preserveAspectRatio="none">
+  <path
+    d="M16 17 C120 6 280 5 385 11 C379 36 387 58 382 80 C280 80 120 84 13 92 C19 66 10 42 16 17 Z"
+    stroke="#000"
+    stroke-width="8"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+    opacity=".42"
+  />
+</svg>

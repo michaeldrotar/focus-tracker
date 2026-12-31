@@ -39,11 +39,20 @@ export const en = {
     pause: 'Pause demo',
   },
 
+  shapes: {
+    marker: 'Marker',
+    highlight: 'Highlighter',
+    corners: 'Corners',
+    underline: 'Underline',
+    name: 'Lake day',
+    comment: 'Add a comment',
+  },
+
   home: {
     start: 'Get started',
     looks: {
       title: 'Your look, not ours.',
-      text: 'Color is only the start. Make the ring bold, quiet or glowing, and change it for any part of your page.',
+      text: 'Color is only the start. Make the ring bold, doubled or glowing, and change it for any part of your page.',
       link: 'See every setting',
       bold: 'Bold',
       double: 'Double',
@@ -51,6 +60,11 @@ export const en = {
       field: 'Your name',
       save: 'Save',
       undo: 'Undo',
+    },
+    shapes: {
+      title: 'Not just rings.',
+      text: 'Circle it with a marker, highlight it or frame it. Draw any shape with your own CSS, and it stretches to fit whatever has focus.',
+      link: 'Draw your own',
     },
     setup: {
       title: 'Set it up once.',
@@ -129,6 +143,7 @@ export const en = {
     guides: 'Guides',
     userFocusRing: 'User focus ring',
     nested: 'Nested configurations',
+    customShapes: 'Custom shapes',
     reducedMotion: 'Reduced motion',
     additional: 'Additional focus rings',
     api: 'API',

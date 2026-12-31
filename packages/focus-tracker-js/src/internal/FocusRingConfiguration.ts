@@ -30,6 +30,13 @@ export type FocusRingConfiguration = {
   offset: string | number
 
   /**
+   * Adds your own CSS class to the focus ring, so you can draw any shape you like, such as an underline or corner brackets.
+   *
+   * The class goes on a box that matches the size of the element, and `currentColor` matches `color`. Set `thickness` to `0` to show only your own drawing.
+   */
+  ringClass: string
+
+  /**
    * Sets which element the focus ring is drawn around.
    *
    * - `'target'` is the element that has focus.
