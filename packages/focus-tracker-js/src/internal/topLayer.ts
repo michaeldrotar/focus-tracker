@@ -1,26 +1,7 @@
+import { addContainerStyles } from './containerStyles'
 import { FocusRing } from './FocusRing'
 
 const selector = ':modal, :popover-open, :fullscreen'
-
-let backdropStyles: CSSStyleSheet | undefined
-
-/**
- * Hides the container's backdrop, since pages may style every backdrop and it
- * would cover the dialog underneath.
- *
- * Security policies may block style elements, but not adopted style sheets.
- */
-function hideContainerBackdrop() {
-  if (!backdropStyles) {
-    backdropStyles = new CSSStyleSheet()
-    backdropStyles.replaceSync(
-      '[data-focus-ring-container]::backdrop { display: none !important }',
-    )
-  }
-  if (!document.adoptedStyleSheets.includes(backdropStyles)) {
-    document.adoptedStyleSheets.push(backdropStyles)
-  }
-}
 
 /**
  * Gets the parent that an element is drawn in, which may be inside of a web
@@ -60,7 +41,7 @@ export function assignTopLayerParent(
   const { containerEl } = focusRing
   containerEl.removeAttribute('popover')
   if (topLayerParent && containerEl.isConnected) {
-    hideContainerBackdrop()
+    addContainerStyles()
     containerEl.setAttribute('popover', 'manual')
     containerEl.showPopover()
 

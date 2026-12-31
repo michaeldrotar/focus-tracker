@@ -4,6 +4,7 @@ import { applyConfiguration, inheritBodyStyles } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect } from './rects'
 import { assignTransform } from './transforms'
+import { addContainerStyles } from './containerStyles'
 import { assignTopLayerParent, getTopLayerParent } from './topLayer'
 import { FocusRing } from './FocusRing'
 
@@ -13,6 +14,7 @@ export function addRing(
   configuration: FocusRingConfiguration,
 ) {
   const { indicatorEl, containerEl } = focusRing
+  addContainerStyles()
   if (!containerEl.isConnected) {
     // Not in the body, since the page may position it and move the container
     // too. Waits until it's needed, since React 18 expects nothing else here

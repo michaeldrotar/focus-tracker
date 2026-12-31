@@ -26,3 +26,10 @@
   );
   clip-path: polygon(calc(50% - 20px) 0, calc(50% + 20px) 0, 100% 100%, 0 100%);
 }
+
+/* Keeps the page bright in high contrast. */
+@media (forced-colors: active) {
+  .spotlight::before {
+    box-shadow: none;
+  }
+}

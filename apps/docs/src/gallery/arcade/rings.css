@@ -31,3 +31,9 @@
   right: 1px;
   left: auto;
 }
+
+@media (forced-colors: active) {
+  .player::after {
+    -webkit-text-fill-color: HighlightText;
+  }
+}
