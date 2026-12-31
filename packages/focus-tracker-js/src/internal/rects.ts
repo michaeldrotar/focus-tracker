@@ -26,6 +26,76 @@ export function getElementRect(element: Element): Rect {
   }
 }
 
+/**
+ * Gets how far the page scrolls without the focus tracker, which can otherwise
+ * hold the page open after its content shrinks.
+ */
+function getPageSize(containerEl: HTMLElement) {
+  const page = document.scrollingElement ?? document.documentElement
+  let { scrollWidth, scrollHeight } = page
+  const { left, right, bottom } = containerEl.getBoundingClientRect()
+  const reachesSide =
+    scrollWidth > page.clientWidth &&
+    Math.max(right + window.scrollX, page.clientWidth - left - window.scrollX) >
+      scrollWidth - 1
+  const reachesBottom =
+    scrollHeight > page.clientHeight &&
+    bottom + window.scrollY > scrollHeight - 1
+  if (reachesSide || reachesBottom) {
+    // Fixed elements don't count towards the size.
+    containerEl.style.position = 'fixed'
+    ;({ scrollWidth, scrollHeight } = page)
+    containerEl.style.position = 'absolute'
+  }
+  return { scrollWidth, scrollHeight }
+}
+
+/**
+ * Gets the area of the page that the focus tracker may draw in.
+ *
+ * Content can extend past the body, such as when the body is as tall as the
+ * window. This leaves room around the target to enter and leave at twice its
+ * size, but stays within the page so that it doesn't add scrollbars.
+ */
+export function getPageRect(target: Rect, containerEl: HTMLElement): Rect {
+  const { clientWidth, clientHeight } =
+    document.scrollingElement ?? document.documentElement
+  // A fixed body doesn't scroll, such as when a modal locks the page in place.
+  const isBodyFixed = getComputedStyle(document.body).position === 'fixed'
+  const body = document.body.getBoundingClientRect()
+  const pageX = -window.scrollX
+  const pageY = -window.scrollY
+  let left = pageX
+  let right = pageX + clientWidth
+  let bottom = pageY + clientHeight
+  if (!isBodyFixed) {
+    right = Math.max(right, body.right)
+    bottom = Math.max(bottom, body.bottom)
+  }
+
+  const targetLeft = target.x - target.width
+  const targetRight = target.x + target.width * 2
+  const targetBottom = target.y + target.height * 2
+  if (targetLeft < left || targetRight > right || targetBottom > bottom) {
+    const { scrollWidth, scrollHeight } = getPageSize(containerEl)
+    // Pages written right to left scroll past the left edge instead.
+    const pageLeft = pageX + clientWidth - scrollWidth
+    left = Math.min(left, Math.max(targetLeft, pageLeft))
+    right = Math.max(right, Math.min(targetRight, pageX + scrollWidth))
+    bottom = Math.max(bottom, Math.min(targetBottom, pageY + scrollHeight))
+  }
+
+  return {
+    x: left,
+    y: pageY,
+    layoutX: left,
+    layoutY: pageY,
+    width: right - left,
+    height: bottom - pageY,
+    radius: '0px',
+  }
+}
+
 export function rectsDiffer(rectA: Rect, rectB: Rect) {
   return (
     rectA.x !== rectB.x ||
