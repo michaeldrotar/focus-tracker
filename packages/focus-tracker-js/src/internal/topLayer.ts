@@ -26,7 +26,7 @@ function hideContainerBackdrop() {
  * Gets the parent that an element is drawn in, which may be inside of a web
  * component.
  */
-function getRenderedParent(element: Element) {
+export function getRenderedParent(element: Element) {
   if (element.assignedSlot) return element.assignedSlot
   if (element.parentElement) return element.parentElement
   const root = element.getRootNode()
