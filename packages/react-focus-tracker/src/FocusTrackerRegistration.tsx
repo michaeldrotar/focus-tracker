@@ -8,7 +8,11 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
+  version,
 } from 'react'
+
+// React 19 made ref a regular prop. Each version warns if it's read the other way.
+const isRefProp = parseInt(version) >= 19
 
 export type FocusTrackerRegistrationProps =
   Partial<FocusTrackerConfiguration> & {
@@ -18,16 +22,16 @@ export type FocusTrackerRegistrationProps =
 
 export function FocusTrackerRegistration(
   props: FocusTrackerRegistrationProps,
-): JSX.Element {
+): ReactElement {
   const ref = useRef<HTMLElement>(null)
   const child = Children.only(props.children)
-  const refProperty = props.refProperty
-  const clone = cloneElement(child, { [refProperty || 'ref']: ref })
+  const refProperty = props.refProperty || 'ref'
+  const clone = cloneElement(child, { [refProperty]: ref })
 
-  const childRef = refProperty
-    ? // eslint-disable-next-line -- not sure how to type it but it works
-      (child.props[refProperty] as Ref<HTMLElement>)
-    : child.ref
+  const childRef =
+    refProperty === 'ref' && !isRefProp
+      ? child.ref
+      : (child.props as Record<string, Ref<HTMLElement>>)[refProperty]
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- it works
   useImperativeHandle(childRef, () => ref.current!, [])
 
