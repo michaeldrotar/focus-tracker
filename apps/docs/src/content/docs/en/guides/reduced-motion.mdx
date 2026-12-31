@@ -9,6 +9,7 @@ import Note from '../../../../components/Note.astro'
 import Tabs from '../../../../components/Tabs.astro'
 import javascript from '../../../../samples/reduced-motion.ts?raw'
 import react from '../../../../samples/reduced-motion.tsx?raw'
+import vue from '../../../../samples/reduced-motion.vue?raw'
 
 Some people set their device to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) because movement on screen makes them ill or distracts them. For them, the focus ring appears on each element straight away instead of sliding and scaling. It keeps its color, thickness and other settings.
 
@@ -39,9 +40,10 @@ A device has one setting for every kind of motion. Someone may turn it on to sto
 
 If your site has its own motion setting, pass the user's choice as `motion`. Use `'auto'` until they choose.
 
-<Tabs labels={['JavaScript', 'React']} group="language">
+<Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
   <Code slot="javascript" code={javascript} lang="ts" meta="{7}" />
   <Code slot="react" code={react} lang="tsx" meta="{5}" />
+  <Code slot="vue" code={vue} lang="vue" meta="{8}" />
 </Tabs>
 
 <Note>

@@ -12,6 +12,7 @@ import highlight from '../../../../samples/highlight.svg?raw'
 import marker from '../../../../samples/marker.svg?raw'
 import javascript from '../../../../samples/custom-shapes.ts?raw'
 import react from '../../../../samples/custom-shapes.tsx?raw'
+import vue from '../../../../samples/custom-shapes.vue?raw'
 
 It doesn't have to be a ring. Write a CSS class that draws what you want, and it follows the user around the page in the same way. It also stretches to fit each element, from a small button to a tall photo.
 
@@ -21,9 +22,10 @@ It doesn't have to be a ring. Write a CSS class that draws what you want, and it
 
 Set [`ringClass`](/api/configuration#ringclass) to the name of your class, and `thickness` to `0` so that the usual ring doesn't show too.
 
-<Tabs labels={['JavaScript', 'React']} group="language">
+<Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
   <Code slot="javascript" code={javascript} lang="ts" meta="{6-7}" />
   <Code slot="react" code={react} lang="tsx" meta="{7}" />
+  <Code slot="vue" code={vue} lang="vue" meta="{7}" />
 </Tabs>
 
 The class goes on a box that takes the size of each focused element. Draw with `::before` or `::after`:
@@ -31,6 +33,7 @@ The class goes on a box that takes the size of each focused element. Draw with `
 - Set `inset` to follow the box's edges. Negative numbers reach past them.
 - Add `border-radius: inherit` to follow its rounded corners.
 - Use `currentColor` to match your `color` setting. In Windows high contrast, it's the user's highlight color instead, so your shape still shows.
+- In a Vue component, write it in a `<style>` without `scoped`.
 - Check that it's easy to see. A see-through shape, like the highlighter, needs a strong color.
 
 Here are the four shapes from the demo.

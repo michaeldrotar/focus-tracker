@@ -9,6 +9,7 @@ import Note from '../../../../components/Note.astro'
 import Tabs from '../../../../components/Tabs.astro'
 import javascript from '../../../../samples/any-background.ts?raw'
 import react from '../../../../samples/any-background.tsx?raw'
+import vue from '../../../../samples/any-background.vue?raw'
 
 A focus ring of one color disappears wherever the page is a similar color. Give it a light color and a dark one, and you can use the same ring on white, dark, your brand's colors, photos and gradients.
 
@@ -18,9 +19,10 @@ A focus ring of one color disappears wherever the page is a similar color. Give 
 
 Set [`contrastColor`](/api/configuration#contrastcolor) once for the whole page. It goes around the outside of the ring and is just as thick.
 
-<Tabs labels={['JavaScript', 'React']} group="language">
+<Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
   <Code slot="javascript" code={javascript} lang="ts" meta="{6}" />
   <Code slot="react" code={react} lang="tsx" meta="{7}" />
+  <Code slot="vue" code={vue} lang="vue" meta="{7}" />
 </Tabs>
 
 ## Choose your colors

@@ -45,3 +45,27 @@ function App() {
   )
 }`
 }
+
+export function getVue(look: Look) {
+  const props = Object.entries(look).map(([name, value]) => {
+    const attribute = name.replace(
+      /[A-Z]/g,
+      (letter) => `-${letter.toLowerCase()}`,
+    )
+    if (typeof value === 'number') return `\n    :${attribute}="${value}"`
+    const text = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+    return `\n    ${attribute}="${text}"`
+  })
+  const attributes = props.length ? `${props.join('')}\n  ` : ''
+  return `<script setup>
+import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
+</script>
+
+<template>
+  <FocusRingArea${attributes}>
+    <div><!-- ... --></div>
+  </FocusRingArea>
+  <UserFocusRing />
+</template>`
+}

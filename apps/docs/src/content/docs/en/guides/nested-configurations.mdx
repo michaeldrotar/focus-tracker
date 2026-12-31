@@ -8,6 +8,7 @@ import Demo from '../../../../components/Demo.astro'
 import Tabs from '../../../../components/Tabs.astro'
 import javascript from '../../../../samples/nested-configurations.ts?raw'
 import react from '../../../../samples/nested-configurations.tsx?raw'
+import vue from '../../../../samples/nested-configurations.vue?raw'
 
 An area can sit inside another area. It keeps the outer look and changes only the settings you give it.
 
@@ -41,9 +42,10 @@ A blue focus ring is easy to see on a white page, but it disappears on a blue he
   </div>
 </Demo>
 
-<Tabs labels={['JavaScript', 'React']} group="language">
+<Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
   <Code slot="javascript" code={javascript} lang="ts" meta="{8-10}" />
   <Code slot="react" code={react} lang="tsx" meta="{9,14}" />
+  <Code slot="vue" code={vue} lang="vue" meta="{7,9}" />
 </Tabs>
 
 ## Boxes around a field

@@ -4,6 +4,7 @@ import {
   expectColors,
   expectNoRing,
   expectRing,
+  openAddress,
 } from './ring'
 
 const pages = `http://localhost:${process.env.PAGES_PORT}`
@@ -13,13 +14,14 @@ const pages = `http://localhost:${process.env.PAGES_PORT}`
 const frameworks = {
   JavaScript: `${pages}/javascript/`,
   React: `${pages}/react/`,
+  Vue: `http://localhost:${process.env.VUE_PORT}`,
+  Nuxt: `http://localhost:${process.env.NUXT_PAGES_PORT}`,
 }
 
 for (const [name, address] of Object.entries(frameworks)) {
   test.describe(name, () => {
     test.beforeEach(async ({ page }) => {
-      await page.goto(address)
-      await expect(page.getByRole('link', { name: 'Link' })).toBeVisible()
+      await openAddress(page, address)
     })
 
     test('Tab shows the ring on each control', async ({ page }) => {

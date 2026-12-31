@@ -27,6 +27,14 @@ export async function openPage(page: Page, html: string, look = {}) {
   )
 }
 
+/** Opens an address and waits for the ring, since a server can send the page before its code runs. */
+export async function openAddress(page: Page, address: string) {
+  await page.goto(address)
+  await page
+    .locator('[data-focus-ring-disable-default-focus-styles]')
+    .waitFor({ state: 'attached' })
+}
+
 /** Finds the ring in a screenshot, so it only counts if people can see it. */
 async function findRing(page: Page, color = LOOK.color): Promise<Edges | null> {
   const [red = 0, green = 0, blue = 0] = await getPixelColor(page, color)

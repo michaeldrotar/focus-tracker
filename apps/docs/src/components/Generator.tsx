@@ -2,7 +2,7 @@ import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
 import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
 import { useEffect, useRef, useState } from 'react'
 import type { en } from '../i18n/en'
-import { getJavaScript, getReact, type Look } from '../lib/generate'
+import { getJavaScript, getReact, getVue, type Look } from '../lib/generate'
 import { addPlayer, repeat } from '../scripts/player'
 import styles from './Generator.module.css'
 
@@ -25,6 +25,8 @@ const defaults = {
   target: 'target',
   thickness: 1,
 } as const
+
+const languages = { JavaScript: getJavaScript, React: getReact, Vue: getVue }
 
 /** Leaves out settings that match the defaults, so the code stays short. */
 function getLook(
@@ -57,7 +59,7 @@ export function Generator({
   const [values, setValues] = useState(start)
   const [usesBrowserColor, setUsesBrowserColor] = useState(false)
   const [hasContrast, setHasContrast] = useState(false)
-  const [language, setLanguage] = useState('JavaScript')
+  const [language, setLanguage] = useState<keyof typeof languages>('JavaScript')
   const [isCopied, setIsCopied] = useState(false)
 
   const previewRef = useRef<HTMLElement>(null)
@@ -77,7 +79,7 @@ export function Generator({
   }, [demo])
 
   const look = getLook(values, usesBrowserColor, hasContrast)
-  const code = language === 'React' ? getReact(look) : getJavaScript(look)
+  const code = languages[language](look)
   const set = (change: Partial<typeof start>) =>
     setValues((current) => ({ ...current, ...change }))
 
@@ -179,7 +181,7 @@ export function Generator({
 
       <section className={styles.code}>
         <div className={styles.bar}>
-          {['JavaScript', 'React'].map((name) => (
+          {(['JavaScript', 'React', 'Vue'] as const).map((name) => (
             <button
               aria-pressed={name === language}
               key={name}

@@ -8,6 +8,7 @@ import Demo from '../../../../components/Demo.astro'
 import Tabs from '../../../../components/Tabs.astro'
 import javascript from '../../../../samples/user-focus-ring.ts?raw'
 import react from '../../../../samples/user-focus-ring.tsx?raw'
+import vue from '../../../../samples/user-focus-ring.vue?raw'
 
 The user's focus ring follows them as they move with their keyboard. Register the `<body>` once, and it covers every link, button and field, including ones you add later.
 
@@ -28,9 +29,10 @@ The user's focus ring follows them as they move with their keyboard. Register th
 
 ## Set it up
 
-<Tabs labels={['JavaScript', 'React']} group="language">
+<Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
   <Code slot="javascript" code={javascript} lang="ts" />
   <Code slot="react" code={react} lang="tsx" />
+  <Code slot="vue" code={vue} lang="vue" />
 </Tabs>
 
 See [Configuration](/api/configuration) for every setting.

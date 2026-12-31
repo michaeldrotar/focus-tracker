@@ -1,0 +1,82 @@
+---
+title: Vue
+description: Add the focus ring with two components. Works with Vue 3.3 and later, and with Nuxt.
+---
+
+import Install from '../../../../components/Install.astro'
+
+<Install name="vue-proper-focus" />
+
+```vue
+<!-- App.vue -->
+<script setup lang="ts">
+import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
+</script>
+
+<template>
+  <FocusRingArea color="tomato" :thickness="3">
+    <div>...</div>
+  </FocusRingArea>
+  <UserFocusRing />
+</template>
+```
+
+`FocusRingArea` adds nothing to the page itself. Give it one child, which can be an element or a component with one outermost element.
+
+## Nuxt
+
+Put the same code in `app/app.vue`, around your pages. There's no module or plugin to add.
+
+```vue
+<!-- app/app.vue -->
+<script setup lang="ts">
+import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
+</script>
+
+<template>
+  <FocusRingArea color="tomato" :thickness="3">
+    <div>
+      <NuxtPage />
+    </div>
+  </FocusRingArea>
+  <UserFocusRing />
+</template>
+```
+
+## Modals and menus
+
+`<Teleport to="body">` moves things out of your app, so the area around your app doesn't cover them. Put another area inside the `<Teleport>`. To give both the same look, keep it in a file that both can use.
+
+```ts
+// look.ts
+import type { FocusRingAreaProps } from 'vue-proper-focus/FocusRingArea'
+
+export const look: FocusRingAreaProps = {
+  color: 'tomato',
+  thickness: 3,
+}
+```
+
+```vue
+<!-- Modal.vue -->
+<script setup lang="ts">
+import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
+import { look } from './look'
+</script>
+
+<template>
+  <Teleport to="body">
+    <FocusRingArea v-bind="look">
+      <div role="dialog" aria-modal="true" aria-label="Sign in">
+        <slot />
+      </div>
+    </FocusRingArea>
+  </Teleport>
+</template>
+```
+
+Then use `<FocusRingArea v-bind="look">` around your app too.
+
+If a component library moves its own modals and menus, look for its setting for where they go, often called `to` or `appendTo`. Point it at an element inside your area.

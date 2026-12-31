@@ -51,6 +51,17 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
   <body>...</body>
 </FocusRingArea>
 <UserFocusRing />`
+
+const vue = `<script setup>
+import { FocusRingArea, UserFocusRing } from 'vue-proper-focus'
+</${''}script>
+
+<template>
+  <FocusRingArea color="tomato" :thickness="4">
+    <div>...</div>
+  </FocusRingArea>
+  <UserFocusRing />
+</template>`
 ---
 
 <Base>
@@ -131,9 +142,10 @@ const react = `import { FocusRingArea, UserFocusRing } from 'react-proper-focus'
           {setup.text} <a href="/get-started/">{setup.link}</a>
         </p>
       </div>
-      <Tabs labels={['JavaScript', 'React']} group="language">
+      <Tabs labels={['JavaScript', 'React', 'Vue']} group="language">
         <Code slot="javascript" code={javascript} lang="ts" />
         <Code slot="react" code={react} lang="tsx" />
+        <Code slot="vue" code={vue} lang="vue" />
       </Tabs>
     </section>
 

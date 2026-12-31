@@ -1,0 +1,59 @@
+{
+  "name": "vue-proper-focus",
+  "version": "0.4.0",
+  "description": "Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.",
+  "keywords": [
+    "accessibility",
+    "focus indicator",
+    "focus ring",
+    "keyboard navigation"
+  ],
+  "homepage": "https://properfocus.michaeldrotar.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michaeldrotar/proper-focus.git",
+    "directory": "packages/vue-proper-focus"
+  },
+  "license": "MIT",
+  "author": "Michael Drotar",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./FocusRingArea": {
+      "types": "./dist/FocusRingArea.d.ts",
+      "import": "./dist/FocusRingArea.mjs",
+      "require": "./dist/FocusRingArea.js"
+    },
+    "./UserFocusRing": {
+      "types": "./dist/UserFocusRing.d.ts",
+      "import": "./dist/UserFocusRing.mjs",
+      "require": "./dist/UserFocusRing.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "npm run build -- --watch",
+    "lint": "eslint . --fix --max-warnings 0"
+  },
+  "dependencies": {
+    "proper-focus": "0.4.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/eslint": "^8.56.10",
+    "eslint": "^8.57.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vue": "^3.5.48"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  }
+}

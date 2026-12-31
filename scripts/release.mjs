@@ -4,7 +4,11 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, rmSync } from 'node:fs'
 
 // In the order they need to be published.
-const PACKAGES = ['packages/focus-tracker-js', 'packages/react-focus-tracker']
+const PACKAGES = [
+  'packages/focus-tracker-js',
+  'packages/react-focus-tracker',
+  'packages/vue-proper-focus',
+]
 
 const COMMIT = 'Release packages'
 

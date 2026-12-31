@@ -25,6 +25,7 @@ export const en = {
     license: 'Open source under the MIT license.',
     npm: 'npm',
     npmReact: 'npm for React',
+    npmVue: 'npm for Vue',
   },
 
   search: {
@@ -84,7 +85,7 @@ export const en = {
     },
     setup: {
       title: 'Set it up once.',
-      text: 'One setup covers every link, button and field on your page, including the ones you add later. Use plain JavaScript or React.',
+      text: 'One setup covers every link, button and field on your page, including the ones you add later. Use plain JavaScript, React or Vue.',
       link: 'Read the guide',
     },
     people: {
@@ -280,8 +281,10 @@ export const en = {
     functions: 'Everything you can import from proper-focus.',
     otherRing: 'The focus ring you get from',
     components: 'Everything you can import from react-proper-focus.',
+    vueComponents: 'Everything you can import from vue-proper-focus.',
     props: 'Props',
     settingsProps: 'It also takes every',
+    settingsOnly: 'As props, it takes every',
     settingsLink: 'configuration setting',
   },
 
@@ -315,6 +318,7 @@ export const en = {
     browser: 'Browser',
     module: 'Module',
     react: 'React',
+    vue: 'Vue',
     guides: 'Guides',
     userFocusRing: 'User focus ring',
     nested: 'Nested configurations',
@@ -326,6 +330,7 @@ export const en = {
     configuration: 'Configuration',
     functions: 'Functions',
     components: 'React components',
+    vueComponents: 'Vue components',
     overview: 'Overview',
   },
 }
