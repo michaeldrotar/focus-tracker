@@ -1,10 +1,10 @@
-import { FocusTrackerConfiguration } from './FocusTrackerConfiguration'
+import { FocusRingConfiguration } from './FocusRingConfiguration'
 
 function toUnit(value: string | number, defaultUnit: string): string {
   return typeof value === 'string' ? value : `${value}${defaultUnit}`
 }
 
-function getOutline(configuration: FocusTrackerConfiguration): string {
+function getOutline(configuration: FocusRingConfiguration): string {
   const thickness = toUnit(configuration.thickness, 'px')
   const outline = `${thickness} solid ${configuration.color}`
   if (outline === '1px solid -webkit-focus-ring-color') {
@@ -14,8 +14,8 @@ function getOutline(configuration: FocusTrackerConfiguration): string {
 }
 
 export function configurationsDiffer(
-  configA: FocusTrackerConfiguration,
-  configB: FocusTrackerConfiguration,
+  configA: FocusRingConfiguration,
+  configB: FocusRingConfiguration,
 ) {
   return (
     configA.boxShadow !== configB.boxShadow ||
@@ -32,7 +32,7 @@ export function configurationsDiffer(
  */
 export function inheritBodyStyles(
   containerEl: HTMLElement,
-  { boxShadow, color, offset, thickness }: FocusTrackerConfiguration,
+  { boxShadow, color, offset, thickness }: FocusRingConfiguration,
 ) {
   const { style } = containerEl
   const bodyStyle = getComputedStyle(document.body)
@@ -46,7 +46,7 @@ export function inheritBodyStyles(
 
 export function applyConfiguration(
   element: HTMLElement,
-  configuration: FocusTrackerConfiguration,
+  configuration: FocusRingConfiguration,
 ) {
   element.style.boxShadow = configuration.boxShadow
   element.style.color = configuration.color

@@ -6,7 +6,7 @@
 
 Proper Focus for browsers and any framework, with TypeScript types included.
 
-Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
+Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.
 
 See the video demonstration below.
 
@@ -15,7 +15,7 @@ See the video demonstration below.
 ## Installation
 
 Install with any package manager.
-The focus tracker is a visual element that runs in your application so should usually be a production dependency.
+The focus ring is a visual element that runs in your application so should usually be a production dependency.
 
 ```sh
 npm install proper-focus
@@ -28,16 +28,16 @@ bun add proper-focus
 Import into your code
 
 ```ts
-import { focusTracker } from 'proper-focus'
+import { properFocus } from 'proper-focus'
 ```
 
 or import only the parts you need
 
 ```ts
-import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
-import { unregisterFocusTrackerConfiguration } from 'proper-focus/unregisterFocusTrackerConfiguration'
-import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
-import { stopUserFocusTracker } from 'proper-focus/stopUserFocusTracker'
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { unregisterFocusRingArea } from 'proper-focus/unregisterFocusRingArea'
+import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+import { stopUserFocusRing } from 'proper-focus/stopUserFocusRing'
 ```
 
 or add the `dist/index.global.js` file to your scripts, just before `</body>`, and access from the `window` object.
@@ -45,42 +45,42 @@ or add the `dist/index.global.js` file to your scripts, just before `</body>`, a
 ```html
 <script src="/path/to/node_modules/proper-focus/dist/index.global.js"></script>
 <script>
-  window.focusTracker
+  window.properFocus
 </script>
 ```
 
 ## Usage
 
-### FocusTrackerConfiguration
+### FocusRingConfiguration
 
-The configuration object allows customization of how your focus tracker looks. The options are limited to allow branding while focusing on the importance of following established best practices for a recognizable focus indication.
+The configuration object allows customization of how your focus ring looks. The options are limited to allow branding while focusing on the importance of following established best practices for a recognizable focus indication.
 
-| Property  | Type                                | Description                                                                                                                                                                                                                                                               |
-| --------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| boxShadow | `string`                            | Provides access to the `box-shadow` css property so multiple inner and outer shadows can simply be defined. Use `currentColor` to refer to the `configuration.color` property for better re-use.                                                                          |
-| color     | `string`                            | Sets the main color of the the focus tracker. By default, uses the browser's default focus styles. Any valid css value may be used, including helpers like `color-mix()`.                                                                                                 |
-| motion    | `'auto' \| 'always' \| 'never'`     | Sets when the focus tracker slides and scales. By default, `'auto'` moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone.              |
-| offset    | `string \| number`                  | Sets an offset distance. By default, the offset is `0` so that the tracker tightly wraps the edges of the target element. A negative offset will move the tracker inside the bounds of the element. A string may be used to include css units like `"0.1rem"` or `"3px"`. |
-| target    | `'self' \| 'target' \| HTMLElement` | Sets where the focus tracker's indicator will be positioned. By default, uses `'target'` as the target of the focus event. May use `'self'` for nested configurations so children show focus on itself, or may pass any other element.                                    |
-| thickness | `string \| number`                  | Sets how thick the focus tracker's outline should be. By default, uses the browser's default thickness. A string may be used to include css units like `"0.1rem"` or `"3px"`.                                                                                             |
+| Property  | Type                                | Description                                                                                                                                                                                                                                                         |
+| --------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| boxShadow | `string`                            | Provides access to the `box-shadow` css property so multiple inner and outer shadows can simply be defined. Use `currentColor` to refer to the `configuration.color` property for better re-use.                                                                    |
+| color     | `string`                            | Sets the main color of the focus ring. By default, uses the browser's default focus styles. Any valid css value may be used, including helpers like `color-mix()`.                                                                                                  |
+| motion    | `'auto' \| 'always' \| 'never'`     | Sets when the focus ring slides and scales. By default, `'auto'` moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone.           |
+| offset    | `string \| number`                  | Sets an offset distance. By default, the offset is `0` so that the ring tightly wraps the edges of the target element. A negative offset will move the ring inside the bounds of the element. A string may be used to include css units like `"0.1rem"` or `"3px"`. |
+| target    | `'self' \| 'target' \| HTMLElement` | Sets where the focus ring's indicator will be positioned. By default, uses `'target'` as the target of the focus event. May use `'self'` for nested configurations so children show focus on itself, or may pass any other element.                                 |
+| thickness | `string \| number`                  | Sets how thick the focus ring's outline should be. By default, uses the browser's default thickness. A string may be used to include css units like `"0.1rem"` or `"3px"`.                                                                                          |
 
-### register(element: HTMLElement, configuration: FocusTrackerConfiguration)
+### register(element: HTMLElement, configuration: FocusRingConfiguration)
 
-For most users, register the `document.body` element and use the `configuration` to customize how your focus tracker should look.
+For most users, register the `document.body` element and use the `configuration` to customize how your focus ring should look.
 
 ```ts
-focusTracker.register(document.body, {
+properFocus.register(document.body, {
   color: '#0ea5e9',
   thickness: 3,
 })
-focusTracker.start()
+properFocus.start()
 ```
 
 Check advanced use cases for more.
 
 ### start()
 
-Shows the focus tracker on registered elements as the user moves focus with their keyboard. Until it's called, the browser's default focus is used.
+Shows the focus ring on registered elements as the user moves focus with their keyboard. Until it's called, the browser's default focus is used.
 
 ### stop()
 
@@ -108,7 +108,7 @@ If you have a compound form field like a search box where you want the outline a
 ```
 
 ```ts
-focusTracker.register(document.querySelector('[data-search-container]')!, {
+properFocus.register(document.querySelector('[data-search-container]')!, {
   target: 'self',
 })
 ```
@@ -129,41 +129,41 @@ Most users will want to put their own branding on it. But if your brand is green
 ```
 
 ```ts
-focusTracker.register(document.body, {
+properFocus.register(document.body, {
   color: 'green',
   offset: 1,
   thickness: 3,
 })
-focusTracker.register(document.querySelector('[data-hero-banner]')!, {
+properFocus.register(document.querySelector('[data-hero-banner]')!, {
   color: 'white',
 })
 ```
 
 Now when focus moves to the `[data-hero-banner]` element or one of its children, the color will transition from green to white.
 
-### Additional focus trackers
+### Additional focus rings
 
-To point out an element without moving the user's focus, such as in a product tour, create another focus tracker. It uses the configuration of registered elements, and its own configuration overrides that.
+To point out an element without moving the user's focus, such as in a product tour, create another focus ring. It uses the configuration of registered elements, and its own configuration overrides that.
 
 ```ts
-import { createOtherFocusTracker } from 'proper-focus/createOtherFocusTracker'
+import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
 
-const tourTracker = createOtherFocusTracker({ color: 'purple', thickness: 3 })
+const tourRing = createOtherFocusRing({ color: 'purple', thickness: 3 })
 
-tourTracker.focus(document.querySelector('[data-tour-step]')!)
-tourTracker.configure({ color: 'orange' })
-tourTracker.blur()
+tourRing.focus(document.querySelector('[data-tour-step]')!)
+tourRing.configure({ color: 'orange' })
+tourRing.blur()
 
 // Once it's no longer needed
-tourTracker.destroy()
+tourRing.destroy()
 ```
 
 ### Reduced motion
 
-By default, the focus tracker doesn't slide or scale for users whose device is set to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). That one device setting covers every kind of motion, so if your site has its own motion setting, pass the user's choice as `motion`.
+By default, the focus ring doesn't slide or scale for users whose device is set to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). That one device setting covers every kind of motion, so if your site has its own motion setting, pass the user's choice as `motion`.
 
 ```ts
-focusTracker.register(document.body, {
+properFocus.register(document.body, {
   motion: userWantsMotion ? 'always' : 'never',
 })
 ```

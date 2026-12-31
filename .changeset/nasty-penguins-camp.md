@@ -2,4 +2,4 @@
 'proper-focus': minor
 ---
 
-Add createOtherFocusTracker
+Add createOtherFocusRing

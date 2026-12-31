@@ -13,34 +13,34 @@ A single configuration can be created on the `document.body` to provide a consis
 <SampleCodeTabs>
   <SampleCodeTabs.Typescript>
     ```ts showLineNumbers
-    import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
-    import { startUserFocusTracker } from 'proper-focus/startUserFocusTracker'
+    import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+    import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
 
     // highlight-start
-    registerFocusTrackerConfiguration(document.body, {
+    registerFocusRingArea(document.body, {
       color: 'blue',
       thickness: 2
     })
-    startUserFocusTracker()
+    startUserFocusRing()
     // highlight-end
     ```
 
   </SampleCodeTabs.Typescript>
   <SampleCodeTabs.React>
     ```tsx
-    import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-    import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+    import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+    import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
     function App() {
       return (
         <>
           {/* highlight-start */}
-          <FocusTrackerRegistration color="blue" thickness={2}>
+          <FocusRingArea color="blue" thickness={2}>
           {/* highlight-end */}
             <body />
           {/* highlight-start */}
-          </FocusTrackerRegistration>
-          <UserFocusTracker />
+          </FocusRingArea>
+          <UserFocusRing />
           {/* highlight-end */}
         </>
       )
@@ -50,7 +50,7 @@ A single configuration can be created on the `document.body` to provide a consis
   </SampleCodeTabs.React>
 </SampleCodeTabs>
 
-To return to the browser's own focus, call `stopUserFocusTracker` from `proper-focus/stopUserFocusTracker`, or stop rendering `<UserFocusTracker />`.
+To return to the browser's own focus, call `stopUserFocusRing` from `proper-focus/stopUserFocusRing`, or stop rendering `<UserFocusRing />`.
 
 :::tip
 Check out the [Configuration](../api/configuration) page to see all options.

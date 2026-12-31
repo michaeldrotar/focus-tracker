@@ -1,5 +1,5 @@
 import { getStackingParent } from './getStackingParent'
-import { FocusTrackerConfiguration } from '../index'
+import { FocusRingConfiguration } from '../index'
 import {
   applyConfiguration,
   configurationsDiffer,
@@ -8,16 +8,16 @@ import {
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, getPageRect, rectsDiffer } from './rects'
 import { assignTopLayerParent, getTopLayerParent } from './topLayer'
-import { FocusTracker } from './FocusTracker'
+import { FocusRing } from './FocusRing'
 
-export function updateTracker(
-  focusTracker: FocusTracker,
+export function updateRing(
+  focusRing: FocusRing,
   target: Element,
-  configuration: FocusTrackerConfiguration,
+  configuration: FocusRingConfiguration,
 ) {
-  const { indicatorEl, containerEl } = focusTracker
+  const { indicatorEl, containerEl } = focusRing
   const { lastConfiguration, lastParentRect, lastTarget, lastTargetRect } =
-    focusTracker
+    focusRing
 
   const targetRect = getElementRect(target)
 
@@ -40,8 +40,8 @@ export function updateTracker(
     !lastConfiguration || configurationsDiffer(lastConfiguration, configuration)
 
   const topLayerParent = getTopLayerParent(target)
-  if (topLayerParent !== focusTracker.lastTopLayerParent) {
-    assignTopLayerParent(focusTracker, topLayerParent)
+  if (topLayerParent !== focusRing.lastTopLayerParent) {
+    assignTopLayerParent(focusRing, topLayerParent)
   }
 
   if (parentRectChanged) {
@@ -49,23 +49,23 @@ export function updateTracker(
   }
 
   if (targetChanged) {
-    enableTransitions(focusTracker, configuration)
+    enableTransitions(focusRing, configuration)
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
   } else if (targetRectChanged || parentMoved) {
-    disableTransitions(focusTracker)
+    disableTransitions(focusRing)
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
   }
 
   inheritBodyStyles(containerEl, configuration)
   if (configurationChanged) {
-    enableTransitions(focusTracker, configuration)
+    enableTransitions(focusRing, configuration)
     applyConfiguration(indicatorEl, configuration)
   }
 
-  focusTracker.lastTopLayerParent = topLayerParent
-  focusTracker.lastParentRect = parentRect
+  focusRing.lastTopLayerParent = topLayerParent
+  focusRing.lastParentRect = parentRect
   // lastParent = parent
-  focusTracker.lastTargetRect = targetRect
-  focusTracker.lastTarget = target
-  focusTracker.lastConfiguration = configuration
+  focusRing.lastTargetRect = targetRect
+  focusRing.lastTarget = target
+  focusRing.lastConfiguration = configuration
 }

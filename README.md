@@ -1,6 +1,6 @@
 # Proper Focus
 
-Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
+Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.
 
 See the video demonstration below.
 

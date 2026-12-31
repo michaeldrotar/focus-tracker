@@ -6,7 +6,7 @@
 
 Proper Focus as components for React 18 and 19, with TypeScript types included.
 
-Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
+Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.
 
 See the video demonstration below.
 
@@ -15,7 +15,7 @@ See the video demonstration below.
 ## Installation
 
 Install with any package manager.
-The focus tracker is a visual element that runs in your application so should usually be a production dependency.
+The focus ring is a visual element that runs in your application so should usually be a production dependency.
 
 ```sh
 npm install react-proper-focus
@@ -28,8 +28,8 @@ bun add react-proper-focus
 Import into your code
 
 ```ts
-import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 ```
 
 ## Next.js App Router
@@ -41,16 +41,16 @@ Render the `<body>` in a client component of your own, then use that in your lay
 'use client'
 
 import type { ReactNode } from 'react'
-import { FocusTrackerRegistration } from 'react-proper-focus/FocusTrackerRegistration'
-import { UserFocusTracker } from 'react-proper-focus/UserFocusTracker'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
 
 export function Body({ children }: { children: ReactNode }) {
   return (
     <>
-      <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+      <FocusRingArea color="#0ea5e9" thickness={3}>
         <body>{children}</body>
-      </FocusTrackerRegistration>
-      <UserFocusTracker />
+      </FocusRingArea>
+      <UserFocusRing />
     </>
   )
 }
@@ -72,30 +72,30 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ## Usage
 
-### FocusTrackerConfiguration
+### FocusRingConfiguration
 
-The configuration object allows customization of how your focus tracker looks. The options are limited to allow branding while focusing on the importance of following established best practices for a recognizable focus indication.
+The configuration object allows customization of how your focus ring looks. The options are limited to allow branding while focusing on the importance of following established best practices for a recognizable focus indication.
 
-| Property  | Type                                | Description                                                                                                                                                                                                                                                               |
-| --------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| boxShadow | `string`                            | Provides access to the `box-shadow` css property so multiple inner and outer shadows can simply be defined. Use `currentColor` to refer to the `configuration.color` property for better re-use.                                                                          |
-| color     | `string`                            | Sets the main color of the the focus tracker. By default, uses the browser's default focus styles. Any valid css value may be used, including helpers like `color-mix()`.                                                                                                 |
-| motion    | `'auto' \| 'always' \| 'never'`     | Sets when the focus tracker slides and scales. By default, `'auto'` moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone.              |
-| offset    | `string \| number`                  | Sets an offset distance. By default, the offset is `0` so that the tracker tightly wraps the edges of the target element. A negative offset will move the tracker inside the bounds of the element. A string may be used to include css units like `"0.1rem"` or `"3px"`. |
-| target    | `'self' \| 'target' \| HTMLElement` | Sets where the focus tracker's indicator will be positioned. By default, uses `'target'` as the target of the focus event. May use `'self'` for nested configurations so children show focus on itself, or may pass any other element.                                    |
-| thickness | `string \| number`                  | Sets how thick the focus tracker's outline should be. By default, uses the browser's default thickness. A string may be used to include css units like `"0.1rem"` or `"3px"`.                                                                                             |
+| Property  | Type                                | Description                                                                                                                                                                                                                                                         |
+| --------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| boxShadow | `string`                            | Provides access to the `box-shadow` css property so multiple inner and outer shadows can simply be defined. Use `currentColor` to refer to the `configuration.color` property for better re-use.                                                                    |
+| color     | `string`                            | Sets the main color of the focus ring. By default, uses the browser's default focus styles. Any valid css value may be used, including helpers like `color-mix()`.                                                                                                  |
+| motion    | `'auto' \| 'always' \| 'never'`     | Sets when the focus ring slides and scales. By default, `'auto'` moves unless the user's device is set to reduce motion, where it appears on each element straight away. Use `'always'` to move regardless, or `'never'` to turn motion off for everyone.           |
+| offset    | `string \| number`                  | Sets an offset distance. By default, the offset is `0` so that the ring tightly wraps the edges of the target element. A negative offset will move the ring inside the bounds of the element. A string may be used to include css units like `"0.1rem"` or `"3px"`. |
+| target    | `'self' \| 'target' \| HTMLElement` | Sets where the focus ring's indicator will be positioned. By default, uses `'target'` as the target of the focus event. May use `'self'` for nested configurations so children show focus on itself, or may pass any other element.                                 |
+| thickness | `string \| number`                  | Sets how thick the focus ring's outline should be. By default, uses the browser's default thickness. A string may be used to include css units like `"0.1rem"` or `"3px"`.                                                                                          |
 
-### FocusTrackerRegistration(configuration: FocusTrackerConfiguration)
+### FocusRingArea(configuration: FocusRingConfiguration)
 
-For most users, wrap this component around the `<body>` and use the `configuration` to customize how your focus tracker should look.
+For most users, wrap this component around the `<body>` and use the `configuration` to customize how your focus ring should look.
 
 ```tsx
 return (
   <>
-    <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+    <FocusRingArea color="#0ea5e9" thickness={3}>
       <body>...</body>
-    </FocusTrackerRegistration>
-    <UserFocusTracker />
+    </FocusRingArea>
+    <UserFocusRing />
   </>
 )
 ```
@@ -112,12 +112,12 @@ If you have a compound form field like a search box where you want the outline a
 
 ```tsx
 return (
-  <FocusTrackerRegistration target="self">
+  <FocusRingArea target="self">
     <div className="rounded-md border">
       <label htmlFor="search-input">Search</label>
       <input id="search-input" />
     </div>
-  </FocusTrackerRegistration>
+  </FocusRingArea>
 )
 ```
 
@@ -129,16 +129,16 @@ Most users will want to put their own branding on it. But if your brand is green
 
 ```tsx
 return (
-  <FocusTrackerRegistration color="green" offset={1} thickness={3}>
+  <FocusRingArea color="green" offset={1} thickness={3}>
     <body>
-      <FocusTrackerRegistration color="white">
+      <FocusRingArea color="white">
         <div style={{ backgroundColor: 'green' }}>
           <h1>My Hero</h1>
           <button>Read the docs</button>
         </div>
-      </FocusTrackerRegistration>
+      </FocusRingArea>
     </body>
-  </FocusTrackerRegistration>
+  </FocusRingArea>
 )
 ```
 
@@ -146,12 +146,12 @@ Now when focus moves to the hero banner or one of its children, the color will t
 
 ### Reduced motion
 
-By default, the focus tracker doesn't slide or scale for users whose device is set to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). That one device setting covers every kind of motion, so if your site has its own motion setting, pass the user's choice as `motion`.
+By default, the focus ring doesn't slide or scale for users whose device is set to [reduce motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). That one device setting covers every kind of motion, so if your site has its own motion setting, pass the user's choice as `motion`.
 
 ```tsx
 return (
-  <FocusTrackerRegistration motion={userWantsMotion ? 'always' : 'never'}>
+  <FocusRingArea motion={userWantsMotion ? 'always' : 'never'}>
     <body>...</body>
-  </FocusTrackerRegistration>
+  </FocusRingArea>
 )
 ```

@@ -1,12 +1,12 @@
 import { baseConfiguration } from './baseConfiguration'
-import { FocusTracker } from './FocusTracker'
-import { FocusTrackerConfiguration } from './FocusTrackerConfiguration'
+import { FocusRing } from './FocusRing'
+import { FocusRingConfiguration } from './FocusRingConfiguration'
 import { prefersReducedMotion } from './prefersReducedMotion'
 
-export function disableTransitions(focusTracker: FocusTracker) {
-  const tracker = focusTracker.indicatorEl
-  const container = focusTracker.containerEl
-  tracker.style.transition = 'none'
+export function disableTransitions(focusRing: FocusRing) {
+  const indicator = focusRing.indicatorEl
+  const container = focusRing.containerEl
+  indicator.style.transition = 'none'
   container.style.transition = 'none'
 }
 
@@ -14,17 +14,17 @@ export function disableTransitions(focusTracker: FocusTracker) {
  * Enables transitions if the configuration allows motion.
  */
 export function enableTransitions(
-  focusTracker: FocusTracker,
-  configuration: FocusTrackerConfiguration = baseConfiguration,
+  focusRing: FocusRing,
+  configuration: FocusRingConfiguration = baseConfiguration,
 ) {
   const { motion } = configuration
   if (motion === 'never' || (motion !== 'always' && prefersReducedMotion())) {
-    disableTransitions(focusTracker)
+    disableTransitions(focusRing)
     return
   }
 
-  const tracker = focusTracker.indicatorEl
-  const container = focusTracker.containerEl
-  tracker.style.transition = 'ease-in-out all 200ms'
+  const indicator = focusRing.indicatorEl
+  const container = focusRing.containerEl
+  indicator.style.transition = 'ease-in-out all 200ms'
   container.style.transition = 'ease-in-out all 200ms'
 }

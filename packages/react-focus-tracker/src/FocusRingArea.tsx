@@ -1,6 +1,6 @@
-import type { FocusTrackerConfiguration } from 'proper-focus/FocusTrackerConfiguration'
-import { registerFocusTrackerConfiguration } from 'proper-focus/registerFocusTrackerConfiguration'
-import { unregisterFocusTrackerConfiguration } from 'proper-focus/unregisterFocusTrackerConfiguration'
+import type { FocusRingConfiguration } from 'proper-focus/FocusRingConfiguration'
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { unregisterFocusRingArea } from 'proper-focus/unregisterFocusRingArea'
 import type { ReactElement, Ref } from 'react'
 import {
   Children,
@@ -14,15 +14,20 @@ import {
 // React 19 made ref a regular prop. Each version warns if it's read the other way.
 const isRefProp = parseInt(version) >= 19
 
-export type FocusTrackerRegistrationProps =
-  Partial<FocusTrackerConfiguration> & {
-    children: ReactElement & { ref?: Ref<HTMLElement> }
-    refProperty?: string
-  }
+export type FocusRingAreaProps = Partial<FocusRingConfiguration> & {
+  children: ReactElement & { ref?: Ref<HTMLElement> }
+  /**
+   * Sets which prop of the child receives the ref. Use it when the child is a component that takes its ref through another prop.
+   */
+  refProperty?: string
+}
 
-export function FocusTrackerRegistration(
-  props: FocusTrackerRegistrationProps,
-): ReactElement {
+/**
+ * Shows the focus ring on its child and everything inside it, and sets how it looks there.
+ *
+ * Wrap the `<body>` or your app's outermost element to cover the whole page. Areas inside other areas keep the outer look and change only what you set.
+ */
+export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
   const ref = useRef<HTMLElement>(null)
   const child = Children.only(props.children)
   const refProperty = props.refProperty || 'ref'
@@ -38,7 +43,7 @@ export function FocusTrackerRegistration(
   useEffect(() => {
     if (!ref.current) return
     const element = ref.current
-    registerFocusTrackerConfiguration(element, {
+    registerFocusRingArea(element, {
       boxShadow: props.boxShadow,
       color: props.color,
       motion: props.motion,
@@ -47,7 +52,7 @@ export function FocusTrackerRegistration(
       thickness: props.thickness,
     })
     return () => {
-      unregisterFocusTrackerConfiguration(element)
+      unregisterFocusRingArea(element)
     }
   }, [
     ref,

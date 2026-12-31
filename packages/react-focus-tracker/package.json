@@ -1,12 +1,19 @@
 {
   "name": "react-proper-focus",
   "version": "0.3.0",
-  "description": "Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.",
+  "description": "Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.",
   "keywords": [
     "accessibility",
-    "focus tracking",
+    "focus indicator",
+    "focus ring",
     "keyboard navigation"
   ],
+  "homepage": "https://properfocus.michaeldrotar.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michaeldrotar/focus-tracker.git",
+    "directory": "packages/react-focus-tracker"
+  },
   "license": "MIT",
   "author": "Michael Drotar",
   "exports": {
@@ -15,15 +22,15 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./FocusTrackerRegistration": {
-      "types": "./dist/FocusTrackerRegistration.d.ts",
-      "import": "./dist/FocusTrackerRegistration.mjs",
-      "require": "./dist/FocusTrackerRegistration.js"
+    "./FocusRingArea": {
+      "types": "./dist/FocusRingArea.d.ts",
+      "import": "./dist/FocusRingArea.mjs",
+      "require": "./dist/FocusRingArea.js"
     },
-    "./UserFocusTracker": {
-      "types": "./dist/UserFocusTracker.d.ts",
-      "import": "./dist/UserFocusTracker.mjs",
-      "require": "./dist/UserFocusTracker.js"
+    "./UserFocusRing": {
+      "types": "./dist/UserFocusRing.d.ts",
+      "import": "./dist/UserFocusRing.mjs",
+      "require": "./dist/UserFocusRing.js"
     }
   },
   "files": [
@@ -54,7 +61,7 @@
   },
   "ex_exports": {
     ".": "./src/index.ts",
-    "./FocusTrackerRegistration": "./src/FocusTrackerRegistration.tsx"
+    "./FocusRingArea": "./src/FocusRingArea.tsx"
   },
   "ex_files": [
     "dist"

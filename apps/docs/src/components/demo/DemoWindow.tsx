@@ -1,7 +1,7 @@
 import { useEffect, useRef, type HTMLAttributes, type RefObject } from 'react'
-import { createOtherFocusTracker } from 'proper-focus/createOtherFocusTracker'
+import { createOtherFocusRing } from 'proper-focus/createOtherFocusRing'
 import { clsx } from 'clsx'
-import type { FocusTrackerConfiguration } from 'proper-focus/FocusTrackerConfiguration'
+import type { FocusRingConfiguration } from 'proper-focus/FocusRingConfiguration'
 import { useStableEffect } from '@site/src/hooks/useStableEffect'
 import styles from './DemoWindow.module.css'
 
@@ -25,7 +25,7 @@ type CloseListAction = {
 
 type ConfigAction = {
   action: 'config'
-  config: Partial<FocusTrackerConfiguration>
+  config: Partial<FocusRingConfiguration>
 }
 
 type FocusAction = {
@@ -66,7 +66,7 @@ export type DemoWindowProps = Pick<
   rootRef?: RefObject<HTMLElement>
   showKeyPresses?: boolean
   onInit?: (
-    focusTracker: ReturnType<typeof createOtherFocusTracker>,
+    focusTracker: ReturnType<typeof createOtherFocusRing>,
     demoElement: HTMLElement,
   ) => void
   onAction?: (action: AnyAction) => void
@@ -102,7 +102,7 @@ export function DemoWindow(props: DemoWindowProps) {
     let index = 0
     let timeout: NodeJS.Timeout
     // demos exist to show motion, so they move even if the user's device reduces it
-    const focusTracker = createOtherFocusTracker({ motion: 'always' })
+    const focusTracker = createOtherFocusRing({ motion: 'always' })
     const clickOverlay = element.querySelector('[data-demo-click-overlay]')
     const flyoutList = element.querySelector('[data-demo-flyout-list]')
     let flyoutListOpener: HTMLElement | null = null
