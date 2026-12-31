@@ -1,16 +1,16 @@
 # Proper Focus for React
 
 [![NPM Version](https://img.shields.io/npm/v/react-proper-focus.svg?style=flat)](https://www.npmjs.com/package/react-proper-focus)
-[![NPM License](https://img.shields.io/npm/l/react-proper-focus.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
+[![NPM License](https://img.shields.io/npm/l/react-proper-focus.svg?style=flat)](https://github.com/michaeldrotar/proper-focus/blob/main/LICENSE)
 [![NPM Downloads](https://img.shields.io/npm/dt/react-proper-focus.svg?style=flat)](https://www.npmjs.com/package/react-proper-focus)
 
 Proper Focus as components for React 18 and 19, with TypeScript types included.
 
 Smooth, accessible focus for your whole site. We handle how it works. You choose how it looks.
 
-See the video demonstration below.
+See it move at [properfocus.michaeldrotar.com](https://properfocus.michaeldrotar.com).
 
-[![Demonstration video](https://img.youtube.com/vi/W8CgSiQ7eJA/hqdefault.jpg)](https://youtu.be/W8CgSiQ7eJA)]
+[![Watch the video: someone presses Tab, and the focus ring moves through one small world after another](https://properfocus.michaeldrotar.com/media/proper-focus.jpg)](https://properfocus.michaeldrotar.com)
 
 ## Installation
 

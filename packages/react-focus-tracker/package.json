@@ -11,7 +11,7 @@
   "homepage": "https://properfocus.michaeldrotar.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/michaeldrotar/focus-tracker.git",
+    "url": "git+https://github.com/michaeldrotar/proper-focus.git",
     "directory": "packages/react-focus-tracker"
   },
   "license": "MIT",
