@@ -48,6 +48,7 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
       color: props.color,
       motion: props.motion,
       offset: props.offset,
+      ringClass: props.ringClass,
       target: props.target,
       thickness: props.thickness,
     })
@@ -60,6 +61,7 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
     props.color,
     props.motion,
     props.offset,
+    props.ringClass,
     props.target,
     props.thickness,
   ])

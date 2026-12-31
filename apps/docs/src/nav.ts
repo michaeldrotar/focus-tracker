@@ -20,6 +20,7 @@ export function getNav({ nav }: typeof en): NavSection[] {
         { title: nav.overview, href: '/guides/' },
         { title: nav.userFocusRing, href: '/guides/user-focus-ring' },
         { title: nav.nested, href: '/guides/nested-configurations' },
+        { title: nav.customShapes, href: '/guides/custom-shapes' },
         { title: nav.reducedMotion, href: '/guides/reduced-motion' },
         { title: nav.additional, href: '/guides/additional-focus-rings' },
       ],

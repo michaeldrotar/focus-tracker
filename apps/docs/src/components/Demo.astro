@@ -74,6 +74,7 @@ const shown: Partial<DemoStage>[] = stages ?? [{ caption: steps[0]?.caption }]
     color: '-webkit-focus-ring-color',
     motion: 'auto',
     offset: 0,
+    ringClass: '',
     target: 'target',
     thickness: 1,
   }
@@ -133,6 +134,16 @@ const shown: Partial<DemoStage>[] = stages ?? [{ caption: steps[0]?.caption }]
   @container (min-width: 520px) {
     .stages[data-count='2'] {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+  @container (min-width: 520px) {
+    .stages[data-count='4'] {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @container (min-width: 1120px) {
+    .stages[data-count='4'] {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
   @container (min-width: 780px) {

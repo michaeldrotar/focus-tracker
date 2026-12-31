@@ -1,0 +1,39 @@
+.ring-marker::before {
+  content: '';
+  position: absolute;
+  inset: -9px -14px;
+  background: currentColor;
+  mask: url('./marker.svg') center / 100% 100% no-repeat;
+}
+
+.ring-corners::before {
+  --line: linear-gradient(currentColor, currentColor);
+  content: '';
+  position: absolute;
+  inset: -7px;
+  background:
+    var(--line) 0 0 / 14px 4px,
+    var(--line) 0 0 / 4px 14px,
+    var(--line) 100% 0 / 14px 4px,
+    var(--line) 100% 0 / 4px 14px,
+    var(--line) 0 100% / 14px 4px,
+    var(--line) 0 100% / 4px 14px,
+    var(--line) 100% 100% / 14px 4px,
+    var(--line) 100% 100% / 4px 14px;
+  background-repeat: no-repeat;
+}
+
+.ring-underline::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  border-bottom: 5px solid;
+}
+
+.ring-highlight::before {
+  content: '';
+  position: absolute;
+  inset: -5px -10px;
+  background: currentColor;
+  mask: url('./highlight.svg') center / 100% 100% no-repeat;
+}

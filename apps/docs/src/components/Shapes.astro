@@ -1,0 +1,115 @@
+---
+// Four shapes on elements of very different sizes, to show how they stretch.
+import { getText } from '../i18n'
+import '../samples/custom-shapes.css'
+import Demo from './Demo.astro'
+
+const { shapes } = getText(Astro.currentLocale)
+const look = { thickness: 0 }
+const stages = [
+  {
+    caption: shapes.marker,
+    look: { ringClass: 'ring-marker', color: 'var(--accent)' },
+  },
+  {
+    caption: shapes.highlight,
+    look: {
+      ringClass: 'ring-highlight',
+      color: 'light-dark(#cc1477, #ff6ab8)',
+    },
+  },
+  {
+    caption: shapes.corners,
+    look: { ringClass: 'ring-corners', color: 'light-dark(#2563eb, #6ea3ff)' },
+  },
+  {
+    caption: shapes.underline,
+    look: {
+      ringClass: 'ring-underline',
+      color: 'light-dark(#0f7f4f, #35c988)',
+    },
+  },
+]
+---
+
+<Demo
+  look={look}
+  stages={stages}
+  steps={[
+    { focus: '.name' },
+    { focus: '.photo' },
+    { focus: '.like' },
+    { focus: '.comment' },
+  ]}
+>
+  <div class="post">
+    <div class="photo">
+      <svg aria-hidden="true" viewBox="0 0 84 132" preserveAspectRatio="none">
+        <path d="M0 96 L26 62 L48 88 L62 72 L84 98 V132 H0 Z"></path>
+        <circle cx="60" cy="32" r="10"></circle>
+      </svg>
+    </div>
+    <strong class="name">{shapes.name}</strong>
+    <div class="like">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"></path>
+      </svg>
+    </div>
+    <div class="comment">{shapes.comment}</div>
+  </div>
+</Demo>
+
+<style>
+  .post {
+    display: grid;
+    grid-template-columns: minmax(56px, 84px) auto auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 14px;
+    width: 264px;
+    max-width: 100%;
+    margin: 12px 0;
+    white-space: nowrap;
+  }
+  .photo {
+    grid-row: span 2;
+    height: 132px;
+    border-radius: 12px;
+    background: var(--background);
+    overflow: hidden;
+  }
+  .photo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--line);
+  }
+  .name {
+    padding: 4px 6px;
+    font-size: 18px;
+  }
+  .like {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--soft);
+    border-radius: 50%;
+  }
+  .like svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .comment {
+    grid-column: 2 / -1;
+    padding: 9px 14px;
+    border: 2px solid var(--soft);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--soft);
+    font-size: 16px;
+  }
+</style>
