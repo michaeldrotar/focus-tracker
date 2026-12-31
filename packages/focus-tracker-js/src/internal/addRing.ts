@@ -1,8 +1,8 @@
-import { getStackingParent } from './getStackingParent'
+import { getVisibleArea } from './getVisibleArea'
 import { FocusRingConfiguration } from '../index'
 import { applyConfiguration, inheritBodyStyles } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
-import { assignRect, getElementRect, getPageRect } from './rects'
+import { assignRect, getElementRect } from './rects'
 import { assignTransform } from './transforms'
 import { assignTopLayerParent, getTopLayerParent } from './topLayer'
 import { FocusRing } from './FocusRing'
@@ -22,13 +22,14 @@ export function addRing(
 
   const targetRect = getElementRect(target)
 
-  const parent = getStackingParent(target)
-  const parentRect =
-    parent === document.body
-      ? getPageRect(targetRect, containerEl)
-      : getElementRect(parent)
-
   const topLayerParent = getTopLayerParent(target)
+  const parentRect = getVisibleArea(
+    target,
+    targetRect,
+    containerEl,
+    topLayerParent,
+  )
+
   assignTopLayerParent(focusRing, topLayerParent)
   focusRing.lastTopLayerParent = topLayerParent
 

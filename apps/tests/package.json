@@ -1,0 +1,27 @@
+{
+  "name": "tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "tsc",
+    "test": "playwright install --only-shell chromium && playwright test"
+  },
+  "dependencies": {
+    "proper-focus": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-proper-focus": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@repo/typescript-config": "*",
+    "@types/node": "^20.12.8",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.4.5",
+    "vite": "^8.4.6"
+  }
+}

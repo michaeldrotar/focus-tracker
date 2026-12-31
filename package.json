@@ -19,7 +19,7 @@
     "lint": "turbo lint",
     "prepare": "husky",
     "release": "node scripts/release.mjs",
-    "test": "echo \"Error: no test specified\""
+    "test": "turbo test"
   },
   "dependencies": {
     "@changesets/cli": "^2.27.1",
