@@ -4,7 +4,7 @@ Smooth, accessible focus for your whole site. We handle how it works. You choose
 
 See it move at [properfocus.michaeldrotar.com](https://properfocus.michaeldrotar.com).
 
-[![Watch the video: someone presses Tab, and the focus ring moves through one small world after another](https://properfocus.michaeldrotar.com/media/proper-focus.jpg)](https://properfocus.michaeldrotar.com)
+[![Watch the video: the focus ring is on Edit, in a photo's menu](https://properfocus.michaeldrotar.com/media/proper-focus-still.jpg)](https://properfocus.michaeldrotar.com)
 
 For specific implementations, check the nested packages:
 

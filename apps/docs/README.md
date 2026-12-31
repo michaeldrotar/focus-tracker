@@ -17,7 +17,7 @@ The packages need to be built first, with `npx turbo run build --filter='./packa
 1. Keep `npm run dev` running.
 2. Run `npm run record`. It needs Chrome and [FFmpeg](https://ffmpeg.org). Set `FFMPEG_PATH` if FFmpeg isn't on your path.
 
-It replaces the video and its poster in `public/media`.
+It replaces the video, its poster and the still for the READMEs in `public/media`.
 
 ## Where things are
 
