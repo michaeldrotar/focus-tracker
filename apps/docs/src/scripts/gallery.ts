@@ -9,27 +9,14 @@ const isFramed = window !== window.parent
 const isShared = page.dataset.shared !== undefined
 const ring = createOtherFocusRing()
 
-/** Tells the page which element the demo's ring is on, or that it's hidden. */
-function tell(element?: HTMLElement) {
-  page.dispatchEvent(new CustomEvent('ring', { detail: element }))
-}
-
 // Skips most of the menu, to spend the time on the page itself.
 const stops = [
   ...page.querySelectorAll<HTMLElement>('a, button, input'),
 ].filter((stop) => !stop.closest('nav') || stop.dataset.next === 'true')
 let current = page.querySelector<HTMLElement>('[data-first]')!
-let isShown = false
 function show(element: HTMLElement) {
-  isShown = true
   current = element
   ring.focus(element)
-  tell(element)
-}
-function hide() {
-  isShown = false
-  ring.blur()
-  tell()
 }
 
 let isTaken = false
@@ -71,7 +58,7 @@ function addPlayer() {
   }
 
   const made = addMade(page, (isOpen) => {
-    if (isOpen) hide()
+    if (isOpen) ring.blur()
     else if (isKeyboard) return
     else restart()
     if (!isStopped) play()
@@ -94,16 +81,8 @@ function addPlayer() {
   page.addEventListener('focusin', () => {
     isTaken = true
     if (!isShared) pause()
-    hide()
+    ring.blur()
   })
-
-  // The page's own code follows real focus, such as when someone presses Pause.
-  // Listens last, to put the demo's rings back together.
-  for (const type of ['focusin', 'focusout', 'mousedown']) {
-    addEventListener(type, () => {
-      if (isShown) tell(current)
-    })
-  }
   made.update()
 }
 

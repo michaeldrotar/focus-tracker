@@ -238,14 +238,14 @@ export const en = {
       music: 'Music',
       features: [
         {
-          title: 'Additional focus rings',
-          href: '/guides/additional-focus-rings#mark-the-section-too',
-          text: 'A second ring for the room.',
+          title: 'Nested configurations',
+          href: '/guides/nested-configurations#mark-the-section-too',
+          text: 'Every room is an area of its own.',
         },
         {
-          title: 'Motion',
-          href: '/api/configuration#motion',
-          text: 'Turned off for the room, so its walls light up in place.',
+          title: 'Area ring',
+          href: '/api/configuration#arearing',
+          text: 'Lights up the walls of the room you’re in.',
         },
       ],
     },

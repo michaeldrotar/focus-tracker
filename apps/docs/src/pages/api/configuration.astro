@@ -67,6 +67,24 @@ function getSteps(name: string): DemoStep[] {
           </button>
         </Demo>
       )}
+      {name === 'areaRing' && (
+        <Demo
+          look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+          steps={[{ focus: '[data-a]' }, { focus: '[data-b]' }]}
+          stages={[
+            { areas: { '.area': { areaRing: { offset: 0, thickness: 6 } } } },
+          ]}
+        >
+          <div class="area">
+            <button type="button" class="demo-button" data-a>
+              Save
+            </button>
+            <button type="button" class="demo-button" data-b>
+              Undo
+            </button>
+          </div>
+        </Demo>
+      )}
       {name === 'motion' && (
         <Demo
           look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
@@ -114,6 +132,13 @@ function getSteps(name: string): DemoStep[] {
   }
   dd {
     margin: 0;
+  }
+  .area {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 14px;
+    background: var(--background);
   }
   .box {
     display: flex;

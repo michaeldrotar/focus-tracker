@@ -1,5 +1,13 @@
 export type FocusRingConfiguration = {
   /**
+   * Adds a second ring around the area itself while something inside it has focus, such as to show which section of a busy page the user is in. If areas are nested, the closest one with an `areaRing` gets it.
+   *
+   * It starts with the area's look, and you can change any setting except `target`. It appears in place, so only the main ring moves. Set its `motion` to `'auto'` to make it slide too.
+   */
+  areaRing:
+    Partial<Omit<FocusRingConfiguration, 'areaRing' | 'target'>> | undefined
+
+  /**
    * Adds shadows inside or outside of the focus ring. Accepts any CSS `box-shadow`, so you can list several.
    *
    * Use `currentColor` to match `color`.

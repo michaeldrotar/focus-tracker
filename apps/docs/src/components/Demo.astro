@@ -14,7 +14,7 @@ export type DemoStep = {
 }
 
 export type DemoStage = {
-  caption: string
+  caption?: string
   /** Settings to add to the demo's look. */
   look?: Partial<FocusRingConfiguration>
   /** Settings for areas inside the stage, by selector. */
@@ -70,6 +70,7 @@ const shown: Partial<DemoStage>[] = stages ?? [{ caption: steps[0]?.caption }]
 
   // Keeps the site's own look out of the demos.
   const defaults: Look = {
+    areaRing: undefined,
     boxShadow: 'none',
     color: '-webkit-focus-ring-color',
     motion: 'auto',

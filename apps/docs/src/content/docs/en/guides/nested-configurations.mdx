@@ -8,6 +8,8 @@ import Demo from '../../../../components/Demo.astro'
 import Tabs from '../../../../components/Tabs.astro'
 import javascript from '../../../../samples/nested-configurations.ts?raw'
 import react from '../../../../samples/nested-configurations.tsx?raw'
+import sectionJavascript from '../../../../samples/area-ring.ts?raw'
+import sectionReact from '../../../../samples/area-ring.tsx?raw'
 
 An area can sit inside another area. It keeps the outer look and changes only the settings you give it.
 
@@ -46,6 +48,52 @@ A blue focus ring is easy to see on a white page, but it disappears on a blue he
   <Code slot="react" code={react} lang="tsx" meta="{9,14}" />
 </Tabs>
 
+## Mark the section too
+
+On a busy page, a second ring can show which section the user is in. Register each section and give it an [`areaRing`](/api/configuration#arearing). The [Rooms](/gallery/rooms/code) page works this way.
+
+<Demo
+  look={{ color: 'var(--accent)', thickness: 3, offset: 3 }}
+  steps={[
+    { focus: '[data-a]' },
+    { focus: '[data-b]' },
+    { focus: '[data-c]' },
+    { focus: '[data-d]' },
+  ]}
+  stages={[
+    {
+      areas: {
+        '.left': { areaRing: { offset: 0, thickness: 6 } },
+        '.right': { areaRing: { offset: 0, thickness: 6 } },
+      },
+    },
+  ]}
+>
+  <div class="sections">
+    <div class="left">
+      <button type="button" class="demo-button" data-a>
+        Save
+      </button>
+      <button type="button" class="demo-button" data-b>
+        Undo
+      </button>
+    </div>
+    <div class="right">
+      <button type="button" class="demo-button" data-c>
+        Share
+      </button>
+      <button type="button" class="demo-button" data-d>
+        Print
+      </button>
+    </div>
+  </div>
+</Demo>
+
+<Tabs labels={['JavaScript', 'React']} group="language">
+  <Code slot="javascript" code={sectionJavascript} lang="ts" />
+  <Code slot="react" code={sectionReact} lang="tsx" />
+</Tabs>
+
 ## Boxes around a field
 
 Sometimes the whole box should show focus, such as a search box that holds a label and an input. Register the box and set its [`target`](/api/configuration#target) to `'self'`.
@@ -57,6 +105,22 @@ registerFocusRingArea(document.querySelector('.search')!, {
 ```
 
 <style>{`
+  .sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    width: 100%;
+    max-width: 520px;
+  }
+  .sections > * {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 32px 16px;
+    border-radius: 14px;
+    background: var(--background);
+  }
   .page {
     display: flex;
     flex-direction: column;

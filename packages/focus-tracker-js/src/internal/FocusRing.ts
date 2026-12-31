@@ -6,6 +6,7 @@ export type FocusRing = {
   destroy: () => void
   indicatorEl: HTMLElement
   containerEl: HTMLElement
+  isShown?: boolean
 
   lastTarget?: Element | undefined
   // lastParent: HTMLElement | undefined

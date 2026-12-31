@@ -2,10 +2,9 @@ import { OtherFocusRing } from './FocusRing'
 import { FocusRingConfiguration } from './FocusRingConfiguration'
 import { FocusRingRegistry } from './FocusRingRegistry'
 import { createFocusRingIndicator } from './createFocusRingIndicator'
-import { addRing } from './addRing'
+import { createAreaRing } from './createAreaRing'
 import { getElementConfiguration } from './getElementConfiguration'
-import { removeRing } from './removeRing'
-import { updateRing } from './updateRing'
+import { placeRing } from './placeRing'
 import { baseConfiguration } from './baseConfiguration'
 import { Engine } from './Engine'
 
@@ -13,8 +12,11 @@ export function createFocusRing(
   initialConfiguration?: Partial<FocusRingConfiguration>,
 ): OtherFocusRing {
   let focusedElement: HTMLElement | undefined
-  let internalTarget: Element | undefined
 
+  const areaRing = createAreaRing(
+    () => focusedElement,
+    () => focusRing.configuration,
+  )
   const { containerEl, indicatorEl } = createFocusRingIndicator()
 
   const focusRing: OtherFocusRing = {
@@ -35,33 +37,21 @@ export function createFocusRing(
       focusedElement = element
     },
     update() {
+      areaRing.update()
       if (!focusedElement) {
-        if (internalTarget) {
-          removeRing(focusRing)
-          internalTarget = undefined
-        }
-      } else {
-        const response = getElementConfiguration(focusedElement) || {
-          configuration: baseConfiguration,
-          target: focusedElement,
-        }
-        const { target } = response
-        const configuration = {
-          ...response.configuration,
-          ...focusRing.configuration,
-        }
-        if (!internalTarget) {
-          addRing(focusRing, target, configuration)
-          internalTarget = target
-        } else {
-          updateRing(focusRing, target, configuration)
-          if (internalTarget !== target) {
-            internalTarget = target
-          }
-        }
+        placeRing(focusRing)
+        return
       }
+      const { target, configuration } = getElementConfiguration(
+        focusedElement,
+      ) ?? { target: focusedElement, configuration: baseConfiguration }
+      placeRing(focusRing, {
+        target,
+        configuration: { ...configuration, ...focusRing.configuration },
+      })
     },
     destroy() {
+      areaRing.destroy()
       containerEl.remove()
       FocusRingRegistry.remove(focusRing)
       if (!Engine.isNeeded()) {

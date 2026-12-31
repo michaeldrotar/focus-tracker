@@ -40,10 +40,16 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- it works
   useImperativeHandle(childRef, () => ref.current!, [])
 
+  // An object in JSX is new on every render, so this only changes with its values.
+  const areaRing = JSON.stringify(props.areaRing)
+
   useEffect(() => {
     if (!ref.current) return
     const element = ref.current
     registerFocusRingArea(element, {
+      areaRing: areaRing
+        ? (JSON.parse(areaRing) as FocusRingConfiguration['areaRing'])
+        : undefined,
       boxShadow: props.boxShadow,
       color: props.color,
       motion: props.motion,
@@ -57,6 +63,7 @@ export function FocusRingArea(props: FocusRingAreaProps): ReactElement {
     }
   }, [
     ref,
+    areaRing,
     props.boxShadow,
     props.color,
     props.motion,

@@ -1,16 +1,15 @@
 import { UserFocusRing } from './FocusRing'
 import { createFocusRingIndicator } from './createFocusRingIndicator'
-import { addRing } from './addRing'
+import { createAreaRing } from './createAreaRing'
 import { getElementConfiguration } from './getElementConfiguration'
 import { getFocusedElement } from './getFocusedElement'
-import { removeRing } from './removeRing'
-import { updateRing } from './updateRing'
+import { placeRing } from './placeRing'
 
 export function createUserFocusRing(): UserFocusRing {
   let isKeyboard = false
   let wasKeyLastPressed = false
   let lastFocusedElement: Element | undefined
-  let internalTarget: Element | undefined
+  let shownElement: Element | undefined
 
   /**
    * Gets the focused element and detects if a key moved focus to it, since keys
@@ -50,6 +49,7 @@ export function createUserFocusRing(): UserFocusRing {
     document.removeEventListener('mousedown', mouseKeyboardEventHandler, true)
   }
 
+  const areaRing = createAreaRing(() => shownElement)
   const { containerEl, indicatorEl } = createFocusRingIndicator()
 
   addDocumentEventHandlers()
@@ -60,35 +60,16 @@ export function createUserFocusRing(): UserFocusRing {
 
     update() {
       const focusedElement = detectFocusedElement()
-
-      if (!focusedElement || !isKeyboard) {
-        if (internalTarget) {
-          removeRing(focusRing)
-          internalTarget = undefined
-        }
-      } else {
-        const response = getElementConfiguration(focusedElement)
-        if (!response) {
-          if (internalTarget) {
-            removeRing(focusRing)
-            internalTarget = undefined
-          }
-        } else {
-          const { configuration, target } = response
-          if (!internalTarget) {
-            addRing(focusRing, target, configuration)
-            internalTarget = target
-          } else {
-            updateRing(focusRing, target, configuration)
-            if (internalTarget !== target) {
-              internalTarget = target
-            }
-          }
-        }
-      }
+      shownElement = isKeyboard ? focusedElement : undefined
+      areaRing.update()
+      placeRing(
+        focusRing,
+        shownElement && getElementConfiguration(shownElement),
+      )
     },
     destroy() {
       removeDocumentEventHandlers()
+      areaRing.destroy()
       containerEl.remove()
     },
   }
