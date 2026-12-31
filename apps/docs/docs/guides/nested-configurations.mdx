@@ -71,7 +71,7 @@ To fix contrast issues, a nested configuration makes it simple to change just th
     caption="With Nested Configuration"
   >
     <FocusTrackerRegistration
-      color="rgb(var(--theme-color-netraul-200))"
+      color="rgb(var(--theme-color-neutral-200))"
       refProperty="rootRef"
     >
       <DemoHero
@@ -123,7 +123,7 @@ To fix contrast issues, a nested configuration makes it simple to change just th
       color: 'blue',
       thickness: 2
     })
-    registerFocusTrackerConfiguration(document.querySelector('header'), {
+    registerFocusTrackerConfiguration(document.querySelector('header')!, {
       color: 'white'
     })
     // highlight-end
@@ -138,27 +138,29 @@ To fix contrast issues, a nested configuration makes it simple to change just th
 
     function App() {
       return (
-        {/* highlight-start */}
-        <FocusTrackerRegistration color="blue" thickness={2}>
-        {/* highlight-end */}
-          <body style="background-color: white; color: black">
-            {/* highlight-start */}
-            <FocusTrackerRegistration color="white">
-            {/* highlight-end */}
-              <header style={{ backgroundColor: 'blue', color: 'white' }}>
-                <h1>Cool Stuff</h1>
-                <button>Get started</button>
-              </header>
-            {/* highlight-start */}
-            </FocusTrackerRegistration>
-            {/* highlight-end */}
-            <p>Lorem ipsum dolor sit amet...</p>
-            <button>Another button</button>
-          </body>
-        {/* highlight-start */}
-        </FocusTrackerRegistration>
-        {/* highlight-end */}
-        <UserFocusTracker />
+        <>
+          {/* highlight-start */}
+          <FocusTrackerRegistration color="blue" thickness={2}>
+          {/* highlight-end */}
+            <body style={{ backgroundColor: 'white', color: 'black' }}>
+              {/* highlight-start */}
+              <FocusTrackerRegistration color="white">
+              {/* highlight-end */}
+                <header style={{ backgroundColor: 'blue', color: 'white' }}>
+                  <h1>Cool Stuff</h1>
+                  <button>Get started</button>
+                </header>
+              {/* highlight-start */}
+              </FocusTrackerRegistration>
+              {/* highlight-end */}
+              <p>Lorem ipsum dolor sit amet...</p>
+              <button>Another button</button>
+            </body>
+          {/* highlight-start */}
+          </FocusTrackerRegistration>
+          {/* highlight-end */}
+          <UserFocusTracker />
+        </>
       )
     }
     ```

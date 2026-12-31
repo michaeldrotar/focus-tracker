@@ -4,7 +4,7 @@
 [![NPM License](https://img.shields.io/npm/l/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://github.com/michaeldrotar/focus-tracker/blob/main/LICENSE)
 [![NPM Downloads](https://img.shields.io/npm/dt/%40michaeldrotar%2Freact-focus-tracker.svg?style=flat)](https://www.npmjs.com/package/@michaeldrotar/react-focus-tracker)
 
-Typescript-friendly Focus Tracker library for use with React.
+Typescript-friendly Focus Tracker library for use with React 18 and 19.
 
 Enhances focus tracking with transitions and customization to make the experience more accessible for users and easier for developers.
 
@@ -34,18 +34,39 @@ import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTr
 
 ## Next.js App Router
 
-If the component is used directly, Next.js may throw an error that it's not a client component. It is recommended to create a small wrapper around it to fix this.
+Render the `<body>` in a client component of your own, then use that in your layout. Your pages can still be server components.
 
 ```tsx
+// app/Body.tsx
 'use client'
 
-import {
-  FocusTrackerRegistration,
-  FocusTrackerRegistrationProps,
-} from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+import type { ReactNode } from 'react'
+import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
 
-export function FocusTracker(props: FocusTrackerRegistrationProps) {
-  return <FocusTrackerRegistration {...props} />
+export function Body({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+        <body>{children}</body>
+      </FocusTrackerRegistration>
+      <UserFocusTracker />
+    </>
+  )
+}
+```
+
+```tsx
+// app/layout.tsx
+import type { ReactNode } from 'react'
+import { Body } from './Body'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <Body>{children}</Body>
+    </html>
+  )
 }
 ```
 
@@ -92,8 +113,8 @@ If you have a compound form field like a search box where you want the outline a
 ```tsx
 return (
   <FocusTrackerRegistration target="self">
-    <div class="rounded-md border">
-      <label for="search-input">Search</label>
+    <div className="rounded-md border">
+      <label htmlFor="search-input">Search</label>
       <input id="search-input" />
     </div>
   </FocusTrackerRegistration>
@@ -111,7 +132,7 @@ return (
   <FocusTrackerRegistration color="green" offset={1} thickness={3}>
     <body>
       <FocusTrackerRegistration color="white">
-        <div style="background-color: green">
+        <div style={{ backgroundColor: 'green' }}>
           <h1>My Hero</h1>
           <button>Read the docs</button>
         </div>

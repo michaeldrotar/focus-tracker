@@ -203,12 +203,14 @@ export function Generator(props: GeneratorProps) {
 
               function App() {
                 return (
-                  <FocusTrackerRegistration${reactConfigString}>
-                    <body>
-                      // ...
-                    </body>
-                  </FocusTrackerRegistration>
-                  <UserFocusTracker />
+                  <>
+                    <FocusTrackerRegistration${reactConfigString}>
+                      <body>
+                        {/* ... */}
+                      </body>
+                    </FocusTrackerRegistration>
+                    <UserFocusTracker />
+                  </>
                 )
               }
             `)}
