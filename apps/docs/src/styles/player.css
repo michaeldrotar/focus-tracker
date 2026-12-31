@@ -1,0 +1,117 @@
+.player {
+  position: relative;
+  border-radius: 24px;
+  background: var(--panel);
+}
+.player-button {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Pausing slides dark glass over the demo from the left, behind a red line.
+   Playing slides it back. Both slant like the logo. */
+.player-cover {
+  --slant: 23cqh;
+  --off: calc(-10px - var(--slant));
+  position: absolute;
+  /* Above the focus rings in the demo. */
+  z-index: 1000000;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+.player-cover > * {
+  position: absolute;
+  inset: 0;
+  /* Shows the icon change before the glass leaves. */
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+.paused > .player-cover > * {
+  transition-delay: 0s;
+}
+.player-cover .glass {
+  display: grid;
+  place-items: center;
+  background: rgb(20 22 26 / 0.6);
+  backdrop-filter: blur(2px);
+  clip-path: polygon(
+    var(--off) 0,
+    calc(var(--off) + var(--slant)) 0,
+    var(--off) 100%,
+    var(--off) 100%
+  );
+}
+.paused > .player-cover .glass {
+  clip-path: polygon(
+    var(--off) 0,
+    calc(100% + var(--slant)) 0,
+    100% 100%,
+    var(--off) 100%
+  );
+}
+.player-cover .edge {
+  background: var(--accent);
+  clip-path: polygon(
+    calc(var(--off) + var(--slant)) 0,
+    calc(var(--off) + var(--slant) + 9px) 0,
+    calc(var(--off) + 9px) 100%,
+    var(--off) 100%
+  );
+}
+.paused > .player-cover .edge {
+  clip-path: polygon(
+    calc(100% + var(--slant)) 0,
+    calc(100% + var(--slant) + 9px) 0,
+    calc(100% + 9px) 100%,
+    100% 100%
+  );
+}
+
+/* Two halves that are pause bars together, or a play triangle. */
+.player-cover i {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.player-cover i::before,
+.player-cover i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transition: clip-path 0.25s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.paused > .player-cover i::before,
+.paused > .player-cover i::after {
+  transition-delay: 0.35s;
+}
+.player-cover i::before {
+  clip-path: polygon(12% 4%, 38% 4%, 38% 96%, 12% 96%);
+}
+.player-cover i::after {
+  clip-path: polygon(62% 4%, 88% 4%, 88% 96%, 62% 96%);
+}
+.paused > .player-cover i::before {
+  clip-path: polygon(14% 2%, 56.5% 26.7%, 56.5% 73.3%, 14% 98%);
+}
+.paused > .player-cover i::after {
+  clip-path: polygon(55% 25.8%, 97% 50%, 97% 50%, 55% 74.2%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-cover > *,
+  .player-cover i::before,
+  .player-cover i::after {
+    transition: none;
+  }
+}

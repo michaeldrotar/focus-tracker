@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content'
+import Docs from '../layouts/Docs.astro'
+
+export async function getStaticPaths() {
+  const pages = await getCollection('docs', ({ id }) => id.startsWith('en/'))
+  return pages.map((page) => ({
+    params: { slug: page.id.replace(/^en\//, '').replace(/\/index$/, '') },
+    props: { page },
+  }))
+}
+
+const { page } = Astro.props
+const { Content, headings } = await render(page)
+---
+
+<Docs {...page.data} headings={headings}>
+  <Content />
+</Docs>

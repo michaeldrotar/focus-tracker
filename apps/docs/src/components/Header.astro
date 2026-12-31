@@ -1,0 +1,92 @@
+---
+import { getText } from '../i18n'
+import Logo from './Logo.astro'
+import Search from './Search.astro'
+import ThemePicker from './ThemePicker.astro'
+
+const { header, name } = getText(Astro.currentLocale)
+const { pathname } = Astro.url
+const isDocs = /^\/(get-started|guides|api)(\/|$)/.test(pathname)
+const isGenerator = pathname.startsWith('/generator')
+---
+
+<header>
+  <a class="brand" href="/">
+    <Logo />
+    <span>{name}</span>
+  </a>
+  <nav aria-label={header.label}>
+    <a href="/get-started/" aria-current={isDocs ? 'true' : undefined}>
+      {header.docs}
+    </a>
+    <a href="/generator" aria-current={isGenerator ? 'page' : undefined}>
+      {header.generator}
+    </a>
+    <a href="https://github.com/michaeldrotar/focus-tracker">{header.github}</a>
+  </nav>
+  <div class="tools">
+    <Search />
+    <ThemePicker />
+  </div>
+</header>
+
+<style>
+  header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    padding: 28px var(--gutter) 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    font-weight: 700;
+    text-decoration-line: none;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration-line: underline;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  @media (max-width: 480px) {
+    header {
+      column-gap: 8px;
+    }
+    .brand,
+    .tools {
+      gap: 8px;
+    }
+    .brand {
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 860px) {
+    nav {
+      order: 1;
+      width: 100%;
+    }
+  }
+</style>

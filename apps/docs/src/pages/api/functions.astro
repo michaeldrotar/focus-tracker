@@ -1,0 +1,30 @@
+---
+import ApiEntries from '../../components/ApiEntries.astro'
+import ApiMembers from '../../components/ApiMembers.astro'
+import { getText } from '../../i18n'
+import Docs from '../../layouts/Docs.astro'
+import { getApi, getMembers } from '../../lib/api'
+
+const text = getText(Astro.currentLocale)
+const entries = getApi('focus-tracker-js')
+const methods = getMembers(
+  'focus-tracker-js',
+  'OtherFocusRing.ts',
+  'OtherFocusRing',
+)
+---
+
+<Docs
+  title={text.nav.functions}
+  description={text.api.functions}
+  headings={[...entries.map(({ name }) => name), 'OtherFocusRing'].map(
+    (name) => ({ depth: 2, slug: name.toLowerCase(), text: name }),
+  )}
+>
+  <ApiEntries entries={entries} />
+  <h2 id="otherfocusring">OtherFocusRing</h2>
+  <p>
+    {text.api.otherRing} <code>createOtherFocusRing</code>.
+  </p>
+  <ApiMembers members={methods} />
+</Docs>

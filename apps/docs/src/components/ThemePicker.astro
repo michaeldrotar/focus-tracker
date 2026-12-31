@@ -1,0 +1,121 @@
+---
+import { getText } from '../i18n'
+
+const { header } = getText(Astro.currentLocale)
+const themes = [
+  {
+    value: 'system',
+    label: header.system,
+    icon: 'M4 5h16v11H4zM9 20h6M12 16v4',
+  },
+  {
+    value: 'light',
+    label: header.light,
+    icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  },
+  {
+    value: 'dark',
+    label: header.dark,
+    icon: 'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z',
+  },
+]
+---
+
+<div class="themes" role="group" aria-label={header.theme}>
+  {themes.map(({ value, label, icon }) => (
+    <button
+      type="button"
+      data-theme-choice={value}
+      aria-label={label}
+      aria-pressed={value === 'system' ? 'true' : 'false'}
+      title={label}
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path
+          d={icon}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  ))}
+</div>
+
+<script>
+  // This version of TypeScript doesn't know about it yet.
+  const page: Document & {
+    startViewTransition?: (change: () => void) => { ready: Promise<void> }
+  } = document
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const darkDevice = matchMedia('(prefers-color-scheme: dark)')
+  const { dataset } = document.documentElement
+  const isDark = (theme = dataset.theme) =>
+    theme === 'dark' || (theme !== 'light' && darkDevice.matches)
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-choice]',
+  )
+
+  function show() {
+    const theme = dataset.theme ?? 'system'
+    for (const button of buttons) {
+      const isPressed = button.dataset.themeChoice === theme
+      button.setAttribute('aria-pressed', String(isPressed))
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const theme = button.dataset.themeChoice
+      const change = () => {
+        if (theme === 'system') delete dataset.theme
+        else dataset.theme = theme
+        show()
+      }
+      const toDark = isDark(theme)
+      if (page.startViewTransition && !calm.matches && toDark !== isDark()) {
+        dataset.wipe = toDark ? 'to-dark' : 'to-light'
+        // A quick second click cuts the change short, which isn't a problem.
+        page.startViewTransition(change).ready.catch(() => {})
+      } else change()
+      try {
+        if (theme === 'system') localStorage.removeItem('theme')
+        else localStorage.setItem('theme', theme ?? '')
+      } catch {
+        // Storage is blocked, so the choice lasts until they leave the page.
+      }
+    })
+  }
+  show()
+</script>
+
+<style>
+  .themes {
+    display: flex;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--panel);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--soft);
+  }
+  @media (max-width: 480px) {
+    button {
+      width: 30px;
+    }
+  }
+  button[aria-pressed='true'] {
+    background: var(--text);
+    color: var(--background);
+  }
+</style>

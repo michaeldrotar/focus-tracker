@@ -1,0 +1,34 @@
+---
+import { getText } from '../i18n'
+
+const { footer, header } = getText(Astro.currentLocale)
+---
+
+<footer>
+  <p>{footer.license}</p>
+  <nav aria-label={footer.label}>
+    <a href="https://github.com/michaeldrotar/focus-tracker">{header.github}</a>
+    <a href="https://www.npmjs.com/package/proper-focus">{footer.npm}</a>
+    <a href="https://www.npmjs.com/package/react-proper-focus">
+      {footer.npmReact}
+    </a>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 32px var(--gutter);
+    color: var(--soft);
+    font-size: 16px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+</style>

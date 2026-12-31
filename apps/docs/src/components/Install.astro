@@ -1,0 +1,15 @@
+---
+import Code from './Code.astro'
+import Tabs from './Tabs.astro'
+
+interface Props {
+  name: string
+}
+const { name } = Astro.props
+---
+
+<Tabs labels={['npm', 'yarn', 'pnpm']} group="install">
+  <Code slot="npm" code={`npm install ${name}`} lang="shell" />
+  <Code slot="yarn" code={`yarn add ${name}`} lang="shell" />
+  <Code slot="pnpm" code={`pnpm add ${name}`} lang="shell" />
+</Tabs>

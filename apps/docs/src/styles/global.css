@@ -1,0 +1,187 @@
+@import '@fontsource-variable/red-hat-display/wght.css';
+@import '@fontsource-variable/red-hat-display/wght-italic.css';
+
+:root {
+  color-scheme: light dark;
+  --accent: #f0452d;
+  --background: light-dark(#f8f7f4, #14161a);
+  --text: light-dark(#14161a, #ffffff);
+  --soft: light-dark(#53565e, #b4bcc8);
+  --panel: light-dark(#edebe6, #22262d);
+  --line: light-dark(#d8d5ce, #363c46);
+  /* A fine grain, like paper. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .44 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E");
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --gutter: max(clamp(24px, 4.4vw, 56px), calc((100vw - 1560px) / 2));
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* The dark page slides over the light one from the left, behind a red line.
+   Going back to light slides it off again. */
+::view-transition {
+  background: var(--accent);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+[data-wipe='to-dark']::view-transition-new(root) {
+  animation: dark-page 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+[data-wipe='to-dark']::view-transition-old(root) {
+  animation: light-page 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+[data-wipe='to-light']::view-transition-old(root) {
+  animation: dark-page 0.7s cubic-bezier(0.65, 0, 0.35, 1) both reverse;
+}
+[data-wipe='to-light']::view-transition-new(root) {
+  animation: light-page 0.7s cubic-bezier(0.65, 0, 0.35, 1) both reverse;
+}
+/* Everything left of the line. */
+@keyframes dark-page {
+  from {
+    clip-path: polygon(0 0, -20px 0, calc(-20px - 23vh) 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100% + 23vh) 0, 100% 100%, 0 100%);
+  }
+}
+/* Everything right of the line. */
+@keyframes light-page {
+  from {
+    clip-path: polygon(0 0, 200% 0, 200% 100%, -23vh 100%);
+  }
+  to {
+    clip-path: polygon(
+      calc(100% + 23vh + 20px) 0,
+      200% 0,
+      200% 100%,
+      calc(100% + 20px) 100%
+    );
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grain) var(--background);
+  /* Leaves the grain out of dark pages, where it would look like noise. */
+  background-blend-mode: multiply;
+  color: var(--text);
+  font:
+    500 18px/1.6 'Red Hat Display Variable',
+    Arial,
+    sans-serif;
+  /* Keeps the big tail from adding a scrollbar. */
+  overflow-x: clip;
+}
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  border-radius: 4px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-weight: 400;
+}
+:not(pre) > code {
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 0.86em;
+}
+pre {
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: 16px;
+  /* Overrides the color that the code theme sets inline. */
+  background: var(--panel) !important;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+pre .highlighted {
+  display: inline-block;
+  min-width: calc(100% + 48px);
+  margin-inline: -24px;
+  padding-inline: 20px 24px;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.slant {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[hidden] {
+  display: none !important;
+}

@@ -7,12 +7,14 @@
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": ["^build", "^lint"]
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
-    "test": {}
+    "test": {
+      "dependsOn": ["build"]
+    }
   }
 }

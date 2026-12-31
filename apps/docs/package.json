@@ -2,62 +2,35 @@
   "name": "docs",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "docusaurus build",
-    "clear": "docusaurus clear",
-    "deploy": "docusaurus deploy",
-    "dev": "docusaurus start -p 3002 --no-open",
-    "docusaurus": "docusaurus",
-    "lint": "eslint . --fix --max-warnings 0",
-    "serve": "docusaurus serve",
-    "swizzle": "docusaurus swizzle",
-    "typecheck": "tsc",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "write-translations": "docusaurus write-translations"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
+    "build": "astro build && pagefind --site dist",
+    "dev": "astro dev --port 3002",
+    "lint": "astro check",
+    "preview": "astro preview",
+    "test": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@docusaurus/core": "3.3.2",
-    "@docusaurus/plugin-content-docs": "^3.3.2",
-    "@docusaurus/preset-classic": "3.3.2",
-    "@docusaurus/theme-common": "^3.3.2",
-    "@mdx-js/react": "^3.0.1",
-    "clsx": "^2.1.1",
-    "dedent": "^1.5.3",
-    "posthog-js": "^1.130.2",
-    "prism-react-renderer": "^2.3.1",
+    "@astrojs/mdx": "8.1.0",
+    "@astrojs/react": "7.1.0",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/red-hat-display": "^6.0.1",
+    "@shikijs/transformers": "~4.5.0",
+    "astro": "7.4.1",
+    "marked": "^18.4.5",
     "proper-focus": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-proper-focus": "*",
-    "stable-hash": "^0.0.4",
-    "tailwind-merge": "^2.3.0"
+    "react-proper-focus": "*"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.3.2",
-    "@docusaurus/tsconfig": "3.3.2",
-    "@docusaurus/types": "3.3.2",
-    "@repo/eslint-config": "*",
-    "@repo/typescript-config": "*",
+    "@astrojs/check": "^0.9.12",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.3",
+    "pagefind": "^1.6.0",
     "typescript": "^5.4.5"
   },
   "engines": {
-    "node": ">=18.0"
+    "node": "22.x"
   }
 }

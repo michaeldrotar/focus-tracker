@@ -1,0 +1,219 @@
+---
+import { getText } from '../i18n'
+
+const { header, search } = getText(Astro.currentLocale)
+---
+
+<button class="open" type="button" data-search-open>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path
+      d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    ></path>
+  </svg>
+  {header.search}
+</button>
+
+<dialog aria-label={header.search} data-search>
+  <form method="dialog">
+    <input
+      type="search"
+      aria-label={search.placeholder}
+      placeholder={search.placeholder}
+      autocomplete="off"
+    />
+    <button>{search.close}</button>
+  </form>
+  <p
+    role="status"
+    data-none={search.none}
+    data-unavailable={search.unavailable}
+  ></p>
+  <ul></ul>
+</dialog>
+
+<script>
+  type Result = {
+    url: string
+    excerpt: string
+    meta: { title: string }
+    sub_results: { title: string; url: string; excerpt: string }[]
+  }
+  type Pagefind = {
+    debouncedSearch: (
+      query: string,
+    ) => Promise<{ results: { data: () => Promise<Result> }[] } | null>
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search]')!
+  const input = dialog.querySelector('input')!
+  const status = dialog.querySelector<HTMLElement>('[role=status]')!
+  const list = dialog.querySelector('ul')!
+  // Pagefind writes this file after the site is built.
+  const path = '/pagefind/pagefind.js'
+  let pagefind: Promise<Pagefind> | undefined
+
+  function open() {
+    pagefind ??= import(/* @vite-ignore */ path)
+    dialog.showModal()
+    input.select()
+  }
+
+  async function search() {
+    const query = input.value.trim()
+    try {
+      const found = await (await pagefind)?.debouncedSearch(query)
+      // Someone typed more, so a newer search is on its way.
+      if (!found || query !== input.value.trim()) return
+      const pages = await Promise.all(
+        found.results.slice(0, 6).map((result) => result.data()),
+      )
+      if (query !== input.value.trim()) return
+      list.replaceChildren(
+        ...pages.map(({ url, meta, excerpt, sub_results: [best] }) => {
+          const item = document.createElement('li')
+          const link = document.createElement('a')
+          const title = document.createElement('strong')
+          const text = document.createElement('span')
+          link.href = best?.url ?? url
+          title.textContent =
+            best && best.title !== meta.title
+              ? `${meta.title}: ${best.title}`
+              : meta.title
+          // Pagefind escapes the page's text and only adds <mark>.
+          text.innerHTML = best?.excerpt ?? excerpt
+          link.append(title, text)
+          item.append(link)
+          return item
+        }),
+      )
+      status.textContent =
+        query && !pages.length ? (status.dataset.none ?? '') : ''
+    } catch {
+      pagefind = undefined
+      status.textContent = status.dataset.unavailable ?? ''
+    }
+  }
+
+  document.querySelector('[data-search-open]')?.addEventListener('click', open)
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'k' || !(event.metaKey || event.ctrlKey)) return
+    event.preventDefault()
+    if (!dialog.open) open()
+  })
+  input.addEventListener('input', search)
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    list.querySelector('a')?.click()
+  })
+  dialog.addEventListener('click', (event) => {
+    const isBackdrop = event.target === dialog
+    const isLink = (event.target as Element).closest('a')
+    if (isBackdrop || isLink) dialog.close()
+  })
+</script>
+
+<style>
+  .open {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--panel);
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .open svg {
+    flex: none;
+  }
+  dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-height: 76vh;
+    margin-top: 10vh;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: var(--background);
+    color: var(--text);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 40%);
+  }
+  dialog::backdrop {
+    background: rgb(20 22 26 / 60%);
+  }
+  form {
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 18px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: none;
+    outline: none;
+  }
+  form button {
+    padding: 0 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--panel);
+    font-weight: 700;
+  }
+  p {
+    padding: 0 24px 24px;
+    color: var(--soft);
+  }
+  p:empty {
+    display: none;
+  }
+  ul {
+    margin: 0;
+    padding: 0 12px 12px;
+    list-style: none;
+  }
+  ul:empty {
+    display: none;
+  }
+  /* The script adds these. */
+  ul :global(a) {
+    display: block;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+  }
+  ul :global(a:hover) {
+    background: var(--panel);
+  }
+  ul :global(strong) {
+    display: block;
+  }
+  ul :global(span) {
+    color: var(--soft);
+    font-size: 16px;
+  }
+  ul :global(mark) {
+    background: none;
+    color: var(--text);
+    font-weight: 700;
+  }
+  @media (max-width: 480px) {
+    .open {
+      justify-content: center;
+      gap: 0;
+      width: 44px;
+      padding: 0;
+      font-size: 0;
+    }
+  }
+</style>
