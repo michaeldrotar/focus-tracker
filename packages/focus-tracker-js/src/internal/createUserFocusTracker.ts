@@ -51,7 +51,6 @@ export function createUserFocusTracker(): UserFocusTracker {
   }
 
   const { containerEl, indicatorEl } = createFocusTrackerIndicator()
-  document.body.appendChild(containerEl)
 
   addDocumentEventHandlers()
 
@@ -62,12 +61,7 @@ export function createUserFocusTracker(): UserFocusTracker {
     update() {
       const focusedElement = detectFocusedElement()
 
-      if (!isKeyboard) {
-        removeTracker(focusTracker)
-        internalTarget = undefined
-      }
-
-      if (!focusedElement) {
+      if (!focusedElement || !isKeyboard) {
         if (internalTarget) {
           removeTracker(focusTracker)
           internalTarget = undefined

@@ -16,7 +16,6 @@ export function createFocusTracker(
   let internalTarget: Element | undefined
 
   const { containerEl, indicatorEl } = createFocusTrackerIndicator()
-  document.body.appendChild(containerEl)
 
   const focusTracker: OtherFocusTracker = {
     containerEl,

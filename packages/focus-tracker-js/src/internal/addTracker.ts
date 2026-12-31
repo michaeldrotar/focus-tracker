@@ -2,7 +2,7 @@ import { getStackingParent } from './getStackingParent'
 import { FocusTrackerConfiguration } from '../index'
 import { applyConfiguration } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
-import { assignRect, getElementRect } from './rects'
+import { assignRect, getElementRect, getPageRect } from './rects'
 import { assignTransform } from './transforms'
 import { FocusTracker } from './FocusTracker'
 
@@ -12,10 +12,20 @@ export function addTracker(
   configuration: FocusTrackerConfiguration,
 ) {
   const { indicatorEl, containerEl } = focusTracker
+  if (!containerEl.isConnected) {
+    // Not in the body, since the page may position it and move the container
+    // too. Waits until it's needed, since React 18 expects nothing else here
+    // when it hydrates the page.
+    document.documentElement.appendChild(containerEl)
+  }
+
   const targetRect = getElementRect(target)
 
   const parent = getStackingParent(target)
-  const parentRect = getElementRect(parent)
+  const parentRect =
+    parent === document.body
+      ? getPageRect(targetRect, containerEl)
+      : getElementRect(parent)
 
   assignRect(containerEl, parentRect, { addWindow: true })
   assignRect(indicatorEl, targetRect, {

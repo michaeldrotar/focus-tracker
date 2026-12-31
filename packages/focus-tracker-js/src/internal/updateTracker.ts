@@ -2,7 +2,7 @@ import { getStackingParent } from './getStackingParent'
 import { FocusTrackerConfiguration } from '../index'
 import { applyConfiguration, configurationsDiffer } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
-import { assignRect, getElementRect, rectsDiffer } from './rects'
+import { assignRect, getElementRect, getPageRect, rectsDiffer } from './rects'
 import { FocusTracker } from './FocusTracker'
 
 export function updateTracker(
@@ -17,7 +17,10 @@ export function updateTracker(
   const targetRect = getElementRect(target)
 
   const parent = getStackingParent(target)
-  const parentRect = getElementRect(parent)
+  const parentRect =
+    parent === document.body
+      ? getPageRect(targetRect, containerEl)
+      : getElementRect(parent)
 
   const targetChanged = !lastTarget || lastTarget !== target
   const targetRectChanged =
@@ -25,6 +28,9 @@ export function updateTracker(
   // const parentChanged = !lastParent || lastParent !== parent
   const parentRectChanged =
     !lastParentRect || rectsDiffer(lastParentRect, parentRect)
+  // Such as when the page scrolls behind a target that stays in place.
+  const parentMoved =
+    lastParentRect?.x !== parentRect.x || lastParentRect.y !== parentRect.y
   const configurationChanged =
     !lastConfiguration || configurationsDiffer(lastConfiguration, configuration)
 
@@ -35,7 +41,7 @@ export function updateTracker(
   if (targetChanged) {
     enableTransitions(focusTracker, configuration)
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
-  } else if (targetRectChanged) {
+  } else if (targetRectChanged || parentMoved) {
     disableTransitions(focusTracker)
     assignRect(indicatorEl, targetRect, { relativeTo: parentRect })
   }

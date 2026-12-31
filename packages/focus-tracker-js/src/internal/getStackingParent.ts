@@ -4,7 +4,7 @@
  */
 export function getStackingParent(element: Element): Element {
   let parent = element as Element | null
-  while (parent) {
+  while (parent && parent !== document.body) {
     const styles = getComputedStyle(parent)
     if (styles.position !== 'static' || styles.transform !== 'none') {
       return document.body
