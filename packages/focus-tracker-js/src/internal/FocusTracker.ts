@@ -9,6 +9,7 @@ export type FocusTracker = {
 
   lastTarget?: Element | undefined
   // lastParent: HTMLElement | undefined
+  lastTopLayerParent?: Element | null | undefined
   lastTargetRect?: Rect | undefined
   lastParentRect?: Rect | undefined
   lastConfiguration?: FocusTrackerConfiguration | undefined

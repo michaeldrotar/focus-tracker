@@ -4,6 +4,7 @@ import { applyConfiguration } from './configurations'
 import { disableTransitions, enableTransitions } from './transitions'
 import { assignRect, getElementRect, getPageRect } from './rects'
 import { assignTransform } from './transforms'
+import { assignTopLayerParent, getTopLayerParent } from './topLayer'
 import { FocusTracker } from './FocusTracker'
 
 export function addTracker(
@@ -26,6 +27,10 @@ export function addTracker(
     parent === document.body
       ? getPageRect(targetRect, containerEl)
       : getElementRect(parent)
+
+  const topLayerParent = getTopLayerParent(target)
+  assignTopLayerParent(focusTracker, topLayerParent)
+  focusTracker.lastTopLayerParent = topLayerParent
 
   assignRect(containerEl, parentRect, { addWindow: true })
   assignRect(indicatorEl, targetRect, {
