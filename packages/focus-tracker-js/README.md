@@ -31,10 +31,10 @@ Import into your code
 import { focusTracker } from '@michaeldrotar/focus-tracker-js'
 ```
 
-or add the `dist/index.js` file to your scripts and access from the `window` object.
+or add the `dist/index.global.js` file to your scripts and access from the `window` object.
 
 ```html
-<script src="/path/to/node_modules/@michaeldrotar/focus-tracker-js/dist/index.js"></script>
+<script src="/path/to/node_modules/@michaeldrotar/focus-tracker-js/dist/index.global.js"></script>
 <script>
   window.focusTracker
 </script>
