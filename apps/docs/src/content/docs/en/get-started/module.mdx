@@ -18,3 +18,51 @@ startUserFocusRing()
 Press Tab, and the focus ring slides between the links, buttons and fields on your page.
 
 Next, see [every setting](/api/configuration) or try some in the [generator](/generator).
+
+## Astro
+
+Put the code above in a `<script>` in your layout.
+
+If you use `<ClientRouter />`, use this instead. It sets the focus ring up again after each page change.
+
+```ts
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+import { stopUserFocusRing } from 'proper-focus/stopUserFocusRing'
+
+document.addEventListener('astro:page-load', () => {
+  stopUserFocusRing()
+  registerFocusRingArea(document.documentElement, {
+    color: 'tomato',
+    thickness: 3,
+  })
+  startUserFocusRing()
+})
+```
+
+## Turbo
+
+Turbo replaces the `<body>` on each page change, so register the `<html>` element instead:
+
+```ts
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+
+registerFocusRingArea(document.documentElement, {
+  color: 'tomato',
+  thickness: 3,
+})
+startUserFocusRing()
+```
+
+## Sites that block inline styles
+
+If your site's `Content-Security-Policy` blocks inline styles, the browser's own outline shows as well as the focus ring. Add this rule to your style sheet to hide it:
+
+```css
+[data-focus-ring-disable-default-focus] :focus-visible {
+  outline: none;
+}
+```
+
+If you turn the focus ring off later, [unregister the area](/api/functions#unregisterfocusringarea) too, so the browser's outline comes back.

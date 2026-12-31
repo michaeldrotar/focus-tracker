@@ -1,6 +1,6 @@
 ---
 title: React
-description: Add the focus ring with two components. Works with React 18 and 19.
+description: Add the focus ring with two components. Works with React 18 and 19, and with Preact.
 ---
 
 import Install from '../../../../components/Install.astro'
@@ -62,3 +62,9 @@ export default function Layout({ children }: { children: ReactNode }) {
   )
 }
 ```
+
+## Preact
+
+The same components work through `preact/compat`. With Vite, [`@preact/preset-vite`](https://github.com/preactjs/preset-vite) sets that up for you. Otherwise, [point React to Preact](https://preactjs.com/guide/v11/getting-started#aliasing-react-to-preact) in your build tool.
+
+npm installs React too, because `react-proper-focus` asks for it, but your site only includes Preact.
