@@ -9,17 +9,26 @@ import { PackageManagerTabs } from '@site/src/components/PackageManagerTabs'
 # React
 
 Focus Tracker can be installed with your choice of package manager.
-Then use the components you need.
+Then use the components you need. React 18 and 19 are supported.
 
 <PackageManagerTabs>
   <PackageManagerTabs.Npm>
-    ```shell npm install @michaeldrotar/react-focus-tracker --save ```
+    ```shell
+    npm install @michaeldrotar/react-focus-tracker --save
+    ```
+
   </PackageManagerTabs.Npm>
   <PackageManagerTabs.Yarn>
-    ```shell yarn add @michaeldrotar/react-focus-tracker ```
+    ```shell
+    yarn add @michaeldrotar/react-focus-tracker
+    ```
+
   </PackageManagerTabs.Yarn>
   <PackageManagerTabs.Pnpm>
-    ```shell pnpm add @michaeldrotar/react-focus-tracker ```
+    ```shell
+    pnpm add @michaeldrotar/react-focus-tracker
+    ```
+
   </PackageManagerTabs.Pnpm>
 </PackageManagerTabs>
 
@@ -29,10 +38,52 @@ import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTr
 
 function App() {
   return (
-    <FocusTrackerRegistration>
-      <body />
-    </FocusTrackerRegistration>
-    <UserFocusTracker />
+    <>
+      <FocusTrackerRegistration>
+        <body />
+      </FocusTrackerRegistration>
+      <UserFocusTracker />
+    </>
+  )
+}
+```
+
+If your app doesn't render the `<body>`, such as with Vite, wrap its outermost element instead.
+
+## Next.js App Router
+
+Render the `<body>` in a client component of your own, then use that in your layout. Your pages can still be server components.
+
+```tsx
+// app/Body.tsx
+'use client'
+
+import type { ReactNode } from 'react'
+import { FocusTrackerRegistration } from '@michaeldrotar/react-focus-tracker/FocusTrackerRegistration'
+import { UserFocusTracker } from '@michaeldrotar/react-focus-tracker/UserFocusTracker'
+
+export function Body({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <FocusTrackerRegistration color="#0ea5e9" thickness={3}>
+        <body>{children}</body>
+      </FocusTrackerRegistration>
+      <UserFocusTracker />
+    </>
+  )
+}
+```
+
+```tsx
+// app/layout.tsx
+import type { ReactNode } from 'react'
+import { Body } from './Body'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <Body>{children}</Body>
+    </html>
   )
 }
 ```

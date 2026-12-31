@@ -31,7 +31,16 @@ Import into your code
 import { focusTracker } from '@michaeldrotar/focus-tracker-js'
 ```
 
-or add the `dist/index.global.js` file to your scripts and access from the `window` object.
+or import only the parts you need
+
+```ts
+import { registerFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/registerFocusTrackerConfiguration'
+import { unregisterFocusTrackerConfiguration } from '@michaeldrotar/focus-tracker-js/unregisterFocusTrackerConfiguration'
+import { startUserFocusTracker } from '@michaeldrotar/focus-tracker-js/startUserFocusTracker'
+import { stopUserFocusTracker } from '@michaeldrotar/focus-tracker-js/stopUserFocusTracker'
+```
+
+or add the `dist/index.global.js` file to your scripts, just before `</body>`, and access from the `window` object.
 
 ```html
 <script src="/path/to/node_modules/@michaeldrotar/focus-tracker-js/dist/index.global.js"></script>
@@ -99,9 +108,9 @@ If you have a compound form field like a search box where you want the outline a
 ```
 
 ```ts
-focusTracker.register(
-  document.querySelector('[data-search-container]', { target: 'self' }),
-)
+focusTracker.register(document.querySelector('[data-search-container]')!, {
+  target: 'self',
+})
 ```
 
 ### Handling color contrast with nested configurations
@@ -125,12 +134,29 @@ focusTracker.register(document.body, {
   offset: 1,
   thickness: 3,
 })
-focusTracker.register(document.querySelector('[data-hero-banner]'), {
+focusTracker.register(document.querySelector('[data-hero-banner]')!, {
   color: 'white',
 })
 ```
 
 Now when focus moves to the `[data-hero-banner]` element or one of its children, the color will transition from green to white.
+
+### Additional focus trackers
+
+To point out an element without moving the user's focus, such as in a product tour, create another focus tracker. It uses the configuration of registered elements, and its own configuration overrides that.
+
+```ts
+import { createOtherFocusTracker } from '@michaeldrotar/focus-tracker-js/createOtherFocusTracker'
+
+const tourTracker = createOtherFocusTracker({ color: 'purple', thickness: 3 })
+
+tourTracker.focus(document.querySelector('[data-tour-step]')!)
+tourTracker.configure({ color: 'orange' })
+tourTracker.blur()
+
+// Once it's no longer needed
+tourTracker.destroy()
+```
 
 ### Reduced motion
 

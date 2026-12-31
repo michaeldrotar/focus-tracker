@@ -9,6 +9,7 @@ See the video demonstration below.
 For specific implementations, check the nested packages:
 
 - [focus-tracker-js](packages/focus-tracker-js)
+- [react-focus-tracker](packages/react-focus-tracker)
 
 ## Releasing
 
