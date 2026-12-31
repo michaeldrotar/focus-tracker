@@ -54,13 +54,19 @@ export function getTopLayerParent(element: Element): Element | null {
  * shown, so the container is shown again each time.
  */
 export function assignTopLayerParent(
-  { containerEl }: FocusTracker,
+  focusTracker: FocusTracker,
   topLayerParent: Element | null,
 ) {
+  const { containerEl } = focusTracker
   containerEl.removeAttribute('popover')
   if (topLayerParent && containerEl.isConnected) {
     hideContainerBackdrop()
     containerEl.setAttribute('popover', 'manual')
     containerEl.showPopover()
+
+    // The parent may close and open again, above the container, between updates.
+    const showAgain = () => (focusTracker.lastTopLayerParent = undefined)
+    topLayerParent.addEventListener('close', showAgain, { once: true })
+    topLayerParent.addEventListener('toggle', showAgain, { once: true })
   }
 }
