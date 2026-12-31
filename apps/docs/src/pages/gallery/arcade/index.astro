@@ -1,0 +1,250 @@
+---
+import '@fontsource/silkscreen/latin-400.css'
+import '@fontsource/silkscreen/latin-700.css'
+import { getText } from '../../../i18n'
+import Gallery from '../../../layouts/Gallery.astro'
+import { getPaths, heroes } from '../../../lib/heroes'
+
+const { arcade, made } = getText(Astro.currentLocale).gallery
+---
+
+<Gallery page="arcade" background="#17113f" font="Silkscreen" shared>
+  <div class="layout">
+    <h1>
+      {arcade.title[0]}
+      <br />
+      {arcade.title[1]}
+    </h1>
+    <div class="players" aria-hidden="true">
+      {arcade.players.map((player, index) => (
+        <div>
+          <svg viewBox="0 0 12 12"></svg>
+          <strong>
+            <b>P{index + 1}</b>
+            {player}
+          </strong>
+        </div>
+      ))}
+    </div>
+    <div class="heroes" role="group" aria-label={arcade.heroes} data-choice>
+      {heroes.map((hero, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-first={index === 0}
+          style={{ background: hero.color }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 12 12">
+            {getPaths(hero).map(({ fill, d }) => (
+              <path fill={fill} d={d} />
+            ))}
+          </svg>
+          <span>{hero.name}</span>
+        </button>
+      ))}
+    </div>
+    <div class="words">
+      <h2>{arcade.tagline}</h2>
+      <a class="action" href="/gallery/arcade/code">
+        {made}
+      </a>
+    </div>
+  </div>
+</Gallery>
+
+<script>
+  import { friend } from '../../../gallery/arcade/rings'
+
+  const page = document.querySelector('main')!
+  const heroes = [...document.querySelectorAll<HTMLElement>('.heroes button')]
+  const [cardOne, cardTwo] =
+    document.querySelectorAll<HTMLElement>('.players > *')
+
+  /** Shows the hero that a player picked. */
+  function pick(card: HTMLElement, hero: HTMLElement) {
+    card.style.background = hero.style.background
+    card.querySelector('svg')!.innerHTML = hero.querySelector('svg')!.innerHTML
+  }
+  pick(cardOne!, heroes[0]!)
+  pick(cardTwo!, heroes[6]!)
+  for (const hero of heroes) {
+    hero.addEventListener('click', () => pick(cardOne!, hero))
+  }
+
+  // Stands in for someone playing on another computer.
+  const moves = [7, 3, 'pick', 2, 6, 5, 'pick', 1, 2, 6, 'pick'] as const
+  let turn = 0
+  let place = heroes[6]!
+  friend.focus(place)
+  page.addEventListener('step', () => {
+    const move = moves[turn++ % moves.length]!
+    setTimeout(() => {
+      if (move === 'pick') {
+        pick(cardTwo!, place)
+      } else {
+        place = heroes[move]!
+        friend.focus(place)
+      }
+    }, 500)
+  })
+</script>
+
+<style is:global>
+  main > nav {
+    color: #fff;
+    font-size: 15px;
+  }
+  @media (max-width: 860px) {
+    main > nav {
+      font-size: 13px;
+      letter-spacing: -0.06em;
+    }
+  }
+</style>
+
+<style>
+  .layout {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template:
+      'title title' auto
+      'players heroes' 1fr
+      'words heroes' auto / minmax(0, 4fr) minmax(0, 7fr);
+    gap: 28px 56px;
+    padding: 56px var(--gutter) 44px;
+    background:
+      linear-gradient(#ffffff0a 2px, transparent 2px) 0 0 / 32px 32px,
+      linear-gradient(90deg, #ffffff0a 2px, transparent 2px) 0 0 / 32px 32px;
+    color: #fff;
+  }
+  h1 {
+    grid-area: title;
+    font-size: clamp(42px, 7vw, 112px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.08em;
+  }
+  .players {
+    grid-area: players;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-height: 150px;
+  }
+  .players > * {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .players svg {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-height: 260px;
+    margin: auto;
+    padding: 14px;
+  }
+  .players strong {
+    padding: 6px 0 0;
+    background: #17113f;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .players b {
+    margin-right: 6px;
+    padding: 0 6px;
+    background: #ffe14d;
+    color: #17113f;
+  }
+  .players > :last-child b {
+    background: #4de1ff;
+  }
+  svg {
+    display: block;
+    shape-rendering: crispEdges;
+  }
+  .heroes {
+    grid-area: heroes;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px 26px;
+    padding-top: 6px;
+  }
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 120px;
+    padding: 12px 6px 8px;
+    border: 0;
+    border-radius: 0;
+    font-size: 17px;
+  }
+  button svg {
+    width: 68%;
+    max-width: 120px;
+  }
+  [aria-pressed='true'] span::before {
+    content: '★ ';
+  }
+  .words {
+    grid-area: words;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .words h2 {
+    font-size: 24px;
+    letter-spacing: -0.04em;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 0 24px;
+    border-radius: 0;
+    background: #ffe14d;
+    color: #17113f;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template:
+        'title title' auto
+        'heroes heroes' auto
+        'words players' auto / minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px 24px;
+      padding-top: var(--top);
+    }
+    h1 {
+      font-size: clamp(32px, 11vw, 88px);
+    }
+  }
+  @media (max-width: 480px) {
+    .layout {
+      grid-template: 'title' auto 'heroes' auto 'players' 180px 'words' auto / minmax(
+          0,
+          1fr
+        );
+    }
+    .heroes {
+      gap: 32px 18px;
+    }
+    button {
+      min-height: 96px;
+      padding: 8px 0 4px;
+      font-size: 13px;
+      letter-spacing: -0.06em;
+    }
+    button svg {
+      width: 84%;
+    }
+  }
+</style>

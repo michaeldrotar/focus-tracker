@@ -1,0 +1,146 @@
+---
+import '@fontsource-variable/outfit/wght.css'
+import { getText } from '../../../i18n'
+import Gallery from '../../../layouts/Gallery.astro'
+
+const { made, museum } = getText(Astro.currentLocale).gallery
+const halls = [
+  {
+    id: 'sculpture',
+    style: 'background: #d8321f; color: #fff; border-radius: 50%',
+  },
+  {
+    id: 'film',
+    style: 'background: #1f45c9; color: #fff; border-radius: 0',
+  },
+  {
+    id: 'photos',
+    style:
+      'background: #f2b51d; color: #16130f; border-radius: 50% 50% 0 0 / 60% 60% 0 0',
+  },
+  {
+    id: 'design',
+    style: 'background: #16130f; color: #fff; border-radius: 0 50% 0 50%',
+  },
+  {
+    id: 'prints',
+    style: 'background: #0b7a63; color: #fff; border-radius: 28%',
+  },
+  {
+    id: 'textiles',
+    style: 'background: #f08fb0; color: #16130f; border-radius: 100% 0 0 0',
+  },
+]
+---
+
+<Gallery page="museum" background="#f4ecdb" font="Outfit Variable">
+  <div class="layout">
+    <div class="words">
+      <h1>
+        {museum.title[0]}
+        <br />
+        {museum.title[1]}
+      </h1>
+      <h2>{museum.tagline}</h2>
+      <a class="action" href="/gallery/museum/code">
+        {made}
+      </a>
+    </div>
+    <div class="halls" role="group" aria-label={museum.halls} data-choice>
+      {halls.map(({ id, style }, index) => (
+        <button
+          type="button"
+          class={id}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-first={index === 0}
+          style={style}
+        >
+          {museum.names[index]}
+        </button>
+      ))}
+    </div>
+  </div>
+</Gallery>
+
+<script>
+  import '../../../gallery/museum/rings'
+</script>
+
+<style is:global>
+  main > nav {
+    color: #16130f;
+  }
+</style>
+
+<style>
+  .layout {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 48px 72px;
+    padding: var(--top) var(--gutter) 56px;
+    color: #16130f;
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  h1 {
+    font-size: clamp(48px, 5.8vw, 104px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+  }
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 28px;
+    background: #16130f;
+    color: #fff;
+    border-radius: 0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .halls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 3.4vw, 56px);
+  }
+  button {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    font-size: clamp(16px, 1.6vw, 24px);
+    font-weight: 600;
+  }
+  [aria-pressed='true']::before {
+    content: '✓ ';
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: space-between;
+      gap: 40px;
+    }
+    h1 {
+      font-size: clamp(44px, 13.5vw, 104px);
+    }
+    .halls {
+      gap: 38px;
+    }
+  }
+  @media (max-width: 480px) {
+    .halls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

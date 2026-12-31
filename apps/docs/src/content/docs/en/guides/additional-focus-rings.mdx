@@ -42,6 +42,45 @@ It uses the look of the [area](/guides/nested-configurations) it's in, and its o
   </button>
 </Demo>
 
+## Show where someone else is
+
+In a game or a shared document, give everyone else a ring of their own. Move it when they move. On the [Arcade](/gallery/arcade/code) page, player two has one.
+
+```ts
+const playerTwo = createOtherFocusRing({ color: 'blue', thickness: 4 })
+
+// Your own code gets the other player's moves.
+game.on('move', (id) => {
+  playerTwo.focus(document.getElementById(id)!)
+})
+```
+
+## Mark the section too
+
+On a busy page, a second ring can show which section the user is in. Turn its motion off, so it stays calm and only the main ring slides. The [Rooms](/gallery/rooms/code) page works this way.
+
+```ts
+const sectionRing = createOtherFocusRing({
+  motion: 'never',
+  offset: 8,
+  thickness: 2,
+})
+
+// Like the main ring, it only shows for people using a keyboard.
+function followFocus() {
+  const element = document.querySelector(':focus-visible')
+  const section = element?.closest('section')
+  if (section) sectionRing.focus(section)
+  else sectionRing.blur()
+}
+document.addEventListener('focusin', followFocus)
+document.addEventListener('focusout', () => {
+  // Stays on while the user is in another window.
+  if (document.activeElement === document.body) sectionRing.blur()
+})
+document.addEventListener('mousedown', () => sectionRing.blur())
+```
+
 <Note>
   Screen readers don't announce these. If someone needs to know about the
   element, move their focus or describe it in text too.

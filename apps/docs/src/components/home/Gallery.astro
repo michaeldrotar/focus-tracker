@@ -1,0 +1,144 @@
+---
+// The gallery's pages, small and side by side. Each one links to the real page.
+import { getText } from '../../i18n'
+import { galleryPages } from '../../lib/gallery'
+
+const { gallery } = getText(Astro.currentLocale)
+---
+
+<ul>
+  {galleryPages.map((id) => (
+    <li>
+      <div class="page">
+        <iframe
+          src={`/gallery/${id}`}
+          title={gallery[id].name}
+          loading="lazy"
+          inert
+        ></iframe>
+      </div>
+      <a href={`/gallery/${id}`}>{gallery[id].name}</a>
+      <span>{gallery[id].summary}</span>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+  for (const card of document.querySelectorAll<HTMLElement>('li:has(iframe)')) {
+    const frame = card.querySelector('iframe')!
+    registerFocusRingArea(card, { target: 'self', offset: 12 })
+
+    new ResizeObserver(([entry]) => {
+      const scale = entry!.contentRect.width / 640
+      frame.style.setProperty('--scale', `${scale}`)
+    }).observe(frame.parentElement!)
+
+    let timer: ReturnType<typeof setInterval> | undefined
+    function stop() {
+      clearInterval(timer)
+    }
+    function play(steps = Infinity) {
+      stop()
+      if (calm.matches) return
+      const next = () => {
+        frame.contentWindow?.postMessage('next', location.origin)
+        if (--steps <= 0) stop()
+      }
+      timer = setInterval(next, 1200)
+      next()
+    }
+
+    // Moves while someone points at it or focuses it.
+    card.addEventListener('pointerenter', ({ pointerType }) => {
+      if (pointerType === 'mouse') play()
+    })
+    card.addEventListener('pointerleave', stop)
+    card.addEventListener('focusin', () => play())
+    card.addEventListener('focusout', stop)
+
+    // Also moves as it scrolls into view, but for less than five seconds.
+    // Anything longer would need a pause button.
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry!.isIntersecting) play(3)
+        else stop()
+      },
+      { threshold: 0.6 },
+    ).observe(card)
+  }
+</script>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  .page {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: translate 0.2s;
+  }
+  iframe {
+    position: absolute;
+    width: 640px;
+    height: 800px;
+    border: 0;
+    transform: scale(var(--scale, 0.56));
+    transform-origin: 0 0;
+  }
+  a {
+    align-self: flex-start;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-decoration-color: transparent;
+  }
+  /* Makes the whole card open the page. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  span {
+    color: var(--soft);
+  }
+  li:hover a {
+    text-decoration-color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    li:hover .page {
+      translate: 0 -6px;
+    }
+  }
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 16px;
+    }
+    a {
+      font-size: 20px;
+    }
+    span {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+import '@fontsource-variable/unbounded/wght.css'
+import { getText } from '../../../i18n'
+import Gallery from '../../../layouts/Gallery.astro'
+
+const { made, planets } = getText(Astro.currentLocale).gallery
+const worlds = [
+  { size: 0.32, color: '#ffd166', band: '#ffd166' },
+  { size: 0.66, color: '#ff8a4c', band: '#f26b2e' },
+  { size: 0.46, color: '#7bcf8e', band: '#58b574' },
+  { size: 1, color: '#f0567a', band: '#d93f66' },
+  { size: 0.4, color: '#b79cff', band: '#9c7cf2' },
+]
+---
+
+<Gallery page="planets" background="#053a44" font="Unbounded Variable">
+  <div class="layout">
+    <h1>
+      {planets.title[0]}
+      <br />
+      {planets.title[1]}
+    </h1>
+    <div class="planets" role="group" aria-label={planets.choose} data-choice>
+      {worlds.map(({ band, color, size }, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 1 ? 'true' : 'false'}
+          data-first={index === 1}
+          style={{ '--size': size, '--color': color, '--band': band }}
+        >
+          <span>{planets.names[index]}</span>
+        </button>
+      ))}
+    </div>
+    <div class="words">
+      <h2>{planets.tagline}</h2>
+      <a class="action" href="/gallery/planets/code">
+        {made}
+      </a>
+    </div>
+  </div>
+</Gallery>
+
+<script>
+  import '../../../gallery/planets/rings'
+</script>
+
+<style is:global>
+  main > nav {
+    color: #fff4d6;
+    font-size: 15px;
+  }
+  @media (max-width: 860px) {
+    main > nav {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<style>
+  .layout {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: var(--top) var(--gutter) 40px;
+    color: #fff4d6;
+  }
+  h1 {
+    font-size: clamp(34px, 5.4vw, 96px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+  }
+  .planets {
+    --largest: clamp(120px, min(19vw, 32vh), 320px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 24px calc(var(--gutter) + var(--largest) * 0.2) 58px;
+    /* Stars. */
+    background:
+      radial-gradient(#fff4d6aa 1px, transparent 1.5px) 20px 30px / 170px 210px,
+      radial-gradient(#fff4d666 1px, transparent 1.5px) 90px 120px / 130px 150px;
+  }
+  button {
+    flex: none;
+    display: grid;
+    justify-items: center;
+    width: calc(var(--largest) * var(--size));
+    height: calc(var(--largest) * var(--size));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+      164deg,
+      var(--color) 34%,
+      var(--band) 34% 46%,
+      var(--color) 46% 62%,
+      var(--band) 62%
+    );
+    font-size: 15px;
+    font-weight: 600;
+  }
+  button:nth-child(even) {
+    margin-top: 50px;
+  }
+  /* Below the planet, but still part of the button. */
+  span {
+    align-self: start;
+    margin-top: calc(100% + 18px);
+    white-space: nowrap;
+  }
+  [aria-pressed='true'] span::before {
+    content: '✓ ';
+  }
+  .words {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .action {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 28px;
+    border-radius: 27px;
+    background: #fff4d6;
+    color: #053a44;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    h1 {
+      font-size: clamp(28px, 8.6vw, 72px);
+    }
+    .planets {
+      --largest: clamp(104px, 27vw, 210px);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      justify-items: center;
+      gap: 64px 0;
+      padding-inline: var(--gutter);
+    }
+    button {
+      grid-column: span 2;
+    }
+    button:nth-child(2) {
+      margin-top: 24px;
+    }
+    button:nth-child(n + 4) {
+      grid-column: span 3;
+      margin-top: 0;
+    }
+    .words {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

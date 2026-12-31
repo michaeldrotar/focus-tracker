@@ -1,0 +1,8 @@
+/* Twice as wide as the planet, so it goes around it. */
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: -10% -50%;
+  background: currentColor;
+  mask: url('./orbit.svg') center / 100% 100% no-repeat;
+}

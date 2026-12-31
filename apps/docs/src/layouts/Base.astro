@@ -1,50 +1,17 @@
 ---
 import '../styles/global.css'
-import Analytics from '../components/Analytics.astro'
 import Footer from '../components/Footer.astro'
+import Head, { type Props } from '../components/Head.astro'
 import Header from '../components/Header.astro'
 import { getText } from '../i18n'
 
-interface Props {
-  title?: string
-  description?: string
-}
-
 const text = getText(Astro.currentLocale)
-const { title, description = text.description } = Astro.props
-const fullTitle = title ? `${title} | ${text.name}` : text.name
-const url = new URL(Astro.url.pathname, Astro.site)
-const image = new URL('/img/social-banner.png', Astro.site)
 ---
 
 <!doctype html>
 <html lang={Astro.currentLocale}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      // Runs before the page appears, so it never shows the wrong colors.
-      try {
-        const { dataset } = document.documentElement
-        const theme = localStorage.getItem('theme')
-        if (theme === 'light' || theme === 'dark') dataset.theme = theme
-      } catch {
-        // Storage is blocked, so nothing was saved.
-      }
-    </script>
-    <Analytics />
+    <Head {...Astro.props} />
   </head>
   <body>
     <a class="skip button" href="#content">

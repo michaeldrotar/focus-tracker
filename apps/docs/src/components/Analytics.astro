@@ -63,7 +63,8 @@ const options = {
           }),
           (e.__SV = 1))
       })(document, window.posthog || [])
-      window.posthog.init(key, options)
+      // The homepage shows other pages in frames, which aren't visits.
+      if (window === window.parent) window.posthog.init(key, options)
     </script>
   </>
 )}
