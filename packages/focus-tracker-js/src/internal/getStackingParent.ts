@@ -2,8 +2,8 @@
  * Provides the closest parent element that creates a new stacking context
  * (scrolling, position, etc) or the body element.
  */
-export function getStackingParent(element: HTMLElement): HTMLElement {
-  let parent = element as HTMLElement | null
+export function getStackingParent(element: Element): Element {
+  let parent = element as Element | null
   while (parent) {
     const styles = getComputedStyle(parent)
     if (styles.position !== 'static' || styles.transform !== 'none') {

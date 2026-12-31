@@ -7,7 +7,7 @@ export type FocusTracker = {
   indicatorEl: HTMLElement
   containerEl: HTMLElement
 
-  lastTarget?: HTMLElement | undefined
+  lastTarget?: Element | undefined
   // lastParent: HTMLElement | undefined
   lastTargetRect?: Rect | undefined
   lastParentRect?: Rect | undefined

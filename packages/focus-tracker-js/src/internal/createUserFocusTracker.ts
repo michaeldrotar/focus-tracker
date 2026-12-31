@@ -9,8 +9,8 @@ import { updateTracker } from './updateTracker'
 export function createUserFocusTracker(): UserFocusTracker {
   let isKeyboard = false
   let wasKeyLastPressed = false
-  let lastFocusedElement: HTMLElement | undefined
-  let internalTarget: HTMLElement | undefined
+  let lastFocusedElement: Element | undefined
+  let internalTarget: Element | undefined
 
   /**
    * Gets the focused element and detects if a key moved focus to it, since keys

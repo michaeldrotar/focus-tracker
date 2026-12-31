@@ -13,7 +13,7 @@ export function createFocusTracker(
   initialConfiguration?: Partial<FocusTrackerConfiguration>,
 ): OtherFocusTracker {
   let focusedElement: HTMLElement | undefined
-  let internalTarget: HTMLElement | undefined
+  let internalTarget: Element | undefined
 
   const { containerEl, indicatorEl } = createFocusTrackerIndicator()
   document.body.appendChild(containerEl)
