@@ -1,5 +1,17 @@
 # proper-focus
 
+## 0.5.0
+
+### Minor Changes
+
+- 7ca9ca0: Add `contrastColor`, a second color around the focus ring that keeps it visible on any background
+
+### Patch Changes
+
+- bc1765c: Fix no focus showing in Firefox when the focus ring has no `color`
+- 325fae1: Fix custom shapes not showing in Windows high contrast
+- bbde749: Fix the ring showing outside of scroll areas when the focused element, or something around it, is positioned or transformed
+
 ## 0.4.0
 
 ### Minor Changes
