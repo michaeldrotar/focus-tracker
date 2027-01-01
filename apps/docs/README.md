@@ -19,9 +19,16 @@ The packages need to be built first, with `npx turbo run build --filter='./packa
 
 It replaces the video, its poster and the still for the READMEs in `public/media`.
 
+## What's new
+
+Each release has a file in `src/content/releases/en`, which becomes its page. What's new lists them all, newest first, with the headings of their highlights. Start with a copy of the last one. Put the best things in it with a demo, then list every change from the changesets and merged PRs. Leave a group empty if nothing fits, and the page skips it.
+
+Demos run the real earlier release. To add one, install it under its own name, such as `proper-focus-0.4.0` in `package.json`, and list it in `src/lib/releases.ts`. Record it instead if it can't share the page, such as 0.3.0. Recordings are in `public/media/releases`.
+
 ## Where things are
 
 - `src/content/docs/en` has the guides. Each language gets a folder.
+- `src/content/releases/en` has the releases in What's new.
 - `src/samples` has the longer code samples in the guides, so they're checked against the packages.
 - `src/icons` has the frameworks' logos, from [Simple Icons](https://simpleicons.org).
 - `src/film` has the promo video's scenes and timing.

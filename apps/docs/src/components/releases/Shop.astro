@@ -1,0 +1,136 @@
+---
+// A real Vue app that moves between pages, next to the code for its ring.
+import { getText } from '../../i18n'
+
+const { demo, whatsNew } = getText(Astro.currentLocale)
+---
+
+<div class="shop">
+  <div class="code">
+    <slot />
+  </div>
+  <vue-shop
+    data-text={JSON.stringify(whatsNew.demos.shop)}
+    data-play={demo.play}
+    data-pause={demo.pause}
+  >
+    <div class="app" inert></div>
+  </vue-shop>
+</div>
+
+<script>
+  import { addPlayer, repeat } from '../../scripts/player'
+
+  class VueShop extends HTMLElement {
+    connectedCallback() {
+      // Waits until it's close, since most of the page doesn't need Vue.
+      const observer = new IntersectionObserver(
+        async ([entry]) => {
+          if (!entry?.isIntersecting) return
+          observer.disconnect()
+          const { startShop } = await import('../../scripts/shop')
+          const { pause = '', play = '', text = '' } = this.dataset
+          const next = startShop(
+            this.querySelector<HTMLElement>('.app')!,
+            JSON.parse(text),
+          )
+          addPlayer(this, { play, pause }, repeat(next))
+        },
+        { rootMargin: '400px' },
+      )
+      observer.observe(this)
+    }
+  }
+  customElements.define('vue-shop', VueShop)
+</script>
+
+<style>
+  .shop {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    border-radius: 24px;
+    background: var(--panel);
+  }
+  .code {
+    align-self: center;
+    min-width: 0;
+  }
+  .code :global(pre) {
+    padding: clamp(20px, 2.4vw, 32px);
+  }
+  vue-shop {
+    display: block;
+    min-height: 460px;
+    padding: clamp(16px, 2.4vw, 32px);
+    border-radius: 24px;
+  }
+  .app {
+    height: 100%;
+  }
+  .app :global(.page) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 14px;
+    color: #fff7e0;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .app :global(.address) {
+    padding: 8px 18px;
+    background: rgb(0 0 0 / 0.3);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .app :global(nav) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 20px 0;
+  }
+  .app :global(nav a) {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .app :global(nav a[aria-current]) {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.3em;
+  }
+  .app :global(.content) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 32px;
+  }
+  .app :global(.content p) {
+    font-size: clamp(38px, 4.6vw, 68px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .app :global(.content button) {
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid;
+    border-radius: 12px;
+    background: none;
+    font-weight: 700;
+  }
+  @media (max-width: 1000px) {
+    .shop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    vue-shop {
+      min-height: 400px;
+      padding-top: 0;
+    }
+    .code :global(pre) {
+      font-size: 14px;
+    }
+  }
+</style>

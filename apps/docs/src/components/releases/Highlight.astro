@@ -1,0 +1,41 @@
+---
+// One of the best things in a release, with a demo of it. What's new lists its
+// heading, so write that in Markdown.
+---
+
+<section>
+  <div class="intro">
+    <slot />
+  </div>
+  <slot name="demo" />
+</section>
+
+<style>
+  section {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .intro :global(h2) {
+    font-size: clamp(38px, 5.4vw, 68px);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  .intro :global(p) {
+    max-width: 36em;
+    color: var(--soft);
+  }
+  .intro :global(a) {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .intro :global(code) {
+    color: var(--text);
+  }
+</style>

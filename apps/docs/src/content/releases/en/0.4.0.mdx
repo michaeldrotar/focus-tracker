@@ -1,0 +1,106 @@
+---
+version: 0.4.0
+summary: Focus Tracker is now Proper Focus. Draw any shape you like, and see it in places where focus used to get lost.
+new:
+  - '[`ringClass`](/api/configuration#ringclass) draws [your own shape](/guides/custom-shapes) instead of a ring.'
+  - '[`motion`](/api/configuration#motion) lets people choose whether the ring slides, for sites that have [their own motion setting](/guides/reduced-motion#offer-a-setting).'
+  - '[Start and stop the ring](/guides/user-focus-ring) yourself with `startUserFocusRing` and `stopUserFocusRing`, or `<UserFocusRing />` in React.'
+  - '[`createOtherFocusRing`](/guides/additional-focus-rings) adds more rings, for things like product tours.'
+  - 'Each part has [its own import](/api/functions), such as `proper-focus/startUserFocusRing`.'
+  - 'The React package works with React 19.'
+  - 'A new website, with [a gallery](/gallery/arcade), search, light and dark themes, an [API reference](/api/) and more guides.'
+changed:
+  - 'The name, the logo and the website’s address. Old links still work.'
+  - 'The ring no longer slides for people who ask their device for [less motion](/guides/reduced-motion).'
+breaking:
+  - '**Switch to the new packages.** Replace `@michaeldrotar/focus-tracker-js` with `proper-focus`, and `@michaeldrotar/react-focus-tracker` with `react-proper-focus`.'
+  - '**Rename what you import.** `focusTracker` is now `properFocus`, `FocusTrackerRegistration` is now `FocusRingArea`, and `FocusTrackerConfiguration` is now `FocusRingConfiguration`.'
+  - '**Start the ring.** It no longer starts when you register an element. Call `properFocus.start()`, or render [`<UserFocusRing />`](/api/react#userfocusring) in React.'
+  - '**Update `window.focusTracker`.** It’s now `window.properFocus`. The React package doesn’t set it, so import `properFocus` from `proper-focus` there.'
+  - '**Import by name.** Paths to files, such as `/dist/index.mjs`, no longer work. Import the package or [one of its parts](/api/functions).'
+  - '**Check your CSS.** The `<html>` element no longer gets the `focus-tracker-visible` class.'
+fixed:
+  - 'The ring shows in modal dialogs, popovers and fullscreen.'
+  - 'The ring no longer trails behind elements that move, thanks to [DodgeHo](https://github.com/michaeldrotar/proper-focus/pull/22).'
+  - 'The ring stays on fixed and sticky elements when the page scrolls.'
+  - 'The ring shows when keys other than Tab move focus, such as arrow keys in a radio group.'
+  - 'The ring shows on links inside an SVG.'
+  - 'The ring is no longer cut off on content that goes past the end of the body.'
+  - 'The ring no longer hides behind elements with a high `z-index`.'
+  - 'There’s no thin gap between the ring and elements that start partway through a pixel.'
+  - 'The [script tag](/get-started/browser) works. Use `dist/index.global.js`.'
+---
+
+import Demo from '../../../components/Demo.astro'
+import Shapes from '../../../components/Shapes.astro'
+import Gallery from '../../../components/home/Gallery.astro'
+import BeforeAfter from '../../../components/releases/BeforeAfter.astro'
+import Highlight from '../../../components/releases/Highlight.astro'
+
+<Highlight>
+
+## Draw your own shape.
+
+It doesn’t have to be a ring. Circle it, highlight it, or frame it with your own CSS, and it stretches to fit whatever has focus. [See how](/guides/custom-shapes)
+
+<Shapes slot="demo" />
+
+</Highlight>
+
+<Highlight>
+
+## Shows in dialogs.
+
+Open a dialog, and the ring used to stay behind on the page. Now it comes along, and it shows in popovers and fullscreen too. These are recordings.
+
+<BeforeAfter slot="demo" before="0.3.0" after="0.4.0" video="dialog" />
+
+</Highlight>
+
+<Highlight>
+
+## Keeps up with movement.
+
+The ring used to trail behind anything that moved. Now it stays right on it. Thank you to [DodgeHo](https://github.com/michaeldrotar/proper-focus/pull/22), who fixed it. These are recordings.
+
+<BeforeAfter slot="demo" before="0.3.0" after="0.4.0" video="moving" />
+
+</Highlight>
+
+<Highlight>
+
+## Less motion when asked.
+
+Movement on screen makes some people ill. If they ask their device for less motion, the ring goes straight to each element instead of sliding. There’s nothing to set. [Read the guide](/guides/reduced-motion)
+
+<Demo
+  slot="demo"
+  look={{ color: 'var(--accent)', thickness: 4, offset: 4 }}
+  steps={[{ focus: '[data-a]' }, { focus: '[data-b]' }, { focus: '[data-c]' }]}
+  stages={[
+    { caption: 'Usual motion', look: { motion: 'always' } },
+    { caption: 'Less motion', look: { motion: 'never' } },
+  ]}
+>
+  <button type="button" class="demo-button" data-a>
+    One
+  </button>
+  <button type="button" class="demo-button" data-b>
+    Two
+  </button>
+  <button type="button" class="demo-button" data-c>
+    Three
+  </button>
+</Demo>
+
+</Highlight>
+
+<Highlight>
+
+## A new name and a new home.
+
+Focus Tracker became Proper Focus, with a new website to match. Its gallery has six pages in six styles, and they all use the same library. Open one and press Tab.
+
+<Gallery slot="demo" />
+
+</Highlight>
