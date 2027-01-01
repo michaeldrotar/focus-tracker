@@ -1,0 +1,21 @@
+---
+title: Hotwire Turbo
+description: Add the focus ring to a site that uses Turbo.
+---
+
+import Install from '../../../../components/Install.astro'
+
+<Install name="proper-focus" />
+
+Turbo replaces the `<body>` on each page change, so register the `<html>` element, which stays:
+
+```ts
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+
+registerFocusRingArea(document.documentElement, {
+  color: 'tomato',
+  thickness: 3,
+})
+startUserFocusRing()
+```

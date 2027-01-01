@@ -1,0 +1,29 @@
+---
+title: Preact
+description: Add the focus ring with the React components, which also work in Preact.
+---
+
+import Install from '../../../../components/Install.astro'
+
+<Install name="react-proper-focus" />
+
+```tsx
+// app.tsx
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
+
+export function App() {
+  return (
+    <>
+      <FocusRingArea color="tomato" thickness={3}>
+        <div>...</div>
+      </FocusRingArea>
+      <UserFocusRing />
+    </>
+  )
+}
+```
+
+The components work through `preact/compat`. With Vite, [`@preact/preset-vite`](https://github.com/preactjs/preset-vite) sets that up for you. Otherwise, [point React to Preact](https://preactjs.com/guide/v11/getting-started#aliasing-react-to-preact) in your build tool.
+
+npm installs React too, because `react-proper-focus` asks for it, but your site only includes Preact.

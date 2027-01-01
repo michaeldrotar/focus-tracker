@@ -59,6 +59,13 @@ const getLabel = (page: (typeof pages)[number]) =>
       // The menu starts closed on phones, where it would push the page down.
       if (matchMedia('(max-width: 860px)').matches)
         document.querySelector('.sidebar details').open = false
+      // Elsewhere it can be taller than the screen, so show the current page.
+      else {
+        const sidebar = document.querySelector('.sidebar')
+        const current = sidebar.querySelector('[aria-current]')
+        if (current)
+          sidebar.scrollTop = current.offsetTop - sidebar.clientHeight / 2
+      }
     </script>
 
     <main id="content" tabindex="-1">
@@ -117,6 +124,17 @@ const getLabel = (page: (typeof pages)[number]) =>
   }
   .contents {
     justify-self: start;
+  }
+  /* Its padding leaves room for the focus ring, which scroll areas cut off. */
+  @media (min-width: 861px) {
+    .sidebar {
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      margin: -20px -24px;
+      padding: 20px 24px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
   }
   .sidebar summary {
     display: none;

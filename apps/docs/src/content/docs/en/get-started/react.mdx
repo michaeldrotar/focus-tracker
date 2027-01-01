@@ -1,9 +1,11 @@
 ---
 title: React
-description: Add the focus ring with two components. Works with React 18 and 19, and with Preact.
+description: Add the focus ring with two components. Works with React 18 and 19.
 ---
 
 import Install from '../../../../components/Install.astro'
+
+Using <a id="nextjs-app-router" href="/get-started/nextjs">Next.js</a> or <a id="preact" href="/get-started/preact">Preact</a>? Go straight to its page.
 
 <Install name="react-proper-focus" />
 
@@ -24,47 +26,3 @@ function App() {
 ```
 
 If your app doesn't render the `<body>`, such as with Vite, wrap its outermost element instead.
-
-## Next.js App Router
-
-Render the `<body>` in a client component of your own, then use that in your layout. Your pages can still be server components.
-
-```tsx
-// app/Body.tsx
-'use client'
-
-import type { ReactNode } from 'react'
-import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
-import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
-
-export function Body({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <FocusRingArea color="tomato" thickness={3}>
-        <body>{children}</body>
-      </FocusRingArea>
-      <UserFocusRing />
-    </>
-  )
-}
-```
-
-```tsx
-// app/layout.tsx
-import type { ReactNode } from 'react'
-import { Body } from './Body'
-
-export default function Layout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <Body>{children}</Body>
-    </html>
-  )
-}
-```
-
-## Preact
-
-The same components work through `preact/compat`. With Vite, [`@preact/preset-vite`](https://github.com/preactjs/preset-vite) sets that up for you. Otherwise, [point React to Preact](https://preactjs.com/guide/v11/getting-started#aliasing-react-to-preact) in your build tool.
-
-npm installs React too, because `react-proper-focus` asks for it, but your site only includes Preact.

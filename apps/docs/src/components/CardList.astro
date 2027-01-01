@@ -10,9 +10,12 @@ const pages = section?.pages.slice(1) ?? []
 ---
 
 <ul>
-  {pages.map(({ title, href }) => (
+  {pages.map(({ title, href, icon: Icon }) => (
     <li>
-      <a href={href}>{title}</a>
+      <a href={href}>
+        {Icon && <Icon width="28" height="28" aria-hidden="true" />}
+        {title}
+      </a>
     </li>
   ))}
 </ul>
@@ -27,12 +30,19 @@ const pages = section?.pages.slice(1) ?? []
     list-style: none;
   }
   a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 14px;
     padding: 24px;
     border-radius: 16px;
     background: var(--panel);
     font-size: 20px;
     font-weight: 700;
     text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    a {
+      padding: 16px 20px;
+    }
   }
 </style>

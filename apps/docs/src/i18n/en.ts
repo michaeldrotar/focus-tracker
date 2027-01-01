@@ -57,6 +57,7 @@ export const en = {
 
   home: {
     start: 'Get started',
+    frameworks: 'Use it with',
     video: {
       label:
         'Someone presses Tab, and the focus ring moves through one small world after another.',
@@ -73,6 +74,11 @@ export const en = {
       field: 'Your name',
       save: 'Save',
       undo: 'Undo',
+    },
+    backgrounds: {
+      title: 'One ring, any background.',
+      text: 'Give it a light color and a dark one, and one of them always stands out.',
+      link: 'Add a second color',
     },
     shapes: {
       title: 'Not just rings.',
@@ -315,10 +321,15 @@ export const en = {
 
   nav: {
     getStarted: 'Get started',
-    browser: 'Browser',
-    module: 'Module',
+    javascript: 'JavaScript',
     react: 'React',
+    nextjs: 'Next.js',
+    preact: 'Preact',
     vue: 'Vue',
+    nuxt: 'Nuxt',
+    astro: 'Astro',
+    turbo: 'Hotwire Turbo',
+    scriptTag: 'Script tag',
     guides: 'Guides',
     userFocusRing: 'User focus ring',
     nested: 'Nested configurations',
