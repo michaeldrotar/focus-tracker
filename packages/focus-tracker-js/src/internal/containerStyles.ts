@@ -7,6 +7,8 @@ let containerStyles: CSSStyleSheet | undefined
  *   the dialog underneath.
  * - Draws custom shapes in the user's highlight color in high contrast, which
  *   otherwise gives backgrounds the same color as the page.
+ * - Draws Firefox's default color in the user's highlight color in high contrast,
+ *   like its own focus style.
  *
  * Security policies may block style elements, but not adopted style sheets.
  */
@@ -17,6 +19,7 @@ export function addContainerStyles() {
     containerStyles.replaceSync(`
       [data-focus-ring-container]::backdrop { display: none !important }
       @media (forced-colors: active) {
+        [data-focus-ring-container] { --focus-ring-default-color: Highlight }
         [data-focus-ring-container] > :not([class='']) {
           forced-color-adjust: none;
           color: Highlight !important;

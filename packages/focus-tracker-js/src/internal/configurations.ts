@@ -1,3 +1,4 @@
+import { baseConfiguration } from './baseConfiguration'
 import { FocusRingConfiguration } from './FocusRingConfiguration'
 
 function toUnit(value: string | number, defaultUnit: string): string {
@@ -8,17 +9,26 @@ function hasContrast({ contrastColor }: FocusRingConfiguration): boolean {
   return !!contrastColor && contrastColor !== 'transparent'
 }
 
+/**
+ * Gets the color to draw with. Firefox has no name for its own focus color, so
+ * the default there is the accent color, which its focus style also uses.
+ */
+function getColor({ color }: FocusRingConfiguration): string {
+  return color === baseConfiguration.color &&
+    'CSS' in window &&
+    !CSS.supports('outline-color', color)
+    ? 'var(--focus-ring-default-color, AccentColor)'
+    : color
+}
+
 function getOutline(configuration: FocusRingConfiguration): string {
   const thickness = toUnit(configuration.thickness, 'px')
-  const outline = `${thickness} solid ${configuration.color}`
   // Browsers draw their own ring in any size, so the second color can't follow it.
-  if (
-    outline === '1px solid -webkit-focus-ring-color' &&
+  const isBrowserRing =
+    configuration.color === baseConfiguration.color &&
+    thickness === '1px' &&
     !hasContrast(configuration)
-  ) {
-    return '1px auto -webkit-focus-ring-color'
-  }
-  return outline
+  return `${thickness} ${isBrowserRing ? 'auto' : 'solid'} ${getColor(configuration)}`
 }
 
 export function configurationsDiffer(
@@ -89,7 +99,7 @@ export function applyConfiguration(
 ) {
   element.className = configuration.ringClass
   element.style.boxShadow = configuration.boxShadow
-  element.style.color = configuration.color
+  element.style.color = getColor(configuration)
   element.style.outline = getOutline(configuration)
   element.style.outlineOffset = toUnit(configuration.offset, 'px')
   applyContrast(element.firstElementChild as HTMLElement, configuration)
