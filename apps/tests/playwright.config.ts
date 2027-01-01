@@ -6,11 +6,22 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: {
-    ...devices['Desktop Chrome'],
     // The ring appears straight away, so the tests don't wait for it to slide.
     contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
   },
+  projects: [
+    {
+      name: 'chromium',
+      testIgnore: 'firefox.spec.ts',
+      use: devices['Desktop Chrome'],
+    },
+    {
+      name: 'firefox',
+      testMatch: ['firefox.spec.ts', 'frameworks.spec.ts'],
+      use: devices['Desktop Firefox'],
+    },
+  ],
   // Each server picks another port if its own is taken, such as by another worktree.
   webServer: [
     {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "vue-tsc && nuxt typecheck pages/nuxt",
-    "test": "playwright install --only-shell chromium && playwright test"
+    "test": "playwright install --only-shell chromium firefox && playwright test"
   },
   "dependencies": {
     "nuxt": "^4.7.1",
