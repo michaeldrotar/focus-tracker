@@ -1,0 +1,199 @@
+---
+// The same small page in two releases, side by side and in sync. Each one is
+// either live, with the focus ring from that release, or a recording of it.
+// The whole demo is one button that plays and pauses it.
+import type { FocusRingConfiguration } from 'proper-focus'
+import { getText } from '../../i18n'
+
+export type Step = {
+  /** Selector of the element to focus. */
+  focus?: string
+  /** How far to scroll the element that has `data-scroll`. */
+  scroll?: number
+}
+
+interface Props {
+  /** The releases to show. */
+  before: string
+  after: string
+  /** Start with one that shows the difference, since some people see it paused. */
+  steps?: Step[]
+  look?: Partial<FocusRingConfiguration>
+  /** Settings that are new in the later release. */
+  afterLook?: Partial<FocusRingConfiguration>
+  /** Name of the recordings in `public/media/releases`, instead of a slot. */
+  video?: string
+}
+
+const { before, after, steps = [], look, afterLook, video } = Astro.props
+const text = getText(Astro.currentLocale).demo
+const sides = [
+  { version: before, look },
+  { version: after, look: { ...look, ...afterLook } },
+]
+---
+
+<before-after
+  data-steps={JSON.stringify(steps)}
+  data-play={text.play}
+  data-pause={text.pause}
+>
+  <div class="sides" inert>
+    {sides.map(({ version, look }) => (
+      <figure>
+        <figcaption class="slant">{version}</figcaption>
+        {video ? (
+          <video
+            src={`/media/releases/${version}-${video}.mp4`}
+            poster={`/media/releases/${version}-${video}.webp`}
+            width="1240"
+            height="720"
+            preload="none"
+            muted
+            playsinline
+          ></video>
+        ) : (
+          <div
+            class="screen"
+            data-version={version}
+            data-look={JSON.stringify(look)}
+          >
+            <slot />
+          </div>
+        )}
+      </figure>
+    ))}
+  </div>
+</before-after>
+
+<script>
+  import { addPlayer, repeat } from '../../scripts/player'
+  import { loadRelease } from '../../lib/releases'
+  import type { Step } from './BeforeAfter.astro'
+
+  class BeforeAfter extends HTMLElement {
+    async connectedCallback() {
+      const videos = [...this.querySelectorAll('video')]
+      const start = videos.length
+        ? this.getVideos(videos)
+        : repeat(await this.getSteps())
+      const { play = '', pause = '' } = this.dataset
+      addPlayer(this, { play, pause }, start)
+    }
+
+    async getSteps() {
+      const screens = [...this.querySelectorAll<HTMLElement>('.screen')]
+      const sides = await Promise.all(
+        screens.map(async (screen) => {
+          const { look = '{}', version = '' } = screen.dataset
+          const release = await loadRelease(version)
+          release.registerFocusRingArea(screen, JSON.parse(look))
+          return { screen, ring: release.createOtherFocusRing() }
+        }),
+      )
+      const steps: Step[] = JSON.parse(this.dataset.steps ?? '[]')
+      const calm = matchMedia('(prefers-reduced-motion: reduce)')
+      let index = -1
+      const next = () => {
+        index = (index + 1) % steps.length
+        const { focus, scroll } = steps[index]!
+        for (const { screen, ring } of sides) {
+          if (focus) ring.focus(screen.querySelector<HTMLElement>(focus)!)
+          if (scroll !== undefined) {
+            screen.querySelector('[data-scroll]')!.scrollTo({
+              top: scroll,
+              behavior: calm.matches ? 'instant' : 'smooth',
+            })
+          }
+        }
+      }
+      next()
+      return next
+    }
+
+    /** Plays the recordings together, over and over. */
+    getVideos(videos: HTMLVideoElement[]) {
+      const [first] = videos
+      return (block: () => void) => {
+        const play = () => {
+          for (const video of videos) {
+            video.currentTime = first!.ended ? 0 : first!.currentTime
+          }
+          for (const video of videos) {
+            // Some devices don't let videos start by themselves.
+            video.play().catch(({ name }) => {
+              if (name === 'NotAllowedError') block()
+            })
+          }
+        }
+        first!.addEventListener('ended', play)
+        play()
+        return () => {
+          first!.removeEventListener('ended', play)
+          for (const video of videos) video.pause()
+        }
+      }
+    }
+  }
+  customElements.define('before-after', BeforeAfter)
+</script>
+
+<style>
+  before-after {
+    display: block;
+    border-radius: 24px;
+    background: var(--panel);
+  }
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2.4vw, 32px);
+    padding: clamp(16px, 2.4vw, 32px);
+  }
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+  figcaption {
+    margin-bottom: 14px;
+    color: var(--soft);
+    font-size: 26px;
+  }
+  /* Leans like the ring in the logo. */
+  figure:last-child figcaption {
+    color: var(--text);
+  }
+  figure:last-child figcaption::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 0.74em;
+    margin: 0 12px 0 4px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: skewX(-13deg);
+  }
+  .screen,
+  video {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  video {
+    height: auto;
+  }
+  @media (max-width: 760px) {
+    .sides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    figcaption {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+    .screen {
+      height: 300px;
+    }
+  }
+</style>

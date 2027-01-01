@@ -8,6 +8,7 @@ const { header, name } = getText(Astro.currentLocale)
 const { pathname } = Astro.url
 const isDocs = /^\/(get-started|guides|api)(\/|$)/.test(pathname)
 const isGenerator = pathname.startsWith('/generator')
+const isWhatsNew = pathname.startsWith('/whats-new')
 ---
 
 <header>
@@ -21,6 +22,9 @@ const isGenerator = pathname.startsWith('/generator')
     </a>
     <a href="/generator" aria-current={isGenerator ? 'page' : undefined}>
       {header.generator}
+    </a>
+    <a href="/whats-new" aria-current={isWhatsNew ? 'page' : undefined}>
+      {header.whatsNew}
     </a>
     <a href="https://github.com/michaeldrotar/proper-focus">{header.github}</a>
   </nav>
@@ -58,6 +62,7 @@ const isGenerator = pathname.startsWith('/generator')
   }
   nav a {
     font-weight: 700;
+    white-space: nowrap;
     text-decoration-line: none;
     text-decoration-thickness: 3px;
     text-underline-offset: 0.35em;
@@ -82,10 +87,14 @@ const isGenerator = pathname.startsWith('/generator')
     .brand {
       font-size: 19px;
     }
+    nav {
+      font-size: clamp(15px, 4.6vw, 18px);
+    }
   }
   @media (max-width: 860px) {
     nav {
       order: 1;
+      gap: clamp(14px, 5vw, 28px);
       width: 100%;
     }
   }

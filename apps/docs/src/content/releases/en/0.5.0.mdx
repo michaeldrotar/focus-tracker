@@ -1,0 +1,82 @@
+---
+version: 0.5.0
+summary: One ring for any background, and a new package for Vue and Nuxt.
+new:
+  - '[`contrastColor`](/api/configuration#contrastcolor) adds a second color around the ring, so it shows on [any background](/guides/any-background). It’s off until you set it.'
+  - '[`vue-proper-focus`](/get-started/vue) brings the ring to Vue 3 and [Nuxt](/get-started/nuxt), with [two components](/api/vue).'
+  - 'The [generator](/generator) can add a contrast color, and it writes Vue code too.'
+  - 'The docs cover [Preact](/get-started/preact), [Astro](/get-started/astro), [Hotwire Turbo](/get-started/turbo) and [sites that block inline styles](/get-started#sites-that-block-inline-styles). The guides show Vue next to React.'
+changed:
+  - 'In Windows high contrast, [custom shapes](/guides/custom-shapes#use-your-own-class) keep any colors and shadows that you set in your own CSS. Use `currentColor` to get the person’s highlight color.'
+breaking: []
+fixed:
+  - 'The ring no longer shows outside of scroll areas when the focused element, or something around it, is positioned or transformed.'
+  - 'The ring is no longer cut off around something that fills a box with hidden overflow, such as a link in a rounded card.'
+  - 'Custom shapes show in Windows high contrast.'
+  - 'Firefox shows focus when no `color` is set. It used to show nothing.'
+---
+
+import BeforeAfter from '../../../components/releases/BeforeAfter.astro'
+import Harbor from '../../../components/releases/Harbor.astro'
+import Highlight from '../../../components/releases/Highlight.astro'
+import Inbox from '../../../components/releases/Inbox.astro'
+import Shop from '../../../components/releases/Shop.astro'
+
+<Highlight>
+
+## Shows on any background.
+
+A blue ring disappears on a blue page. Give it a second color with `contrastColor`, and one of the two always stands out. Set it once, for your whole site. [Choose your colors](/guides/any-background)
+
+<Harbor slot="demo" />
+
+</Highlight>
+
+<Highlight>
+
+## Made for Vue and Nuxt.
+
+The new `vue-proper-focus` package has two components, and that’s the whole setup. The ring keeps up as people move between pages, and Nuxt needs no module or plugin. Get started with [Vue](/get-started/vue) or [Nuxt](/get-started/nuxt)
+
+<Shop slot="demo">
+
+```vue
+<!-- app/app.vue -->
+<script setup lang="ts">
+import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
+</script>
+
+<template>
+  <FocusRingArea color="tomato" :thickness="4">
+    <div>
+      <NuxtPage />
+    </div>
+  </FocusRingArea>
+  <UserFocusRing />
+</template>
+```
+
+</Shop>
+
+</Highlight>
+
+<Highlight>
+
+## Stays inside scroll areas.
+
+The ring could slide out of a list and on top of whatever was next to it. Now it’s cut off at the edge, just like the element it’s on. There’s nothing to set.
+
+<Inbox slot="demo" />
+
+</Highlight>
+
+<Highlight>
+
+## Any shape, in high contrast.
+
+Windows high contrast replaces a page’s colors, and custom shapes used to vanish. Now they show in the person’s own highlight color. These are recordings, so you can see it on any device. [Draw your own](/guides/custom-shapes)
+
+<BeforeAfter slot="demo" before="0.4.0" after="0.5.0" video="high-contrast" />
+
+</Highlight>

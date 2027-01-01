@@ -1,0 +1,140 @@
+---
+import { getText } from '../../i18n'
+import Base from '../../layouts/Base.astro'
+import { getReleases } from '../../lib/changelog'
+
+const { header, whatsNew } = getText(Astro.currentLocale)
+const releases = await getReleases(Astro.currentLocale ?? 'en')
+---
+
+<Base title={header.whatsNew} description={whatsNew.description}>
+  <main id="content" tabindex="-1">
+    <h1 class="slant">{header.whatsNew}</h1>
+    {releases.map(({ highlights, href, summary, version }) => (
+      <article aria-labelledby={version}>
+        <div class="about">
+          <h2 id={version} class="slant">
+            {version}
+          </h2>
+          <p>{summary}</p>
+        </div>
+        <ul>
+          {highlights.map(({ text }) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+        <div class="links">
+          <a class="more" href={href}>
+            {whatsNew.title} {version}
+          </a>
+          <a href={`${href}#everything`}>
+            {whatsNew.all} {version}
+          </a>
+        </div>
+      </article>
+    ))}
+  </main>
+</Base>
+
+<style>
+  main {
+    padding: 40px var(--gutter) 64px;
+    outline: none;
+  }
+  h1 {
+    margin-bottom: clamp(36px, 5vw, 64px);
+    font-size: clamp(56px, 10vw, 136px);
+  }
+  article {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px clamp(32px, 6vw, 96px);
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: 24px;
+    background: var(--panel);
+  }
+  article + article {
+    margin-top: 24px;
+  }
+  /* Leans like the ring in the logo. */
+  h2 {
+    position: relative;
+    z-index: 0;
+    width: fit-content;
+    padding: 12px 24px 14px 20px;
+    color: var(--background);
+    font-size: 36px;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 6px;
+    border-radius: 12px;
+    background: var(--text);
+    transform: skewX(-13deg);
+  }
+  .about p {
+    margin-top: 24px;
+    font-size: clamp(21px, 2.2vw, 28px);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  ul {
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding-left: 24px;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.42em;
+    width: 5px;
+    height: 0.8em;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: skewX(-13deg);
+  }
+  .links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+  .links a {
+    position: relative;
+    font-weight: 700;
+  }
+  /* The whole panel opens the release. */
+  .links .more {
+    position: static;
+  }
+  .more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+  }
+  .links a:hover {
+    text-decoration-thickness: 4px;
+  }
+  @media (max-width: 860px) {
+    main {
+      padding-top: 24px;
+    }
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+</style>

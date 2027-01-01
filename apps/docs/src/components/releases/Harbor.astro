@@ -1,0 +1,140 @@
+---
+// A page with a different background behind every button.
+import { getText } from '../../i18n'
+import BeforeAfter from './BeforeAfter.astro'
+
+const { harbor } = getText(Astro.currentLocale).whatsNew.demos
+---
+
+<BeforeAfter
+  before="0.4.0"
+  after="0.5.0"
+  look={{ color: '#2457d6', thickness: 4, offset: 3 }}
+  afterLook={{ contrastColor: 'white' }}
+  steps={['day', 'lake', 'night', 'boats'].map((name) => ({
+    focus: `.${name}`,
+  }))}
+>
+  <div class="harbor">
+    <div class="bar">
+      <strong>{harbor.name}</strong>
+      <button type="button" class="boats">
+        {harbor.boats}
+      </button>
+    </div>
+    <div class="hero">
+      <p>{harbor.title}</p>
+      <button type="button" class="day">
+        {harbor.day}
+      </button>
+    </div>
+    <div class="photo">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 240 150"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path fill="#9fd8f5" d="M0 0h240v150H0z"></path>
+        <circle cx="186" cy="34" r="15" fill="#fff4c4"></circle>
+        <path
+          fill="#4b87b0"
+          d="M0 74 52 26l34 34 30-22 46 36 78-26v60H0z"
+        ></path>
+        <path fill="#2457d6" d="M0 70q60-10 120 0t120 0v80H0z"></path>
+        <path fill="#1c49ba" d="M0 116q60-10 120 0t120 0v34H0z"></path>
+      </svg>
+      <button type="button" class="lake">
+        {harbor.lake}
+      </button>
+    </div>
+    <div class="dark">
+      <button type="button" class="night">
+        {harbor.night}
+      </button>
+    </div>
+  </div>
+</BeforeAfter>
+
+<style>
+  .harbor {
+    display: grid;
+    grid-template: 72px 1fr 1fr / 1.25fr 1fr;
+    height: 100%;
+    background: white;
+    color: #101a3a;
+  }
+  .bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+  }
+  strong {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  button {
+    position: relative;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 2px solid;
+    border-radius: 21px;
+    background: none;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hero {
+    grid-row: 2 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    background: #2457d6;
+    color: white;
+  }
+  .hero p {
+    font-size: clamp(30px, 3.6vw, 52px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .photo,
+  .dark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: white;
+  }
+  .photo {
+    place-items: end center;
+    padding-bottom: 18px;
+  }
+  .dark {
+    background: #101a3a;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 760px) {
+    .harbor {
+      grid-template-rows: 64px 1fr 1fr;
+    }
+    .bar {
+      padding: 0 16px;
+    }
+    .hero {
+      padding: 20px 16px;
+    }
+    button {
+      padding: 0 13px;
+      font-size: 15px;
+    }
+  }
+</style>

@@ -12,6 +12,7 @@ export const en = {
     label: 'Main',
     docs: 'Docs',
     generator: 'Generator',
+    whatsNew: 'What’s new',
     github: 'GitHub',
     search: 'Search',
     theme: 'Colors',
@@ -310,6 +311,67 @@ export const en = {
       window: 'Window seat',
       book: 'Book',
       cancel: 'Cancel',
+    },
+  },
+
+  whatsNew: {
+    title: 'What’s new in',
+    description: 'The best of each release, and everything in it.',
+    releases: 'More releases',
+    newer: 'Newer',
+    older: 'Older',
+    jump: 'See everything',
+    all: 'Everything in',
+    groups: {
+      new: 'New',
+      changed: 'Changed',
+      breaking: 'Breaking changes',
+      fixed: 'Fixed',
+    },
+    demos: {
+      harbor: {
+        name: 'Harbor',
+        title: 'Out on the water',
+        boats: 'Boats',
+        day: 'Pick a day',
+        lake: 'Go sailing',
+        night: 'Night swims',
+      },
+      shop: {
+        address: 'littleleaf.example',
+        pages: [
+          {
+            name: 'Plants',
+            path: '/',
+            title: 'Hard to kill.',
+            action: 'Adopt a fern',
+          },
+          {
+            name: 'Pots',
+            path: '/pots',
+            title: 'A roof for roots.',
+            action: 'Pick a pot',
+          },
+          {
+            name: 'Seeds',
+            path: '/seeds',
+            title: 'Just add patience.',
+            action: 'Get growing',
+          },
+        ],
+      },
+      inbox: {
+        title: 'Inbox',
+        messages: [
+          ['Ana', 'Lunch tomorrow?'],
+          ['Sam', 'Photos from the lake'],
+          ['Lee', 'I found your other sock'],
+          ['Kim', 'New song for you'],
+          ['Raj', 'Call me when you’re up'],
+          ['Mia', 'Thank you!'],
+          ['Tom', 'Is this your umbrella?'],
+        ],
+      },
     },
   },
 

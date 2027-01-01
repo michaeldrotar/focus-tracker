@@ -14,7 +14,7 @@ For specific implementations, check the nested packages:
 
 ## Releasing
 
-Merging to `main` publishes nothing. To release the packages to npm and the docs to Vercel together, run this from an up-to-date `main`:
+Merging to `main` publishes nothing. To release the packages to npm and the docs to Vercel together, first [add the release to the What's new page](apps/docs/README.md#whats-new). Then run this from an up-to-date `main`:
 
 ```sh
 npm run release
