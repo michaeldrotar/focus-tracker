@@ -1,0 +1,39 @@
+---
+title: Astro
+description: Add the focus ring in your layout, with or without page transitions.
+---
+
+import Install from '../../../../components/Install.astro'
+
+<Install name="proper-focus" />
+
+Put this in your layout:
+
+```astro
+<script>
+  import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+  import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+
+  registerFocusRingArea(document.body, { color: 'tomato', thickness: 3 })
+  startUserFocusRing()
+</script>
+```
+
+## Page transitions
+
+If you use `<ClientRouter />`, use this script instead. It sets the focus ring up again after each page change.
+
+```ts
+import { registerFocusRingArea } from 'proper-focus/registerFocusRingArea'
+import { startUserFocusRing } from 'proper-focus/startUserFocusRing'
+import { stopUserFocusRing } from 'proper-focus/stopUserFocusRing'
+
+document.addEventListener('astro:page-load', () => {
+  stopUserFocusRing()
+  registerFocusRingArea(document.documentElement, {
+    color: 'tomato',
+    thickness: 3,
+  })
+  startUserFocusRing()
+})
+```

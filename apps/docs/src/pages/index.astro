@@ -1,8 +1,10 @@
 ---
+import Backgrounds from '../components/Backgrounds.astro'
 import Code from '../components/Code.astro'
 import Demo from '../components/Demo.astro'
 import Gallery from '../components/home/Gallery.astro'
 import BigP from '../components/home/BigP.astro'
+import Frameworks from '../components/home/Frameworks.astro'
 import Video from '../components/home/Video.astro'
 import Shapes from '../components/Shapes.astro'
 import Tabs from '../components/Tabs.astro'
@@ -10,7 +12,7 @@ import { getText } from '../i18n'
 import Base from '../layouts/Base.astro'
 
 const text = getText(Astro.currentLocale)
-const { gallery, looks, people, setup, shapes, start } = text.home
+const { backgrounds, gallery, looks, people, setup, shapes, start } = text.home
 
 const examples = [
   {
@@ -86,6 +88,7 @@ import { FocusRingArea, UserFocusRing } from 'vue-proper-focus'
           <Video />
         </BigP>
       </div>
+      <Frameworks />
     </section>
 
     <section class="looks">
@@ -115,6 +118,17 @@ import { FocusRingArea, UserFocusRing } from 'vue-proper-focus'
           placeholder={looks.field}
         />
       </Demo>
+    </section>
+
+    <section class="looks">
+      <div class="intro">
+        <h2 class="slant">{backgrounds.title}</h2>
+        <p>
+          {backgrounds.text}{' '}
+          <a href="/guides/any-background">{backgrounds.link}</a>
+        </p>
+      </div>
+      <Backgrounds />
     </section>
 
     <section class="looks">

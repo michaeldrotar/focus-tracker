@@ -1,9 +1,11 @@
 ---
 title: Vue
-description: Add the focus ring with two components. Works with Vue 3.3 and later, and with Nuxt.
+description: Add the focus ring with two components. Works with Vue 3.3 and later.
 ---
 
 import Install from '../../../../components/Install.astro'
+
+Using <a id="nuxt" href="/get-started/nuxt">Nuxt</a>? Go straight to its page.
 
 <Install name="vue-proper-focus" />
 
@@ -23,27 +25,6 @@ import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
 ```
 
 `FocusRingArea` adds nothing to the page itself. Give it one child, which can be an element or a component with one outermost element.
-
-## Nuxt
-
-Put the same code in `app/app.vue`, around your pages. There's no module or plugin to add.
-
-```vue
-<!-- app/app.vue -->
-<script setup lang="ts">
-import { FocusRingArea } from 'vue-proper-focus/FocusRingArea'
-import { UserFocusRing } from 'vue-proper-focus/UserFocusRing'
-</script>
-
-<template>
-  <FocusRingArea color="tomato" :thickness="3">
-    <div>
-      <NuxtPage />
-    </div>
-  </FocusRingArea>
-  <UserFocusRing />
-</template>
-```
 
 ## Modals and menus
 

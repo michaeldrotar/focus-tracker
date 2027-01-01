@@ -23,6 +23,7 @@ It replaces the video, its poster and the still for the READMEs in `public/media
 
 - `src/content/docs/en` has the guides. Each language gets a folder.
 - `src/samples` has the longer code samples in the guides, so they're checked against the packages.
+- `src/icons` has the frameworks' logos, from [Simple Icons](https://simpleicons.org).
 - `src/film` has the promo video's scenes and timing.
 - `src/i18n/en.ts` has all other text.
 - `src/nav.ts` has the order of the docs.

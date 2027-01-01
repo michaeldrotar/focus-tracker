@@ -1,0 +1,68 @@
+---
+// Links to the setup for each framework, from the same list as the docs menu.
+import { getText } from '../../i18n'
+import { getNav } from '../../nav'
+
+const text = getText(Astro.currentLocale)
+const pages = getNav(text).flatMap((section) => section.pages)
+---
+
+<div>
+  <p id="frameworks">{text.home.frameworks}</p>
+  <ul aria-labelledby="frameworks">
+    {pages.map(
+      ({ title, href, icon: Icon }) =>
+        Icon && (
+          <li>
+            <a href={href}>
+              <Icon width="24" height="24" aria-hidden="true" />
+              {title}
+            </a>
+          </li>
+        ),
+    )}
+  </ul>
+</div>
+
+<style>
+  div {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    /* Keeps the row off the tail. */
+    margin-top: 12px;
+  }
+  p {
+    color: var(--soft);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration-color: transparent;
+  }
+  a:hover {
+    text-decoration-color: var(--accent);
+  }
+  @media (max-width: 1000px) {
+    div {
+      margin-top: -36px;
+    }
+    div,
+    ul {
+      justify-content: center;
+    }
+  }
+</style>

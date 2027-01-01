@@ -7,12 +7,7 @@ import CardList from '../../../../components/CardList.astro'
 
 <CardList />
 
-Some setups need a small change:
-
-- [Preact](/get-started/react#preact)
-- [Astro](/get-started/module#astro)
-- [Turbo](/get-started/module#turbo)
-- [Sites that block inline styles](/get-started/module#sites-that-block-inline-styles)
+If your framework isn't listed, [open an issue](https://github.com/michaeldrotar/proper-focus/issues).
 
 ## How it works
 
@@ -23,4 +18,20 @@ There are two parts, and you need both:
 
 They're separate so that a site can cover the whole page or only some of it, and give each part its own look.
 
-If your framework isn't listed, [open an issue](https://github.com/michaeldrotar/proper-focus/issues).
+## Sites that block inline styles
+
+If your site's `Content-Security-Policy` blocks inline styles, the browser's own outline shows as well as the focus ring. Add this rule to your style sheet to hide it:
+
+```css
+[data-focus-ring-disable-default-focus] :focus-visible {
+  outline: none;
+}
+```
+
+If you turn the focus ring off later, [unregister the area](/api/functions#unregisterfocusringarea) too, so the browser's outline comes back.
+
+## Names and logos
+
+None of these projects made or endorse Proper Focus. Their names and logos belong to their owners.
+
+Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.

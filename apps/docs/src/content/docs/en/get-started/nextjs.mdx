@@ -1,0 +1,44 @@
+---
+title: Next.js
+description: Add the focus ring to a Next.js site that uses the App Router.
+---
+
+import Install from '../../../../components/Install.astro'
+
+<Install name="react-proper-focus" />
+
+Render the `<body>` in a client component of your own, then use that in your layout. Your pages can still be server components.
+
+```tsx
+// app/Body.tsx
+'use client'
+
+import type { ReactNode } from 'react'
+import { FocusRingArea } from 'react-proper-focus/FocusRingArea'
+import { UserFocusRing } from 'react-proper-focus/UserFocusRing'
+
+export function Body({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <FocusRingArea color="tomato" thickness={3}>
+        <body>{children}</body>
+      </FocusRingArea>
+      <UserFocusRing />
+    </>
+  )
+}
+```
+
+```tsx
+// app/layout.tsx
+import type { ReactNode } from 'react'
+import { Body } from './Body'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <Body>{children}</Body>
+    </html>
+  )
+}
+```
