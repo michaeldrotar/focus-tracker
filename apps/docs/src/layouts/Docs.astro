@@ -56,15 +56,21 @@ const getLabel = (page: (typeof pages)[number]) =>
       </details>
     </nav>
     <script is:inline>
-      // The menu starts closed on phones, where it would push the page down.
-      if (matchMedia('(max-width: 860px)').matches)
-        document.querySelector('.sidebar details').open = false
-      // Elsewhere it can be taller than the screen, so show the current page.
-      else {
+      {
         const sidebar = document.querySelector('.sidebar')
+        const menu = sidebar.querySelector('details')
         const current = sidebar.querySelector('[aria-current]')
-        if (current)
-          sidebar.scrollTop = current.offsetTop - sidebar.clientHeight / 2
+        const narrow = matchMedia('(max-width: 860px)')
+        const update = () => {
+          // The menu starts closed on phones, where it would push the page down.
+          // Elsewhere it has no button to open it, so it's always open.
+          menu.open = !narrow.matches
+          // It can be taller than the screen, so show the current page.
+          if (menu.open && current)
+            sidebar.scrollTop = current.offsetTop - sidebar.clientHeight / 2
+        }
+        update()
+        narrow.addEventListener('change', update)
       }
     </script>
 
